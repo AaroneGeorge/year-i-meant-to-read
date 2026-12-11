@@ -35,7 +35,7 @@ if (del) {
       const r = await postOrGet(`/api/db/keepsake/${id}/delete`, { token }, 12000);
       if (r.mode === "deleted") {
         history.replaceState(null, "", location.pathname);
-        del.innerHTML = `<h2>Deleted.</h2><p>Edition No. ${String(r.serial).padStart(4, "0")} is gone, and nothing of it is kept.</p><p><a class="btn" href="/">Back to the start</a></p>`;
+        del.innerHTML = `<h2>Deleted.</h2><p>Edition No. ${String(r.serial).padStart(4, "0")} is gone, with the pile it came from. Only its number stays, marked deleted.</p><p><a class="btn" href="/">Back to the start</a></p>`;
       } else {
         out.textContent = r.error ?? r.message ?? "That did not work.";
         go.disabled = false;

@@ -35,7 +35,7 @@
   --card: #fbf8f2;
   --ink: #1a1815;
   --ink-2: #554e45;
-  --ink-3: #7d756a;
+  --ink-3: #655e54; /* 4.5:1 or better on every paper tone */
   --rule: #d5cbb9;
   --rule-strong: #1a1815;
   --accent: #c2410c;
@@ -605,7 +605,14 @@ button {
 .map-svg .bar:hover,
 .map-svg .bar:focus {
   opacity: 0.85;
+}
+.map-svg .bar:focus {
   outline: none;
+}
+.map-svg .bar:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
 }
 .map-svg text {
   font-family: var(--sans);

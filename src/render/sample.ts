@@ -70,7 +70,7 @@ function hero(d: SampleData): string {
     <span class="line">Saved <button class="num" data-q="hero" aria-label="Saved ${h.saved}: show the query">${h.saved}</button>.</span>
     <span class="line">Opened <button class="num" data-q="hero" aria-label="Opened ${h.opened}: show the query">${h.opened}</button>.</span>
   </h1>
-  <p class="hero-sub">That is <b>${String(h.pct).replace(/\.0$/, "")}%</b>. Every one is listed below, and every number on this page is a query you can open.</p>
+  <p class="hero-sub">That is <b>${String(h.pct).replace(/\.0$/, "")}%</b>. Every one is listed below. Numbers with a dotted underline open the query behind them.</p>
   ${run(d)}
   ${receipt(d)}
 </section>`;
@@ -387,7 +387,7 @@ export function masthead(right = ""): string {
 export function footer(): string {
   return `<footer class="wrap foot">
   <div><p><b>The Year I Meant to Read</b> is a look back at what you read, learned and made this year, and at the pile you saved and never opened.</p>
-  <p>Built on Netlify: the pile lives in Netlify Database and every number is a SQL query; the sorting, picks and letters run through Netlify AI Gateway with no API keys.</p></div>
+  <p>Built on Netlify: the pile lives in Netlify Database and its figures come from named SQL queries; the sorting, picks and letters run through Netlify AI Gateway with no API keys.</p></div>
   <div><p>The sample reader is made up; the links are real and belong to their authors. Pasted piles are private, unlisted and deleted after 7 days.</p>
   <p><a href="/k/sample">The sample keepsake</a> · <button class="linkish" type="button" data-open="how">How this was made</button></p></div>
 </footer>`;

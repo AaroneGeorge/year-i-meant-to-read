@@ -258,6 +258,14 @@ export const LET_GO_SQL = {
   del: `DELETE FROM items WHERE library_id = $1 AND decision = 'let_go' RETURNING id`,
   keepsake: `INSERT INTO keepsakes (id, library_id, snapshot, letter, delete_token_hash)
 VALUES ($1, $2, $3, $4, $5) RETURNING serial`,
+  /** Taking a keepsake down: blank it, detach it, and report the pile it came from (deleted next; its rows cascade).
+   * Its ledger rows keep only task, model, tokens and cost, and lose their link to it. */
+  takeDown: `WITH old AS (SELECT library_id FROM keepsakes WHERE id = $1)
+UPDATE keepsakes SET deleted_at = now(), snapshot = '{}'::jsonb, letter = '', library_id = NULL
+WHERE id = $1 AND delete_token_hash = $2 AND deleted_at IS NULL
+RETURNING serial, (SELECT library_id FROM old) AS lib`,
+  forgetCalls: `UPDATE ai_calls SET library_id = NULL WHERE library_id = $1`,
+  dropPile: `DELETE FROM libraries WHERE id = $1 AND kind = 'paste'`,
 };
 
 export interface QueryResult<T = Record<string, unknown>> {

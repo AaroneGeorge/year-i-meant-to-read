@@ -1,5 +1,6 @@
 // One way to call a model: through Netlify AI Gateway with the official SDKs (no keys in code), a token ceiling,
-// a 20-second timeout, one retry, strict JSON, and a ledger row for every attempt.
+// a deadline that keeps the whole call inside the ~30 s synchronous function limit (11 s an attempt; a retry only
+// if 12 s remain), strict JSON, and a ledger row for every attempt.
 
 import Anthropic from "@anthropic-ai/sdk";
 import OpenAI from "openai";
@@ -19,8 +20,16 @@ export interface ModelCall<T> {
   libraryId?: string | null;
   /** Throws if the parsed JSON is not usable. */
   validate: (raw: unknown) => T;
+  /** Longest single attempt. Default 11 s. */
   timeoutMs?: number;
+  /** Absolute time (epoch ms) by which the call must be over, attempts and retry included. Default: 24 s from now.
+   * Handlers that still have database work to do after the call pass an earlier one. */
+  deadline?: number;
 }
+
+export const ATTEMPT_MS = 11_000;
+const RETRY_NEEDS_MS = 12_000;
+const DEFAULT_BUDGET_MS = 24_000;
 
 export interface ModelResult<T> {
   data: T;
@@ -103,10 +112,18 @@ async function once(call: ModelCall<unknown>, signal: AbortSignal) {
 export async function callModel<T>(call: ModelCall<T>): Promise<ModelResult<T>> {
   const ledger: LedgerRow[] = [];
   let lastErr: unknown = null;
+  const deadline = call.deadline ?? Date.now() + DEFAULT_BUDGET_MS;
   for (let attempt = 0; attempt < 2; attempt++) {
+    const left = deadline - Date.now();
+    if (attempt > 0 && left < RETRY_NEEDS_MS) break;
+    const budget = Math.min(call.timeoutMs ?? ATTEMPT_MS, left - 300);
+    if (budget < 2_000) {
+      lastErr ??= new Error("no time left before the deadline");
+      break;
+    }
     const t0 = Date.now();
     const ac = new AbortController();
-    const timer = setTimeout(() => ac.abort(), call.timeoutMs ?? 20_000);
+    const timer = setTimeout(() => ac.abort(), budget);
     let tokensIn = 0;
     let tokensOut = 0;
     let model = call.model;
@@ -129,8 +146,12 @@ export async function callModel<T>(call: ModelCall<T>): Promise<ModelResult<T>> 
     } catch (e) {
       lastErr = e;
       const ms = Date.now() - t0;
-      // A failed attempt still costs whatever tokens came back.
-      ledger.push(row(call, model, tokensIn, tokensOut, safeCredits(model, tokensIn, tokensOut), ms, false));
+      // A failed attempt still costs whatever tokens came back. An attempt we cut off returned no usage, so it is
+      // charged pessimistically: the prompt's rough token count in, the full ceiling out.
+      const aborted = ac.signal.aborted && tokensIn === 0;
+      const estIn = aborted ? Math.ceil((call.system.length + call.user.length) / 4) : tokensIn;
+      const estOut = aborted ? call.maxTokens : tokensOut;
+      ledger.push(row(call, model, estIn, estOut, safeCredits(model, estIn, estOut), ms, false));
     } finally {
       clearTimeout(timer);
     }

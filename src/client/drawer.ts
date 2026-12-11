@@ -136,10 +136,10 @@ export function openHow(h: HowData) {
     "How this was made",
     "Two Netlify primitives, doing different jobs",
     `<div class="prose">
-    <p><b>Netlify Database</b> holds the pile (libraries, items, topics, picks, highlights, ideas and the sources they cite, keepsakes, and a ledger of every model call). Every number on the page is a named SQL query; open any one, read it, and run it live.</p>
+    <p><b>Netlify Database</b> holds the pile (libraries, items, topics, picks, highlights, ideas and the sources they cite, keepsakes, and a ledger of every model call). The figures come from named SQL queries; open one from any number with a dotted underline, read it, and run it live.</p>
     <p><b>Netlify AI Gateway</b> runs the models with no API keys in the code: Anthropic and OpenAI through their own SDKs, one model per task, each call recorded with its tokens, credits and time.</p>
     <p><b>Netlify Blobs</b> holds a small budget gate, so live runs cannot drain the free plan's credits: the database is only woken when a run is allowed. When the day's budget is spent you see the recorded run, labelled as recorded.</p>
-    <p>Built on deploy previews, each with its own database branch; the schema and the sample were applied as migrations before the production deploy. The sample page is static HTML built from the stored results, so it loads without waking anything.</p></div>
+    <p>The schema and the sample were applied as migrations before the production deploy. The sample page is static HTML built from the same migrations and SQL, so it loads without waking anything; after the deploy, each stored result was run again live against the production database and matched.</p></div>
     <h3>One model per task</h3>
     <table class="how-table"><thead><tr><th>Task</th><th>Model</th><th>Why</th></tr></thead><tbody>${TASKS.map(
       ([t, m, w]) => `<tr><td>${esc(t)}</td><td class="mono">${esc(m)}</td><td>${esc(w)}</td></tr>`,

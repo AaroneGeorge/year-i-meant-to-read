@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { emptyDay, emptyMeta, GateCore } from "../netlify/lib/gate-core.ts";
-import { capsFor, AWAKE_MS } from "../netlify/lib/schedule.ts";
+import { capsFor, AWAKE_MS, proofAllowance } from "../netlify/lib/schedule.ts";
 
 const at = (iso: string) => new Date(iso);
 const gate = (now: Date, override = {}) => new GateCore(emptyDay(now), emptyMeta(), capsFor(now, override), now);
@@ -16,11 +16,30 @@ describe("schedule", () => {
   it("settings override merges", () => {
     const c = capsFor(at("2026-12-16T00:00:00Z"), { wakes: 2, perIp: { paste: 9 } as any });
     expect(c.wakes).toBe(2);
-    expect(c.perIp).toEqual({ proof: 6, paste: 9, live: 40, letgo: 3 });
+    expect(c.perIp).toEqual({ proof: 6, paste: 9, live: 40, letgo: 3, wake: 6 });
   });
 });
 
 describe("AI lanes", () => {
+  it("the proof lane opens by the hour, never below three runs", () => {
+    const caps = capsFor(at("2026-12-16T00:10:00Z"));
+    expect(proofAllowance(caps, at("2026-12-16T00:10:00Z"))).toBeCloseTo(0.09); // 1.2/24 = 0.05, floor 3 runs
+    expect(proofAllowance(caps, at("2026-12-16T11:30:00Z"))).toBeCloseTo(0.6);
+    expect(proofAllowance(caps, at("2026-12-16T23:59:00Z"))).toBeCloseTo(1.2);
+    const g = gate(at("2026-12-16T01:00:00Z")); // 0.1 open
+    g.chargeAi("proof", 0.09);
+    expect(g.checkAi("proof", "ip", "proof", 0.03).reason).toBe("ai_budget");
+    g.now = at("2026-12-16T02:00:00Z"); // 0.15 open
+    expect(g.checkAi("proof", "ip", "proof", 0.03).ok).toBe(true);
+  });
+  it("reconciling a reservation never goes below zero", () => {
+    const g = gate(at("2026-12-16T12:00:00Z"));
+    g.chargeAi("public", 0.25);
+    g.chargeAi("public", 0.05 - 0.25);
+    expect(g.day.ai.public).toBeCloseTo(0.05);
+    g.chargeAi("public", -1);
+    expect(g.day.ai.public).toBe(0);
+  });
   it("the proof lane is separate from the public lane", () => {
     const g = gate(at("2026-12-16T12:00:00Z"));
     g.chargeAi("public", 3); // public lane spent
@@ -72,8 +91,39 @@ describe("database wake windows", () => {
     const g = gate(now);
     g.day.wakes = 18;
     expect(g.checkDb(null, null)).toMatchObject({ ok: false, reason: "db_budget" });
-    g.meta.lastDbTouch = now.getTime() - 60_000;
+    g.meta.windowStart = now.getTime() - 60_000;
     expect(g.checkDb(null, null)).toEqual({ ok: true, newWindow: false });
+  });
+  it("touches inside a window do not extend it: a poller pays a new window every AWAKE_MS", () => {
+    const t0 = at("2026-12-16T12:00:00Z").getTime();
+    const g = gate(new Date(t0));
+    g.touchDb(g.checkDb(null, null).newWindow!);
+    // Poll every minute for an hour.
+    for (let m = 1; m <= 60; m++) {
+      g.now = new Date(t0 + m * 60_000);
+      const v = g.checkDb(null, null);
+      if (!v.ok) break;
+      g.touchDb(Boolean(v.newWindow));
+    }
+    // 4.5-minute windows: one hour of polling costs at least 12 windows, capped by the day's 18.
+    expect(g.day.wakes).toBeGreaterThanOrEqual(12);
+    expect(g.day.wakes).toBeLessThanOrEqual(18);
+  });
+  it("each visitor may open only a few windows a day", () => {
+    const t0 = at("2026-12-16T12:00:00Z").getTime();
+    const g = gate(new Date(t0));
+    for (let i = 0; i < 6; i++) {
+      g.now = new Date(t0 + i * (AWAKE_MS + 1000));
+      const v = g.checkDb("ip1", null);
+      expect(v.ok).toBe(true);
+      g.touchDb(true, "ip1");
+    }
+    g.now = new Date(t0 + 6 * (AWAKE_MS + 1000));
+    expect(g.checkDb("ip1", null)).toMatchObject({ ok: false, reason: "ip_limit" });
+    expect(g.checkDb("ip2", null).ok).toBe(true);
+    // Inside a window someone else opened, the visitor is not charged.
+    g.touchDb(true, "ip2");
+    expect(g.checkDb("ip1", null)).toEqual({ ok: true, newWindow: false });
   });
   it("a new UTC day starts fresh", () => {
     const day = emptyDay(at("2026-12-15T23:00:00Z"));

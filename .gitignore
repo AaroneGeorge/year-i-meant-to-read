@@ -6,3 +6,4 @@ dist/
 *.log
 qa/tmp/
 graphify-out/
+PROGRESS.md

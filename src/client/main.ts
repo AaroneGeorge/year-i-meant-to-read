@@ -60,10 +60,11 @@ liveBtn.addEventListener("click", async () => {
           ? `Same columns as the recording, with new tokens and a new time: the model agreed with itself.`
           : `This time the model moved <b>${word(n)} ${n === 1 ? "title" : "titles"}</b>, highlighted. It is a live call, not a replay.`;
     } else {
-      diff.innerHTML = `${esc(r.message ?? "Live runs are not available right now.")} Showing the recorded run from ${esc(fmtDay(data.proof.recorded.at))}.`;
+      // Whatever the reason (budget, visitor limit, a model hiccup), the page only says what it is showing.
+      diff.textContent = `This is the recorded run from ${fmtDay(data.proof.recorded.at)}.`;
     }
   } catch {
-    diff.textContent = `The live run did not come back in time. Showing the recorded run from ${fmtDay(data.proof.recorded.at)}.`;
+    diff.textContent = `This is the recorded run from ${fmtDay(data.proof.recorded.at)}.`;
   } finally {
     clearInterval(tick);
     liveBtn.disabled = false;

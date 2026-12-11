@@ -114,7 +114,7 @@ export function renderKeepsake(opts: { snapshot: KeepsakeSnapshot; letter: strin
 
 export function renderKeepsakeGone(kind: "deleted" | "missing" | "resting"): string {
   const text = {
-    deleted: ["This edition was taken down.", "Its owner deleted it. Nothing of it is kept."],
+    deleted: ["This edition was taken down.", "Its owner deleted it, with the pile it came from. Only its serial number stays, so later editions keep theirs."],
     missing: ["There is no edition at this address.", "Check the link, or start your own."],
     resting: ["This edition is in the archive, and the archive is resting.", "Try again shortly. Meanwhile, here is the sample edition."],
   }[kind];
@@ -125,7 +125,7 @@ export function renderKeepsakeGone(kind: "deleted" | "missing" | "resting"): str
 export function renderDeletePage(id: string): string {
   return `<main class="edition wrap"><h1 class="ed-title">The Year I Meant to Read</h1>
   <div class="ed-empty" id="del" data-id="${esc(id)}"><h2>Delete this edition?</h2>
-  <p>This takes the page at <a href="/k/${esc(id)}">/k/${esc(id)}</a> down for good. Nothing of it is kept.</p>
+  <p>This takes the page at <a href="/k/${esc(id)}">/k/${esc(id)}</a> down for good, and deletes the pile it came from (the three titles you kept included). Only the serial number stays, marked deleted.</p>
   <p><button class="btn accent" type="button" id="del-go">Delete it</button> <a class="btn ghost" href="/k/${esc(id)}">Keep it</a></p>
   <p class="muted small" id="del-out" role="status"></p></div></main>`;
 }

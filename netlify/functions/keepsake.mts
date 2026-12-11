@@ -22,15 +22,19 @@ export default async (req: Request, context: Context) => {
   if (!validId("k", id)) return html(page("Not found", `/k/${id}`, renderKeepsakeGone("missing")), 404, SHORT);
   if (isDelete) return html(page("Delete this edition", `/k/${id}/delete`, renderDeletePage(id)), 200, SHORT);
 
+  // A cache miss reaches here (a first view, or after a purge). Reserve before touching the database: a new wake
+  // window counts against the day and the visitor.
   const gate = await openGate(context);
-  const v = gate.core.checkDb(null, null);
+  const v = await gate.commit((c) => {
+    const v = c.checkDb(gate.ip, null);
+    if (v.ok) c.touchDb(Boolean(v.newWindow), gate.ip);
+    return v;
+  });
   if (!v.ok) return html(page("Resting", `/k/${id}`, renderKeepsakeGone("resting")), 503, { ...SHORT, "retry-after": "600" });
   let row;
   try {
     const r = await dbPool().query(`SELECT serial, snapshot, letter, created_at, deleted_at FROM keepsakes WHERE id = $1`, [id]);
     row = r.rows[0];
-    gate.core.touchDb(Boolean(v.newWindow));
-    await gate.save();
   } catch (e) {
     console.error("keepsake", e);
     return html(page("Resting", `/k/${id}`, renderKeepsakeGone("resting")), 503, { ...SHORT, "retry-after": "300" });

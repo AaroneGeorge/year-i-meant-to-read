@@ -5,19 +5,20 @@
 export interface Caps {
   /** AI credits a day for pastes, letters and anything else visitors start. */
   aiPublic: number;
-  /** AI credits a day reserved for "Run it again, live". Never shared with the public lane. */
+  /** AI credits a day reserved for "Run it again, live". Never shared with the public lane. Released by the hour
+   * (see proofAllowance), so the lane is never empty for the rest of a UTC day. */
   aiProof: number;
   /** Database wake windows a day (each one keeps the database up at least 5 minutes). */
   wakes: number;
-  /** Per visitor (hashed IP), per day. */
-  perIp: { proof: number; paste: number; live: number; letgo: number };
+  /** Per visitor (hashed IP), per day. `wake` counts the database wake windows a visitor's requests opened. */
+  perIp: { proof: number; paste: number; live: number; letgo: number; wake: number };
   /** Lifetime ceilings across the whole month, a backstop for the 300-credit Free plan. */
   lifetime: { ai: number; wakes: number };
   /** Set true to stop every live call at once (the static site keeps working). */
   paused: boolean;
 }
 
-const PER_IP = { proof: 6, paste: 3, live: 40, letgo: 3 };
+const PER_IP = { proof: 6, paste: 3, live: 40, letgo: 3, wake: 6 };
 const LIFETIME = { ai: 40, wakes: 140 };
 
 export const SCHEDULE: Array<{ from: string; caps: Omit<Caps, "perIp" | "lifetime" | "paused"> }> = [
@@ -32,8 +33,19 @@ export const SCHEDULE: Array<{ from: string; caps: Omit<Caps, "perIp" | "lifetim
 
 /** Pessimistic credit cost of one wake window (5 minutes at 1 compute unit, 10 credits a unit-hour). */
 export const WAKE_CREDITS = 0.84;
-/** A database touched less than this long ago is still awake, so a call costs no new window. */
+/** A wake window lasts this long from the moment it opened, however many requests land in it. A request after that
+ * opens (and pays for) a new window, so a client polling every few minutes cannot keep the database up for free. */
 export const AWAKE_MS = 4.5 * 60 * 1000;
+
+/** A proof run costs about this much; the hourly release never drops below PROOF_FLOOR_RUNS of them. */
+export const PROOF_RUN_CREDITS = 0.03;
+const PROOF_FLOOR_RUNS = 3;
+
+/** How much of the day's proof lane is open by this UTC hour: cap * (hour + 1) / 24, never under three runs. */
+export function proofAllowance(caps: Caps, now: Date): number {
+  const released = (caps.aiProof * (now.getUTCHours() + 1)) / 24;
+  return Math.min(caps.aiProof, Math.max(released, PROOF_FLOOR_RUNS * PROOF_RUN_CREDITS));
+}
 
 export function utcDate(now: Date): string {
   return now.toISOString().slice(0, 10);

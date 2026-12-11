@@ -6,7 +6,7 @@ import type { KeepsakeSnapshot, KeptItem } from "../../src/shared/types.ts";
 import { ModelError } from "../lib/ai.ts";
 import { dbPool, inTransaction, runQueries, runQuery, writeLedger } from "../lib/db.ts";
 import { openGate, type Gate } from "../lib/gate.ts";
-import type { LedgerRow } from "../lib/gate-core.ts";
+import type { GateCore, LedgerRow } from "../lib/gate-core.ts";
 import { json, NOT_FOUND, readJson } from "../lib/http.ts";
 import { hashToken, newId, newToken, validId } from "../lib/ids.ts";
 import { writeLetter, type LetterFacts } from "../lib/tasks.ts";
@@ -25,18 +25,32 @@ export default async (req: Request, context: Context) => {
   return NOT_FOUND();
 };
 
-/** Open the gate for a database call; on refusal, the caller keeps showing stored results. */
-async function dbGate(context: Context, action: "live" | "letgo" | null) {
+const NOT_EXPIRED = `(expires_at IS NULL OR expires_at > now())`;
+
+/**
+ * Reserve a database call in one saved gate write: check the visitor and the day, count the visitor's action, open
+ * a wake window if one is needed (charged to the day and to the visitor), and take any ledger rows queued while the
+ * database slept. On refusal the caller keeps showing stored results.
+ */
+async function dbGate(context: Context, action: "live" | "letgo" | null, extra?: (c: GateCore, gate: Gate) => unknown) {
   const gate = await openGate(context);
-  const v = gate.core.checkDb(action ? gate.ip : null, action);
-  return { gate, v };
+  const r = await gate.commit((c) => {
+    const v = c.checkDb(gate.ip, action);
+    if (!v.ok) return { v, pending: [] as LedgerRow[], extra: undefined as unknown };
+    const more = extra?.(c, gate);
+    if (action) c.countIp(gate.ip, action);
+    c.touchDb(Boolean(v.newWindow), gate.ip);
+    return { v, pending: c.takePending(), extra: more };
+  });
+  return { gate, ...r };
 }
 
-async function touched(gate: Gate, newWindow: boolean | undefined) {
-  gate.core.touchDb(Boolean(newWindow));
-  const pending = gate.core.takePending();
-  if (pending.length) await writeLedger(pending).catch(() => gate.core.queueLedger(pending));
-  await gate.save();
+/** Write the ledger rows a request took from the queue; if the write fails, put them back. */
+async function flush(gate: Gate, pending: LedgerRow[]) {
+  if (!pending.length) return;
+  await writeLedger(pending).catch(() =>
+    gate.commit((c) => c.queueLedger(pending)).catch((e) => console.error("gate requeue", e instanceof Error ? e.message : e)),
+  );
 }
 
 /** "Run it live" in the query drawer. Cached at the edge for 30 seconds. */
@@ -44,31 +58,34 @@ async function liveQuery(lib: string, name: string, context: Context) {
   if (lib !== "sample" && !validId("y", lib)) return NOT_FOUND();
   const def = QUERIES[name as QueryName];
   if (!def || !def.live) return NOT_FOUND();
-  const { gate, v } = await dbGate(context, "live");
+  const { gate, v, pending } = await dbGate(context, "live");
   if (!v.ok) return json({ mode: "resting", message: v.message });
-  gate.core.countIp(gate.ip, "live");
   const r = await runQuery(def.name, lib);
-  await touched(gate, v.newWindow);
+  await flush(gate, pending);
   return json({ mode: "live", wokeDb: Boolean(v.newWindow), ...r }, 200, {
     "Netlify-CDN-Cache-Control": "public, durable, max-age=30",
     "Netlify-Cache-Tag": `q-${lib}`,
   });
 }
 
-/** A pasted pile, read back from the database. */
+/** A pasted pile, read back from the database. Cached at the edge for a minute (purged when the pile is let go),
+ * so a page left open and reloading does not wake the database again and again. */
 async function readPile(id: string, context: Context) {
   if (!validId("y", id)) return NOT_FOUND();
-  const { gate, v } = await dbGate(context, null);
+  const { gate, v, pending } = await dbGate(context, null);
   if (!v.ok) return json({ mode: "resting", message: v.message });
-  const lib = await dbPool().query(`SELECT let_go_at, expires_at FROM libraries WHERE id = $1 AND kind = 'paste'`, [id]);
+  const lib = await dbPool().query(`SELECT let_go_at FROM libraries WHERE id = $1 AND kind = 'paste' AND ${NOT_EXPIRED}`, [id]);
   if (!lib.rows.length) {
-    await touched(gate, v.newWindow);
+    await flush(gate, pending);
     return json({ mode: "gone", message: "This pile is not here. Pasted piles are deleted after 7 days, or when you let them go." }, 404);
   }
   const results = await runQueries([...PASTE_QUERIES, "pile"], id);
   const k = await dbPool().query(`SELECT id, serial FROM keepsakes WHERE library_id = $1 AND deleted_at IS NULL ORDER BY serial DESC LIMIT 1`, [id]);
-  await touched(gate, v.newWindow);
-  return json({ mode: "stored", libraryId: id, letGoAt: lib.rows[0].let_go_at, keepsake: k.rows[0] ?? null, results });
+  await flush(gate, pending);
+  return json({ mode: "stored", libraryId: id, letGoAt: lib.rows[0].let_go_at, keepsake: k.rows[0] ?? null, results }, 200, {
+    "Netlify-CDN-Cache-Control": "public, durable, max-age=60",
+    "Netlify-Cache-Tag": `p-${id}`,
+  });
 }
 
 function templateLetter(f: LetterFacts): string {
@@ -85,15 +102,25 @@ function templateLetter(f: LetterFacts): string {
 async function letGo(id: string, req: Request, context: Context) {
   if (!validId("y", id)) return NOT_FOUND();
   const body = await readJson(req).catch(() => ({}));
-  const { gate, v } = await dbGate(context, "letgo");
+  const t0 = Date.now();
+  // One reservation: the let-go itself, and (asked before the let-go is counted) whether the letter may use a model.
+  const { gate, v, pending, extra } = await dbGate(context, "letgo", (c, g) => {
+    const ai = c.checkAi("public", g.ip, "letgo", LETTER_ESTIMATE);
+    if (ai.ok) c.chargeAi("public", LETTER_ESTIMATE);
+    return ai.ok;
+  });
   if (!v.ok) return json({ mode: "resting", message: v.message });
-  gate.core.countIp(gate.ip, "letgo");
+  const letterReserved = Boolean(extra);
+  const release = () => (letterReserved ? settleLetter(gate, []) : Promise.resolve());
 
-  const lib = await dbPool().query(`SELECT let_go_at FROM libraries WHERE id = $1 AND kind = 'paste'`, [id]);
-  if (!lib.rows.length) return json({ mode: "gone", message: "This pile is not here any more." }, 404);
+  const lib = await dbPool().query(`SELECT let_go_at FROM libraries WHERE id = $1 AND kind = 'paste' AND ${NOT_EXPIRED}`, [id]);
+  if (!lib.rows.length) {
+    await Promise.all([flush(gate, pending), release()]);
+    return json({ mode: "gone", message: "This pile is not here any more." }, 404);
+  }
   if (lib.rows[0].let_go_at) {
     const k = await dbPool().query(`SELECT id FROM keepsakes WHERE library_id = $1 ORDER BY serial DESC LIMIT 1`, [id]);
-    await touched(gate, v.newWindow);
+    await Promise.all([flush(gate, pending), release()]);
     return json({ mode: "done", message: "You already let this pile go.", keepsakeId: k.rows[0]?.id ?? null }, 409);
   }
   const r = await runQueries(["hero", "topics", "jury_agreement", "ledger", "pile"], id);
@@ -116,17 +143,18 @@ async function letGo(id: string, req: Request, context: Context) {
   let letter = templateLetter(facts);
   let letterSource: "model" | "template" = "template";
   let letterLedger: LedgerRow[] = [];
-  const ai = gate.core.checkAi("public", gate.ip, "letgo", 0.02);
-  if (ai.ok) {
+  if (letterReserved) {
     try {
-      const l = await writeLetter(facts, { lane: "public", libraryId: id });
+      // Leave time for the transaction below inside the ~30 s function limit.
+      const l = await writeLetter(facts, { lane: "public", libraryId: id, deadline: t0 + 20_000 });
       letter = l.data.letter;
       letterSource = "model";
       letterLedger = l.ledger;
-      gate.core.chargeAi("public", l.credits);
     } catch (e) {
+      // Failed attempts still cost tokens: they are charged below and kept in the ledger.
       if (e instanceof ModelError) letterLedger = e.ledger;
     }
+    await settleLetter(gate, letterLedger);
   }
 
   const keepsakeId = newId("k");
@@ -148,10 +176,14 @@ async function letGo(id: string, req: Request, context: Context) {
     snapshot.deleted = del.rows.length;
     const k = await c.query(LET_GO_SQL.keepsake, [keepsakeId, id, JSON.stringify(snapshot), letter, hashToken(token)]);
     await c.query(`UPDATE libraries SET let_go_at = now() WHERE id = $1`, [id]);
-    await writeLedger(letterLedger, c);
+    await writeLedger([...pending, ...letterLedger], c);
     return { deleted: del.rows.length, serial: k.rows[0].serial as number };
+  }).catch(async (e) => {
+    // Nothing was deleted; keep the ledger rows for the next request.
+    await gate.commit((c) => c.queueLedger([...pending, ...letterLedger])).catch(() => {});
+    throw e;
   });
-  await touched(gate, v.newWindow);
+  await purgeCache({ tags: [`p-${id}`, `q-${id}`] }).catch((e) => console.error("purge", e));
   return json({
     mode: "done",
     deleted: out.deleted,
@@ -164,24 +196,45 @@ async function letGo(id: string, req: Request, context: Context) {
   });
 }
 
+/** Take a keepsake down with its one-time token. Its page, its letter and the pile rows behind it are deleted; only
+ * the serial number stays, marked deleted, so later editions keep their numbers. */
 async function deleteKeepsake(id: string, req: Request, context: Context) {
   if (!validId("k", id)) return NOT_FOUND();
   const body = await readJson(req).catch(() => ({}));
   const token = String(body?.token ?? "");
   if (!token) return json({ error: "The delete link is incomplete." }, 400);
   // Taking your own page down always runs: it is token-checked, rare, and a privacy promise. The gate only records
-  // the database wake; the function's rate-limit rule still applies.
+  // the wake window it may open; the function's rate-limit rule still applies.
   const gate = await openGate(context);
-  const woke = !gate.core.isAwake();
-  const r = await dbPool().query(
-    `UPDATE keepsakes SET deleted_at = now(), snapshot = '{}'::jsonb, letter = ''
-     WHERE id = $1 AND delete_token_hash = $2 AND deleted_at IS NULL RETURNING serial`,
-    [id, hashToken(token)],
-  );
-  await touched(gate, woke);
-  if (!r.rows.length) return json({ error: "That link does not match this page, or the page is already gone." }, 403);
-  await purgeCache({ tags: [`k-${id}`] }).catch((e) => console.error("purge", e));
-  return json({ mode: "deleted", serial: r.rows[0].serial });
+  const pending = await gate.commit((c) => {
+    c.touchDb(!c.isAwake(), gate.ip);
+    return c.takePending();
+  });
+  const out = await inTransaction(async (c) => {
+    const r = await c.query(LET_GO_SQL.takeDown, [id, hashToken(token)]);
+    if (!r.rows.length) return null;
+    const lib = r.rows[0].lib as string | null;
+    if (lib) {
+      await c.query(LET_GO_SQL.forgetCalls, [lib]);
+      await c.query(LET_GO_SQL.dropPile, [lib]);
+    }
+    await writeLedger(pending, c);
+    return { serial: r.rows[0].serial as number, lib };
+  });
+  if (!out) {
+    await flush(gate, pending);
+    return json({ error: "That link does not match this page, or the page is already gone." }, 403);
+  }
+  await purgeCache({ tags: [`k-${id}`, ...(out.lib ? [`p-${out.lib}`, `q-${out.lib}`] : [])] }).catch((e) => console.error("purge", e));
+  return json({ mode: "deleted", serial: out.serial });
+}
+
+const LETTER_ESTIMATE = 0.05;
+
+/** Replace the letter's reserved estimate with what its attempts really cost. */
+async function settleLetter(gate: Gate, rows: LedgerRow[]) {
+  const cost = rows.reduce((t, r) => t + r.credits, 0);
+  await gate.commit((c) => c.chargeAi("public", cost - LETTER_ESTIMATE)).catch((e) => console.error("gate settle", e instanceof Error ? e.message : e));
 }
 
 export const config: Config = {

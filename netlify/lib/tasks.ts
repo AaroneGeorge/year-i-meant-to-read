@@ -100,9 +100,10 @@ function validateTopics(raw: unknown, ids: Set<string>, opts: { min: number; max
 
 /** Assign titles to fixed topics (columns). "Run it again, live" uses it for twelve sample titles; the sample run
  * uses it in chunks for 250. */
-export function assignTopics(items: TitleIn[], columns: Array<{ slug: string; name: string }>, opts: { lane: string; task: string; libraryId?: string | null }) {
+export function assignTopics(items: TitleIn[], columns: Array<{ slug: string; name: string }>, opts: { lane: string; task: string; libraryId?: string | null; deadline?: number }) {
   const ids = new Set(items.map((i) => i.id));
   return callModel<TopicSort>({
+    deadline: opts.deadline,
     task: opts.task,
     lane: opts.lane,
     libraryId: opts.libraryId,
@@ -121,8 +122,8 @@ Reply as {"assign": {"<id>": "<topic slug>", ...}} with every id.`,
   });
 }
 
-export function sortIntoColumns(items: TitleIn[], columns: Array<{ slug: string; name: string }>, lane: string) {
-  return assignTopics(items, columns, { lane, task: "proof_sort" });
+export function sortIntoColumns(items: TitleIn[], columns: Array<{ slug: string; name: string }>, lane: string, deadline?: number) {
+  return assignTopics(items, columns, { lane, task: "proof_sort", deadline });
 }
 
 /** Propose topic names for a large pile (names only; assignment is a separate, chunked call). */
@@ -188,17 +189,19 @@ export function pickWithProvider(
   items: TitleIn[],
   want: number,
   context: string,
-  opts: { lane: string; libraryId?: string | null; task: string },
+  opts: { lane: string; libraryId?: string | null; task: string; deadline?: number },
 ) {
   const ids = new Set(items.map((i) => i.id));
   return callModel<Picks>({
+    deadline: opts.deadline,
     task: opts.task,
     lane: opts.lane,
     libraryId: opts.libraryId,
     provider,
     model: provider === "anthropic" ? MODELS.sort : MODELS.second,
     maxTokens: provider === "anthropic" ? 200 + want * 60 : 400 + want * 80,
-    timeoutMs: items.length > 60 ? 45_000 : 20_000,
+    // The 250-title sample pick needs longer than a visitor's 40-title paste.
+    timeoutMs: items.length > 60 ? 23_000 : undefined,
     system: PREAMBLE,
     user: `${context}
 ${PICK_RULES}
@@ -214,10 +217,11 @@ Reply as {"picks": [{"id": "<id>", "reason": "..."}]}.`,
 export interface PasteSort extends TopicSort, Picks {}
 
 /** A paste in one call: topics, assignment and three picks. The second opinion runs in parallel on OpenAI. */
-export function sortPaste(items: TitleIn[], opts: { lane: string; libraryId?: string | null }) {
+export function sortPaste(items: TitleIn[], opts: { lane: string; libraryId?: string | null; deadline?: number }) {
   const ids = new Set(items.map((i) => i.id));
   const maxTopics = Math.max(2, Math.min(6, Math.ceil(items.length / 4)));
   return callModel<PasteSort>({
+    deadline: opts.deadline,
     task: "paste_sort",
     lane: opts.lane,
     libraryId: opts.libraryId,
@@ -245,8 +249,9 @@ export interface LetterFacts {
   extra?: string[];
 }
 
-export function writeLetter(facts: LetterFacts, opts: { lane: string; libraryId?: string | null }) {
+export function writeLetter(facts: LetterFacts, opts: { lane: string; libraryId?: string | null; deadline?: number }) {
   return callModel<{ letter: string }>({
+    deadline: opts.deadline,
     task: "letter",
     lane: opts.lane,
     libraryId: opts.libraryId,
