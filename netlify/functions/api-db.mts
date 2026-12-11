@@ -169,15 +169,16 @@ async function deleteKeepsake(id: string, req: Request, context: Context) {
   const body = await readJson(req).catch(() => ({}));
   const token = String(body?.token ?? "");
   if (!token) return json({ error: "The delete link is incomplete." }, 400);
-  const { gate, v } = await dbGate(context, "letgo");
-  if (!v.ok) return json({ mode: "resting", message: v.message });
-  gate.core.countIp(gate.ip, "letgo");
+  // Taking your own page down always runs: it is token-checked, rare, and a privacy promise. The gate only records
+  // the database wake; the function's rate-limit rule still applies.
+  const gate = await openGate(context);
+  const woke = !gate.core.isAwake();
   const r = await dbPool().query(
     `UPDATE keepsakes SET deleted_at = now(), snapshot = '{}'::jsonb, letter = ''
      WHERE id = $1 AND delete_token_hash = $2 AND deleted_at IS NULL RETURNING serial`,
     [id, hashToken(token)],
   );
-  await touched(gate, v.newWindow);
+  await touched(gate, woke);
   if (!r.rows.length) return json({ error: "That link does not match this page, or the page is already gone." }, 403);
   await purgeCache({ tags: [`k-${id}`] }).catch((e) => console.error("purge", e));
   return json({ mode: "deleted", serial: r.rows[0].serial });

@@ -19,7 +19,9 @@ function coverSvg(s: KeepsakeSnapshot, serial: number): string {
   let y = 452;
   const parts: string[] = [];
   for (const [i, t] of topics.entries()) {
-    const size = Math.round(20 + 26 * Math.sqrt(t.saved / maxT));
+    // Fraunces averages about 0.5 em per character; keep each name clear of the count column (W - 80 - 70 wide).
+    const fit = (W - 150) / (Math.min(t.name.length, 26) * 0.5);
+    const size = Math.round(Math.min(20 + 26 * Math.sqrt(t.saved / maxT), fit));
     const next = y + size + (i === 0 ? 0 : 10);
     if (next > floor) break;
     y = next;

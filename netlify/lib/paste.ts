@@ -28,8 +28,7 @@ export async function runPasteModels(pasted: PastedItem[], lane: string): Promis
   }
   const credits = ledger.reduce((s, r) => s + r.credits, 0);
   if (claude.status === "rejected") {
-    const e = new ModelError("sort failed", ledger);
-    throw e;
+    throw new ModelError(`sort failed: ${String(claude.reason?.message ?? claude.reason).slice(0, 240)}`, ledger);
   }
   return {
     items,

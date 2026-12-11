@@ -38,6 +38,7 @@ async function proof(context: Context) {
     const moved = PROOF.items.filter((i) => r.data.assign[i.id] !== PROOF.recorded.assign[i.id]).map((i) => i.id);
     return json({ mode: "live", assign: r.data.assign, moved, model: r.model, tokensIn: r.tokensIn, tokensOut: r.tokensOut, credits: r.credits, ms: r.ms, at: new Date().toISOString() });
   } catch (e) {
+    console.error("proof", e instanceof Error ? e.message : e);
     if (e instanceof ModelError) {
       gate.core.chargeAi("proof", e.ledger.reduce((s, x) => s + x.credits, 0));
       gate.core.queueLedger(e.ledger);
@@ -67,12 +68,18 @@ async function paste(req: Request, context: Context) {
   gate.core.countIp(gate.ip, "paste");
 
   // Wake the database while the models think, so the wake hides behind model latency.
-  const warm = db.ok ? dbPool().query("SELECT 1").then(() => true, () => false) : Promise.resolve(false);
+  // getDatabase() throws synchronously when no database is configured, so call it inside the chain.
+  const warm = db.ok
+    ? Promise.resolve()
+        .then(() => dbPool().query("SELECT 1"))
+        .then(() => true, (e) => (console.error("db warm", e instanceof Error ? e.message : e), false))
+    : Promise.resolve(false);
 
   let models;
   try {
     models = await runPasteModels(parsed.items, "public");
   } catch (e) {
+    console.error("paste models", e instanceof Error ? e.message : e);
     if (e instanceof ModelError) {
       gate.core.chargeAi("public", e.ledger.reduce((s, x) => s + x.credits, 0));
       gate.core.queueLedger(e.ledger);
