@@ -9,8 +9,8 @@
     "pct": 10
    }
   ],
-  "ms": 82.1,
-  "ranAt": "2026-12-11T11:12:23.761Z",
+  "ms": 63.1,
+  "ranAt": "2026-12-11T12:31:55.953Z",
   "build": true
  },
  "map": {
@@ -165,8 +165,8 @@
     "opened": 0
    }
   ],
-  "ms": 44.1,
-  "ranAt": "2026-12-11T11:12:23.809Z",
+  "ms": 44,
+  "ranAt": "2026-12-11T12:31:55.997Z",
   "build": true
  },
  "kept_coming_back": {
@@ -209,8 +209,8 @@
     "rank": 1
    }
   ],
-  "ms": 43.8,
-  "ranAt": "2026-12-11T11:12:23.853Z",
+  "ms": 47.2,
+  "ranAt": "2026-12-11T12:31:56.044Z",
   "build": true
  },
  "jury_agreement": {
@@ -460,8 +460,8 @@
     "verdict": "gpt"
    }
   ],
-  "ms": 42.7,
-  "ranAt": "2026-12-11T11:12:23.896Z",
+  "ms": 42.5,
+  "ranAt": "2026-12-11T12:31:56.087Z",
   "build": true
  },
  "citations": {
@@ -627,8 +627,8 @@
     "highlights": []
    }
   ],
-  "ms": 42.8,
-  "ranAt": "2026-12-11T11:12:23.938Z",
+  "ms": 42.6,
+  "ranAt": "2026-12-11T12:31:56.129Z",
   "build": true
  },
  "made": {
@@ -725,7 +725,7 @@
    }
   ],
   "ms": 43.8,
-  "ranAt": "2026-12-11T11:12:23.982Z",
+  "ranAt": "2026-12-11T12:31:56.173Z",
   "build": true
  },
  "punch_topic": {
@@ -738,8 +738,8 @@
     "opened": 0
    }
   ],
-  "ms": 41.9,
-  "ranAt": "2026-12-11T11:12:24.024Z",
+  "ms": 42.2,
+  "ranAt": "2026-12-11T12:31:56.215Z",
   "build": true
  },
  "punch_domain": {
@@ -751,8 +751,8 @@
     "saved": 12
    }
   ],
-  "ms": 42,
-  "ranAt": "2026-12-11T11:12:24.066Z",
+  "ms": 41.8,
+  "ranAt": "2026-12-11T12:31:56.257Z",
   "build": true
  },
  "topics": {
@@ -850,8 +850,8 @@
     "opened": 0
    }
   ],
-  "ms": 43.1,
-  "ranAt": "2026-12-11T11:12:24.109Z",
+  "ms": 42.3,
+  "ranAt": "2026-12-11T12:31:56.300Z",
   "build": true
  },
  "pile": {
@@ -3110,7 +3110,7 @@
    }
   ],
   "ms": 46,
-  "ranAt": "2026-12-11T11:12:24.155Z",
+  "ranAt": "2026-12-11T12:31:56.346Z",
   "build": true
  },
  "ledger": {
@@ -3266,10 +3266,80 @@
     "credits": 0.03532,
     "ms": 1524,
     "ok": true
+   },
+   {
+    "task": "letter_deadpan",
+    "provider": "openai",
+    "model": "gpt-5.4-nano",
+    "tokens_in": 414,
+    "tokens_out": 182,
+    "credits": 0.05585,
+    "ms": 3273,
+    "ok": true
+   },
+   {
+    "task": "letter_bedtime",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "tokens_in": 436,
+    "tokens_out": 170,
+    "credits": 0.06552,
+    "ms": 1404,
+    "ok": false
+   },
+   {
+    "task": "letter_bedtime",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "tokens_in": 436,
+    "tokens_out": 166,
+    "credits": 0.06444,
+    "ms": 1334,
+    "ok": false
+   },
+   {
+    "task": "letter_deadpan",
+    "provider": "openai",
+    "model": "gpt-5.4-nano",
+    "tokens_in": 414,
+    "tokens_out": 174,
+    "credits": 0.05405,
+    "ms": 2538,
+    "ok": true
+   },
+   {
+    "task": "letter_bedtime",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "tokens_in": 436,
+    "tokens_out": 172,
+    "credits": 0.06606,
+    "ms": 2005,
+    "ok": true
+   },
+   {
+    "task": "letter_bedtime",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "tokens_in": 436,
+    "tokens_out": 188,
+    "credits": 0.07038,
+    "ms": 1467,
+    "ok": true
+   },
+   {
+    "task": "letter_bedtime",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "tokens_in": 436,
+    "tokens_out": 161,
+    "credits": 0.06309,
+    "ms": 1392,
+    "ok": true
    }
   ],
-  "ms": 48.2,
-  "ranAt": "2026-12-11T11:12:24.204Z",
+  "ms": 41.8,
+  "ranAt": "2026-12-11T12:31:56.388Z",
   "build": true
  }
 }

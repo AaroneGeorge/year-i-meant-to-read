@@ -4,7 +4,7 @@ import type { Config, Context } from "@netlify/functions";
 import { parsePaste } from "../../src/shared/parse.ts";
 import { json, NOT_FOUND, readJson } from "../lib/http.ts";
 import { runPasteModels } from "../lib/paste.ts";
-import { assignTopics, extractLearned, pickWithProvider, proposeTopics, sortIntoColumns, writeLetter, writeMonthLines } from "../lib/tasks.ts";
+import { assignTopics, extractLearned, pickWithProvider, proposeTopics, rewriteLetter, sortIntoColumns, writeLetter, writeMonthLines } from "../lib/tasks.ts";
 import { ModelError } from "../lib/ai.ts";
 import { runQueries } from "../lib/db.ts";
 import { SAMPLE_QUERIES } from "../../src/queries.ts";
@@ -29,6 +29,8 @@ export default async (req: Request, context: Context) => {
         return json(await extractLearned(p.highlights, p.unread, { lane }));
       case "letter":
         return json(await writeLetter(p.facts, { lane }));
+      case "voice":
+        return json(await rewriteLetter(p.letter, p.voice, { lane }));
       case "proof":
         return json(await sortIntoColumns(p.items, p.columns, lane));
       case "snapshot":

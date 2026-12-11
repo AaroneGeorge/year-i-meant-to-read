@@ -7,7 +7,7 @@ import OpenAI from "openai";
 import { creditsFor } from "../../src/shared/credits.ts";
 import type { LedgerRow } from "./gate-core.ts";
 
-export type Provider = "anthropic" | "openai";
+export type Provider = "anthropic" | "openai" | "google";
 
 export interface ModelCall<T> {
   task: string;
@@ -52,6 +52,7 @@ export class ModelError extends Error {
 
 let anthropic: Anthropic | null = null;
 let openai: OpenAI | null = null;
+let google: any = null;
 
 export function gatewayReady(): boolean {
   return Boolean(process.env.ANTHROPIC_BASE_URL || process.env.NETLIFY_AI_GATEWAY_URL);
@@ -87,6 +88,19 @@ async function once(call: ModelCall<unknown>, signal: AbortSignal) {
     );
     const text = m.content.map((c) => (c.type === "text" ? c.text : "")).join("");
     return { text, model: m.model, tokensIn: m.usage.input_tokens, tokensOut: m.usage.output_tokens };
+  }
+  if (call.provider === "google") {
+    // Loaded on first use: only the sample's third voice calls Gemini.
+    const { GoogleGenAI } = await import("@google/genai");
+    google ??= new GoogleGenAI({});
+    const r: any = await google.models.generateContent({
+      model: call.model,
+      contents: call.user,
+      config: { systemInstruction: call.system, maxOutputTokens: call.maxTokens, responseMimeType: "application/json", abortSignal: signal },
+    });
+    const u = r.usageMetadata ?? {};
+    // Thinking tokens are billed as output.
+    return { text: String(r.text ?? ""), model: call.model, tokensIn: u.promptTokenCount ?? 0, tokensOut: (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0) };
   }
   openai ??= new OpenAI();
   const r = await openai.chat.completions.create(

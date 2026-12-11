@@ -1141,5 +1141,123 @@
    },
    "recordedAt": "2026-12-11T10:57:45.417Z"
   }
+ },
+ "voices": {
+  "deadpan": {
+   "data": {
+    "letter": "Dear January,\n\nI saved 250 things this year and opened 25. That leaves 218 I let go of without reading them. The Rust pile is still mostly untouched. Thirty-eight saved, two opened. Not proud, not hiding it.\n\nThe good news is I did more than hoard. I wrote a team guide on Postgres migrations, gave a meetup talk on one incident where the lock queue ate our Tuesday, and built evalkit, a small LLM eval harness. Those came from reading the Postgres and LLM stuff, which I did open.\n\nYou promised to learn Rust for the third year running. Start with the seven I kept for the last week, and open one before you open anything new. Mostly, keep the promise small enough to keep.\n\nDecember"
+   },
+   "ledger": [
+    {
+     "task": "letter_deadpan",
+     "lane": "sample",
+     "provider": "openai",
+     "model": "gpt-5.4-nano",
+     "tokens_in": 414,
+     "tokens_out": 182,
+     "credits": 0.05585,
+     "ms": 3273,
+     "ok": true,
+     "library_id": null,
+     "created_at": "2026-12-11T12:26:10.000Z"
+    },
+    {
+     "task": "letter_deadpan",
+     "lane": "sample",
+     "provider": "openai",
+     "model": "gpt-5.4-nano",
+     "tokens_in": 414,
+     "tokens_out": 174,
+     "credits": 0.05405,
+     "ms": 2538,
+     "ok": true,
+     "library_id": null,
+     "created_at": "2026-12-11T12:30:37.426Z"
+    }
+   ],
+   "model": "gpt-5.4-nano-2026-03-17",
+   "tokensIn": 414,
+   "tokensOut": 174,
+   "credits": 0.05405,
+   "ms": 2538
+  },
+  "bedtime": {
+   "data": {
+    "letter": "Dear January,\n\nOnce upon a year, you saved 250 things and opened 25, leaving 218 untouched. The Rust pile remained quiet with 38 saved and only two opened. It is alright to admit this. You did create a team guide on Postgres migrations, spoke at a meetup about an incident where the lock queue ate our Tuesday, and built evalkit. These grew from the Postgres and LLM work you actually read. The pile was not all lost.\n\nYou promised to learn Rust again. Please be kind. Look at the seven items you kept for this last week. Open just one before seeking anything new. Keep your promise small so it stays with you.\n\nDecember"
+   },
+   "ledger": [
+    {
+     "task": "letter_bedtime",
+     "lane": "sample",
+     "provider": "google",
+     "model": "gemini-3.1-flash-lite",
+     "tokens_in": 436,
+     "tokens_out": 170,
+     "credits": 0.06552,
+     "ms": 1404,
+     "ok": false,
+     "library_id": null,
+     "created_at": "2026-12-11T12:26:13.744Z"
+    },
+    {
+     "task": "letter_bedtime",
+     "lane": "sample",
+     "provider": "google",
+     "model": "gemini-3.1-flash-lite",
+     "tokens_in": 436,
+     "tokens_out": 166,
+     "credits": 0.06444,
+     "ms": 1334,
+     "ok": false,
+     "library_id": null,
+     "created_at": "2026-12-11T12:26:15.078Z"
+    },
+    {
+     "task": "letter_bedtime",
+     "lane": "sample",
+     "provider": "google",
+     "model": "gemini-3.1-flash-lite",
+     "tokens_in": 436,
+     "tokens_out": 172,
+     "credits": 0.06606,
+     "ms": 2005,
+     "ok": true,
+     "library_id": null,
+     "created_at": "2026-12-11T12:30:39.806Z"
+    },
+    {
+     "task": "letter_bedtime",
+     "lane": "sample",
+     "provider": "google",
+     "model": "gemini-3.1-flash-lite",
+     "tokens_in": 436,
+     "tokens_out": 188,
+     "credits": 0.07038,
+     "ms": 1467,
+     "ok": true,
+     "library_id": null,
+     "created_at": "2026-12-11T12:30:55.767Z"
+    },
+    {
+     "task": "letter_bedtime",
+     "lane": "sample",
+     "provider": "google",
+     "model": "gemini-3.1-flash-lite",
+     "tokens_in": 436,
+     "tokens_out": 161,
+     "credits": 0.06309,
+     "ms": 1392,
+     "ok": true,
+     "library_id": null,
+     "created_at": "2026-12-11T12:30:58.241Z"
+    }
+   ],
+   "model": "gemini-3.1-flash-lite",
+   "tokensIn": 436,
+   "tokensOut": 161,
+   "credits": 0.06309,
+   "ms": 1392
+  },
+  "note": "Bedtime: third take used. The first said 38 Rust items were 'kept' and added 'you opened what mattered most'; the second was close but softer on facts. Deadpan: first saved take used. Every call is in the ledger."
  }
 }

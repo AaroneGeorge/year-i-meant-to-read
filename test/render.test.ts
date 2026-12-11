@@ -32,3 +32,10 @@ describe("keepsake letter", () => {
     expect(html).toContain('<p class="sign">With affection and a little embarrassment,<br>December</p>');
   });
 });
+
+import { numbersIn } from "../netlify/lib/tasks.ts";
+describe("numbersIn", () => {
+  it("reads digits and spelled numbers", () => {
+    expect([...numbersIn("Thirty-eight saved, two opened; 218 let go, twenty one kept")].sort()).toEqual(["2", "21", "218", "38"].sort());
+  });
+});

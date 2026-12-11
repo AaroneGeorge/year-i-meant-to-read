@@ -1,4 +1,4 @@
-import { createHash, createHmac, randomBytes } from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 const ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"; // no 0/o, 1/l/i
 
@@ -32,8 +32,18 @@ export function validId(kind: "y" | "k", id: string): boolean {
   return check(kind, id.slice(0, 10)) === id.slice(10);
 }
 
-export function newToken(): string {
-  return randomBytes(18).toString("base64url");
+/**
+ * The one-time delete key for a keepsake: an HMAC of its id under the site secret. The database still stores only
+ * its hash and checks it, but a made-up key can be refused here, before anything wakes the database.
+ */
+export function deleteToken(keepsakeId: string): string {
+  return createHmac("sha256", secret()).update(`del:${keepsakeId}`).digest("base64url").slice(0, 24);
+}
+
+export function validDeleteToken(keepsakeId: string, token: string): boolean {
+  const want = Buffer.from(deleteToken(keepsakeId));
+  const got = Buffer.from(token);
+  return got.length === want.length && timingSafeEqual(got, want);
 }
 
 export function hashToken(token: string): string {

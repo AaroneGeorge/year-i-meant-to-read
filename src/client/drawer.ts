@@ -128,6 +128,8 @@ const TASKS: Array<[string, string, string]> = [
   ["What you learned, with citations", "claude-sonnet-5-5", "The one task that needs judgment. It ran once, on the sample; ideas without a highlight are dropped."],
   ["Month captions and goodbyes", "claude-haiku-5-5", "Words only. Every number beside them is printed from SQL."],
   ["The letter to January", "claude-haiku-5-5", "Written from the SQL numbers and nothing else."],
+  ["The letter, deadpan (sample edition)", "gpt-5.4-nano", "The same letter retold by a second provider. A check refuses any number the letter does not already state."],
+  ["The letter, bedtime (sample edition)", "gemini-3.1-flash-lite", "A third provider, same rule. Every take is in the ledger, including the ones not used."],
 ];
 
 export function openHow(h: HowData) {
@@ -137,7 +139,7 @@ export function openHow(h: HowData) {
     "Two Netlify primitives, doing different jobs",
     `<div class="prose">
     <p><b>Netlify Database</b> holds the pile (libraries, items, topics, picks, highlights, ideas and the sources they cite, keepsakes, and a ledger of every model call). The figures come from named SQL queries; open one from any number with a dotted underline, read it, and run it live.</p>
-    <p><b>Netlify AI Gateway</b> runs the models with no API keys in the code: Anthropic and OpenAI through their own SDKs, one model per task, each call recorded with its tokens, credits and time.</p>
+    <p><b>Netlify AI Gateway</b> runs the models with no API keys in the code: Anthropic, OpenAI and Google through their own SDKs, one model per task, each call recorded with its tokens, credits and time.</p>
     <p><b>Netlify Blobs</b> holds a small budget gate, so live runs cannot drain the free plan's credits: the database is only woken when a run is allowed. When the day's budget is spent you see the recorded run, labelled as recorded.</p>
     <p>The schema and the sample were applied as migrations before the production deploy. The sample page is static HTML built from the same migrations and SQL, so it loads without waking anything; after the deploy, each stored result was run again live against the production database and matched.</p></div>
     <h3>One model per task</h3>

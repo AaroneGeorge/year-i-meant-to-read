@@ -74,6 +74,10 @@ export function highlightSql(sql: string): string {
     .replace(/(\$\d)/g, '<span class="num">$1</span>');
 }
 
+/** Two take-away buttons under a kept list; wired by src/client/reading-list.ts. */
+export const exportButtons = (file: string) =>
+  `<div class="export" data-export-root data-file="${esc(file)}"><button class="btn ghost small" type="button" data-export="csv">Download ${esc(file)}</button><button class="btn ghost small" type="button" data-export="md">Copy as a Markdown reading list</button><span class="muted small" data-export-out aria-live="polite"></span></div>`;
+
 export function link(url: string | null | undefined, text: string, cls = ""): string {
   const href = safeHref(url);
   const c = cls ? ` class="${cls}"` : "";

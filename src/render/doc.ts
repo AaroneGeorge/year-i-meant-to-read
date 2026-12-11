@@ -13,6 +13,8 @@ export interface DocOpts {
   data?: unknown;
   noindex?: boolean;
   ogImage?: string;
+  /** A Markdown twin of this page. */
+  alternateMd?: string;
 }
 
 /** JSON inside a script tag: escape `<` so no string can close the tag. */
@@ -31,6 +33,7 @@ ${o.noindex ? '<meta name="robots" content="noindex, nofollow">' : ""}
 <meta name="theme-color" content="#f4efe6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="${SITE}${esc(o.path)}">
+${o.alternateMd ? `<link rel="alternate" type="text/markdown" href="${esc(o.alternateMd)}">` : ""}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(desc)}">

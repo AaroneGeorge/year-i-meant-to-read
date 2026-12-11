@@ -7,11 +7,14 @@ import { openHow, openQuery, wireDrawer } from "./drawer.ts";
 import { wirePaste } from "./paste.ts";
 import { runRitual, wireRitual, closeRitual } from "./ritual.ts";
 import { $, $$, flip, onceVisible, postOrGet, reduceMotion } from "./util.ts";
+import { wireExport } from "./reading-list.ts";
 
 const data: SampleData = JSON.parse(document.getElementById("data")!.textContent!);
 
 wireDrawer();
 wireRitual();
+const exp = document.querySelector<HTMLElement>("#seven [data-export-root]");
+if (exp) wireExport(exp, "#seven-list", { file: "seven.csv", heading: "Seven for the last week of 2026" });
 wirePaste({ tenTitles: data.tenTitles, recorded: data.recordedPaste });
 
 /* ---------------------------------------------------------------- query buttons and "how" */
@@ -38,6 +41,20 @@ if (!reduceMotion()) {
   });
 }
 
+/** Put the recorded run back (columns, ticker, badge), so a refused click after a live one never mixes the two. */
+function showRecorded() {
+  const r = data.proof.recorded;
+  if (badge.classList.contains("live")) {
+    flip(cols, () => {
+      cols.innerHTML = runColumns(data, r.assign, { animate: false });
+    });
+  }
+  ticker.innerHTML = tickerHtml(r, `recorded ${esc(fmtDay(r.at))} through Netlify AI Gateway, no API keys`);
+  badge.textContent = `recorded ${fmtDay(r.at)}`;
+  badge.classList.remove("live");
+  diff.textContent = `This is the recorded run from ${fmtDay(r.at)}.`;
+}
+
 liveBtn.addEventListener("click", async () => {
   liveBtn.disabled = true;
   const label = liveBtn.innerHTML;
@@ -61,10 +78,10 @@ liveBtn.addEventListener("click", async () => {
           : `This time the model moved <b>${word(n)} ${n === 1 ? "title" : "titles"}</b>, highlighted. It is a live call, not a replay.`;
     } else {
       // Whatever the reason (budget, visitor limit, a model hiccup), the page only says what it is showing.
-      diff.textContent = `This is the recorded run from ${fmtDay(data.proof.recorded.at)}.`;
+      showRecorded();
     }
   } catch {
-    diff.textContent = `This is the recorded run from ${fmtDay(data.proof.recorded.at)}.`;
+    showRecorded();
   } finally {
     clearInterval(tick);
     liveBtn.disabled = false;

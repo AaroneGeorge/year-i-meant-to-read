@@ -256,8 +256,14 @@ button {
   color: var(--ink);
   transition: min-height 0.25s var(--ease), border-color 0.2s;
 }
-.paste textarea:focus {
+/* Grows on focus and stays grown while it holds text or the strip is open, so tapping "use ten sample titles"
+   (which blurs it) does not pull the buttons out from under the finger. */
+.paste textarea:focus,
+.paste textarea:not(:placeholder-shown),
+.strip.open .paste textarea {
   min-height: 168px;
+}
+.paste textarea:focus {
   border-color: var(--ink);
   outline: none;
 }
@@ -1915,17 +1921,46 @@ pre.sql .cm {
   color: var(--ink-3);
 }
 .ed-colophon {
-  margin-top: 34px;
-  padding: 16px 0;
+  margin: 44px auto 0;
+  padding: 18px 0 6px;
   border-top: 3px double var(--ink);
-  font-size: 0.86rem;
+  max-width: 62ch;
+  text-align: center;
+  font-family: var(--serif);
+  font-variation-settings: "opsz" 14;
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: var(--ink-2);
-  max-width: 78ch;
+  text-wrap: pretty;
+}
+.ed-colophon .fleuron {
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.ed-colophon .caps {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--sans);
+  color: var(--ink-3);
 }
 .ed-colophon p {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
+}
+.ed-colophon .set {
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--ink-3);
+}
+.ed-colophon .mono {
+  font-size: 0.82em;
+}
+.ed-colophon a {
+  color: inherit;
 }
 .ed-actions {
+  justify-content: center;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -1968,4 +2003,132 @@ pre.sql .cm {
 /* The hidden attribute always wins over component display rules. */
 [hidden] {
   display: none !important;
+}
+
+/* ---------------------------------------------------------------- keepsake: progress dash, voices, export */
+/* A reading-progress line that will not go past the share of the pile that was actually opened. */
+.dash {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 40;
+  pointer-events: none;
+}
+.dash i {
+  display: block;
+  height: 100%;
+  width: min(var(--p, 0%), var(--share));
+  background: var(--accent);
+  transition: width 0.12s linear;
+}
+.dash span {
+  position: absolute;
+  top: 7px;
+  left: max(8px, min(var(--share), calc(100% - 300px)));
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 0.68rem/1.4 var(--sans);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.dash.say span {
+  opacity: 1;
+  transform: none;
+}
+.voice-head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.voice-head .caps {
+  margin: 0;
+}
+.voices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: var(--sans);
+}
+.voice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 6px 12px 5px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.2;
+}
+.voice + .voice {
+  border-left: 1px solid var(--rule-strong);
+}
+.voice b {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.voice span {
+  font-size: 0.68rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.voice[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.voice[aria-pressed="true"] span {
+  color: #d5cbb9;
+}
+.voice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+.export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 18px;
+}
+@media (max-width: 640px) {
+  .voices {
+    grid-template-columns: 1fr;
+  }
+  .voice {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 8px;
+    padding: 9px 12px;
+  }
+  .voice + .voice {
+    border-left: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .voice span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .masthead .title span {
+    display: none;
+  }
+  .masthead nav .linkish {
+    white-space: nowrap;
+  }
+}
+@media print {
+  .dash,
+  .voices,
+  .export {
+    display: none;
+  }
 }

@@ -43,4 +43,14 @@ export interface SampleData {
   results: Record<QueryName, QueryResult<any>>;
   letter: string;
   keepsakeSerial: number;
+  /** The letter in three voices by three providers, "straight" (the letter above) first. Sample keepsake only. */
+  voices?: Voice[];
+}
+
+export interface Voice {
+  key: string;
+  name: string;
+  model: string;
+  credits: number;
+  letter: string;
 }

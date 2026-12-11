@@ -1,7 +1,7 @@
 // Runs the sample through the same model tasks visitors use, on a deploy preview (gateway credentials exist only at
 // runtime), and writes seed/sample-ai.json. Usage:
 //   SAMPLE_URL=https://<deploy>--year-i-meant-to-read.netlify.app node scripts/make-sample.ts [step ...]
-// Steps: topics picks months learned letter proof paste (default: all, in that order; later steps reuse earlier output).
+// Steps: topics picks months learned letter voices proof paste (default: all, in that order; later steps reuse earlier output).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { parsePaste } from "../src/shared/parse.ts";
@@ -140,6 +140,11 @@ Their topics, saved / opened: ${stats.map((t) => `${t.name} ${t.saved}/${t.opene
       ],
     };
     out.letter = await step("letter", { facts });
+  }
+  if (s === "voices") {
+    // The finished letter, retold by the other two providers (sample keepsake only).
+    out.voices = {};
+    for (const voice of ["deadpan", "bedtime"]) out.voices[voice] = await step("voice", { letter: out.letter.data.letter, voice });
   }
   if (s === "proof") {
     const stats = topicStats().filter((t) => t.slug !== "other");

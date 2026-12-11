@@ -7,6 +7,7 @@ import {
   MONTHS,
   colorOf,
   esc,
+  exportButtons,
   fmtCredits,
   fmtDay,
   fmtMs,
@@ -309,7 +310,7 @@ export function pickCard(j: any, opts: { swap: boolean; secondOpinion?: boolean;
   const reason = j.claude_reason ?? j.gpt_reason ?? "";
   return `<li class="pick" data-id="${esc(j.item_id)}"><h3>${link(j.url, j.title)}</h3>
   <p class="why">${esc(reason)}</p>
-  <div class="meta">${juryChip(j.verdict, opts.secondOpinion ?? true)}${j.domain ? `<span>${esc(j.domain)}</span>` : ""}${opts.topicName ? `<span>${esc(opts.topicName)}</span>` : ""}${
+  <div class="meta">${juryChip(j.verdict, opts.secondOpinion ?? true)}${j.domain ? `<span class="dom">${esc(j.domain)}</span>` : ""}${opts.topicName ? `<span>${esc(opts.topicName)}</span>` : ""}${
     opts.swap ? `<button class="notthis" type="button" data-swap="${esc(j.item_id)}">not this one</button>` : ""
   }</div></li>`;
 }
@@ -326,6 +327,7 @@ function sevenSection(d: SampleData): string {
   <div class="section-head"><span class="kicker">The last week</span><h2 id="seven-h">The year is not over. Seven for its last week.</h2></div>
   <p class="seven-intro">Two models from two providers each ranked the unread pile. A second provider is a cheap check on the first. Both worked from titles and the saving pattern; neither read the articles. <button class="linkish" type="button" data-q="jury_agreement">See how they agreed</button></p>
   <ol class="seven" id="seven-list">${seven.map((j) => pickCard(j, { swap: true, topicName: nameOf(d.topics, topicOf.get(j.item_id)) })).join("")}</ol>
+  ${exportButtons("seven.csv")}
   ${until ? `<p class="pace">At this year's pace, ${h.opened} opened in twelve months, the other <b>${h.unread - 7}</b> would be read by <b>${until}</b>.</p>` : ""}
 </section>`;
 }

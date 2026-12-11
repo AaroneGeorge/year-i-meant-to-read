@@ -1,0 +1,18 @@
+# The Year I Meant to Read
+
+> A year-end recap for the things someone saved to read later and never opened: what they saved, month by month and topic by topic, the few still worth the last week of the year, and a one-click let-go that deletes the rest and prints a small numbered keepsake edition.
+
+Every keepsake edition is also plain Markdown, with the same numbers, the kept reading list (titles, links and why each was kept), the letter, and a colophon of the model calls behind it.
+
+- [The sample edition, No. 0001, as Markdown](https://year-i-meant-to-read.netlify.app/k/sample.md): a made-up reader's 250 saved links. The letter is in three voices by three providers.
+- Any edition: `https://year-i-meant-to-read.netlify.app/k/<id>.md`, or request `/k/<id>` with `Accept: text/markdown`. Visitors' editions are unlisted; you only get one if someone shares its link.
+
+## Pages
+
+- [The sample year](https://year-i-meant-to-read.netlify.app/): the full recap as static HTML. Numbers with a dotted underline open the SQL query behind them.
+- [The sample edition](https://year-i-meant-to-read.netlify.app/k/sample): the keepsake front page.
+
+## Notes
+
+- Built on Netlify: the pile lives in Netlify Database (Postgres), models run through Netlify AI Gateway (Anthropic, OpenAI and Google), and a small budget gate in Netlify Blobs keeps it inside the Free plan.
+- Pasted piles are stored under an unguessable id and deleted after 7 days or when let go. The articles themselves are never fetched.

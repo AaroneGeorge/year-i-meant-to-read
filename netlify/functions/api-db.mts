@@ -8,7 +8,7 @@ import { dbPool, inTransaction, runQueries, runQuery, writeLedger } from "../lib
 import { openGate, type Gate } from "../lib/gate.ts";
 import type { GateCore, LedgerRow } from "../lib/gate-core.ts";
 import { json, NOT_FOUND, readJson } from "../lib/http.ts";
-import { hashToken, newId, newToken, validId } from "../lib/ids.ts";
+import { deleteToken, hashToken, newId, validDeleteToken, validId } from "../lib/ids.ts";
 import { writeLetter, type LetterFacts } from "../lib/tasks.ts";
 
 export default async (req: Request, context: Context) => {
@@ -158,7 +158,7 @@ async function letGo(id: string, req: Request, context: Context) {
   }
 
   const keepsakeId = newId("k");
-  const token = newToken();
+  const token = deleteToken(keepsakeId);
   const snapshot: KeepsakeSnapshot = {
     kind: "paste",
     saved: hero.saved,
@@ -203,13 +203,19 @@ async function deleteKeepsake(id: string, req: Request, context: Context) {
   const body = await readJson(req).catch(() => ({}));
   const token = String(body?.token ?? "");
   if (!token) return json({ error: "The delete link is incomplete." }, 400);
-  // Taking your own page down always runs: it is token-checked, rare, and a privacy promise. The gate only records
-  // the wake window it may open; the function's rate-limit rule still applies.
+  // A made-up key is refused without waking anything. A real one goes through the same gate as every other
+  // database call (day windows, the visitor's windows), so even a valid key replayed cannot keep the database up.
+  if (!validDeleteToken(id, token)) return json({ error: "That link does not match this page, or the page is already gone." }, 403);
   const gate = await openGate(context);
-  const pending = await gate.commit((c) => {
-    c.touchDb(!c.isAwake(), gate.ip);
-    return c.takePending();
+  const r0 = await gate.commit((c) => {
+    const v = c.checkDb(gate.ip, null);
+    if (v.ok) c.touchDb(Boolean(v.newWindow), gate.ip);
+    return { v, pending: v.ok ? c.takePending() : [] };
   });
+  if (!r0.v.ok) {
+    return json({ mode: "resting", error: `${r0.v.message} Your delete link keeps working; try it again later.` }, 503, { "retry-after": "3600" });
+  }
+  const pending = r0.pending;
   const out = await inTransaction(async (c) => {
     const r = await c.query(LET_GO_SQL.takeDown, [id, hashToken(token)]);
     if (!r.rows.length) return null;

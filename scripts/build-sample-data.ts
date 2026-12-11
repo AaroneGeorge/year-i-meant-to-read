@@ -39,6 +39,14 @@ const data: SampleData = {
   recordedPaste: { ...ai.paste.response, recordedAt: ai.paste.response.recordedAt },
   results,
   letter: ai.letter.data.letter,
+  voices: ai.voices
+    ? [
+        { key: "straight", name: "Straight", model: ai.letter.model, credits: ai.letter.credits, letter: ai.letter.data.letter },
+        ...(["deadpan", "bedtime"] as const)
+          .filter((key) => ai.voices[key])
+          .map((key) => ({ key, name: key === "deadpan" ? "Deadpan" : "Bedtime", model: ai.voices[key].model.replace(/-\d{4}-\d{2}-\d{2}$/, ""), credits: ai.voices[key].credits, letter: ai.voices[key].data.letter })),
+      ]
+    : undefined,
   keepsakeSerial: 1,
 };
 writeFileSync("seed/sample.json", JSON.stringify(data) + "\n");
