@@ -66,7 +66,9 @@ function letterHtml(letter: string): string {
   return paras
     .map((p, i) => {
       if (i === 0 && /^Dear January,?$/i.test(p)) return `<p class="salute">${esc(p)}</p>`;
-      if (i === paras.length - 1 && p.length < 40) return `<p class="sign">${esc(p)}</p>`;
+      // The sign-off: a short last line, or a closing ("With affection,") followed by "December".
+      if (i === paras.length - 1 && (p.length < 40 || (/December\.?$/.test(p) && p.length < 90)))
+        return `<p class="sign">${esc(p).replace(/\n/g, "<br>")}</p>`;
       return `<p>${esc(p).replace(/\n/g, "<br>")}</p>`;
     })
     .join("");

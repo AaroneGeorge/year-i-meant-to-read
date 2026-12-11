@@ -17,7 +17,7 @@ export interface Caps {
   paused: boolean;
 }
 
-const PER_IP = { proof: 6, paste: 3, live: 8, letgo: 3 };
+const PER_IP = { proof: 6, paste: 3, live: 40, letgo: 3 };
 const LIFETIME = { ai: 40, wakes: 140 };
 
 export const SCHEDULE: Array<{ from: string; caps: Omit<Caps, "perIp" | "lifetime" | "paused"> }> = [

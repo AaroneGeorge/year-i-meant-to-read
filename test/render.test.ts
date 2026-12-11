@@ -22,3 +22,13 @@ describe("assignColors", () => {
     expect(a).toEqual(b);
   });
 });
+
+import { renderKeepsake } from "../src/render/keepsake.ts";
+
+describe("keepsake letter", () => {
+  const snap: any = { kind: "paste", saved: 10, opened: 0, deleted: 7, topics: [{ name: "A", saved: 10, opened: 0 }], kept: [], ledger: [], letterSource: "model", createdAt: "2026-12-11T00:00:00Z" };
+  it("styles a two-line closing as the sign-off", () => {
+    const html = renderKeepsake({ snapshot: snap, letter: "Dear January,\n\nBody text here.\n\nWith affection and a little embarrassment,\nDecember", serial: 3, isSample: false, createdAt: snap.createdAt });
+    expect(html).toContain('<p class="sign">With affection and a little embarrassment,<br>December</p>');
+  });
+});

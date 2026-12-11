@@ -16,7 +16,7 @@ describe("schedule", () => {
   it("settings override merges", () => {
     const c = capsFor(at("2026-12-16T00:00:00Z"), { wakes: 2, perIp: { paste: 9 } as any });
     expect(c.wakes).toBe(2);
-    expect(c.perIp).toEqual({ proof: 6, paste: 9, live: 8, letgo: 3 });
+    expect(c.perIp).toEqual({ proof: 6, paste: 9, live: 40, letgo: 3 });
   });
 });
 
