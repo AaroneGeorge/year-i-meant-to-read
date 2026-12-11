@@ -1,0 +1,2442 @@
+{
+  "version": 1,
+  "reader": {
+    "description": "A made-up backend engineer",
+    "year": 2026
+  },
+  "items": [
+    {
+      "id": "s001",
+      "title": "Rust for Linux",
+      "url": "https://rust-for-linux.com/",
+      "saved_at": "2026-01-02T13:45:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s002",
+      "title": "Error Handling - The Rust Programming Language",
+      "url": "https://doc.rust-lang.org/book/ch09-00-error-handling.html",
+      "saved_at": "2026-01-02T22:22:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s003",
+      "title": "rustlings: Small exercises to get you used to reading and writing Rust code",
+      "url": "https://github.com/rust-lang/rustlings",
+      "saved_at": "2026-01-03T21:16:00Z",
+      "state": "opened",
+      "opened_at": "2026-01-05T09:43:08Z",
+      "hint": "rust"
+    },
+    {
+      "id": "s004",
+      "title": "Study of std::io::Error",
+      "url": "https://matklad.github.io/2020/10/15/study-of-std-io-error.html",
+      "saved_at": "2026-01-03T23:21:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s005",
+      "title": "Welcome to Comprehensive Rust",
+      "url": "https://google.github.io/comprehensive-rust/",
+      "saved_at": "2026-01-04T07:47:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s006",
+      "title": "Validating References with Lifetimes",
+      "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html",
+      "saved_at": "2026-01-04T21:01:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s007",
+      "title": "Error Handling in Rust",
+      "url": "https://burntsushi.net/rust-error-handling/",
+      "saved_at": "2026-01-04T22:34:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s008",
+      "title": "Rust API Guidelines",
+      "url": "https://rust-lang.github.io/api-guidelines/",
+      "saved_at": "2026-01-04T23:39:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s009",
+      "title": "This Week in Rust",
+      "url": "https://this-week-in-rust.org/",
+      "saved_at": "2026-01-05T13:17:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s010",
+      "title": "Effective Rust",
+      "url": "https://www.lurklurk.org/effective-rust/",
+      "saved_at": "2026-01-05T22:04:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s011",
+      "title": "Announcing Rust 1.0",
+      "url": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/",
+      "saved_at": "2026-01-05T23:17:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s012",
+      "title": "Announcing Rust 1.85.0 and Rust 2024",
+      "url": "https://blog.rust-lang.org/2025/02/20/Rust-1.85.0/",
+      "saved_at": "2026-01-06T18:34:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s013",
+      "title": "The Rust Programming Language",
+      "url": "https://doc.rust-lang.org/book/",
+      "saved_at": "2026-01-06T21:04:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s014",
+      "title": "Asynchronous Programming in Rust",
+      "url": "https://rust-lang.github.io/async-book/",
+      "saved_at": "2026-01-07T22:05:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s015",
+      "title": "Writing an OS in Rust",
+      "url": "https://os.phil-opp.com/",
+      "saved_at": "2026-01-07T22:13:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s016",
+      "title": "Rust Language Cheat Sheet",
+      "url": "https://cheats.rs/",
+      "saved_at": "2026-01-08T21:41:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s017",
+      "title": "The Rust Performance Book",
+      "url": "https://nnethercote.github.io/perf-book/",
+      "saved_at": "2026-01-08T23:14:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s018",
+      "title": "What Is Ownership? - The Rust Programming Language",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "saved_at": "2026-01-08T23:36:00Z",
+      "state": "opened",
+      "opened_at": "2026-01-10T04:10:15Z",
+      "hint": "rust"
+    },
+    {
+      "id": "s019",
+      "title": "Learning Rust",
+      "url": "https://quinedot.github.io/rust-learning/",
+      "saved_at": "2026-01-09T12:58:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s020",
+      "title": "Rust on Exercism",
+      "url": "https://exercism.org/tracks/rust",
+      "saved_at": "2026-01-09T18:21:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s021",
+      "title": "Installation - The Rust Programming Language",
+      "url": "https://doc.rust-lang.org/book/ch01-01-installation.html",
+      "saved_at": "2026-01-09T21:06:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s022",
+      "title": "The Rustonomicon",
+      "url": "https://doc.rust-lang.org/nomicon/",
+      "saved_at": "2026-01-09T21:50:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s023",
+      "title": "Pin",
+      "url": "https://without.boats/blog/pin/",
+      "saved_at": "2026-01-09T23:25:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s024",
+      "title": "rust-analyzer",
+      "url": "https://rust-analyzer.github.io/",
+      "saved_at": "2026-01-10T08:53:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s025",
+      "title": "Clippy Documentation",
+      "url": "https://doc.rust-lang.org/clippy/",
+      "saved_at": "2026-01-10T21:56:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s026",
+      "title": "Learn Rust",
+      "url": "https://www.rust-lang.org/learn",
+      "saved_at": "2026-01-10T22:22:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s027",
+      "title": "Rust 2024 - The Rust Edition Guide",
+      "url": "https://doc.rust-lang.org/edition-guide/rust-2024/index.html",
+      "saved_at": "2026-01-10T23:12:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s028",
+      "title": "Install Rust",
+      "url": "https://www.rust-lang.org/tools/install",
+      "saved_at": "2026-01-10T23:12:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s029",
+      "title": "Rust By Example",
+      "url": "https://doc.rust-lang.org/rust-by-example/",
+      "saved_at": "2026-01-11T07:55:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s030",
+      "title": "The Embedded Rust Book",
+      "url": "https://docs.rust-embedded.org/book/",
+      "saved_at": "2026-01-11T13:05:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s031",
+      "title": "Overview · Serde",
+      "url": "https://serde.rs/",
+      "saved_at": "2026-01-11T13:44:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s032",
+      "title": "The Cargo Book",
+      "url": "https://doc.rust-lang.org/cargo/",
+      "saved_at": "2026-01-11T21:48:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s033",
+      "title": "tokio - Rust",
+      "url": "https://docs.rs/tokio/latest/tokio/",
+      "saved_at": "2026-01-11T22:40:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s034",
+      "title": "Rust Design Patterns",
+      "url": "https://rust-unofficial.github.io/patterns/",
+      "saved_at": "2026-01-12T12:36:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s035",
+      "title": "Rust (programming language)",
+      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+      "saved_at": "2026-01-12T18:55:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s036",
+      "title": "100 Exercises To Learn Rust",
+      "url": "https://rust-exercises.com/100-exercises/",
+      "saved_at": "2026-01-16T23:42:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s037",
+      "title": "A half-hour to learn Rust",
+      "url": "https://fasterthanli.me/articles/a-half-hour-to-learn-rust",
+      "saved_at": "2026-01-17T07:44:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s038",
+      "title": "Learning Rust With Entirely Too Many Linked Lists",
+      "url": "https://rust-unofficial.github.io/too-many-lists/",
+      "saved_at": "2026-01-17T08:15:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s039",
+      "title": "Tutorial | Tokio - An asynchronous Rust runtime",
+      "url": "https://tokio.rs/tokio/tutorial",
+      "saved_at": "2026-01-26T21:33:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s040",
+      "title": "Are we web yet?",
+      "url": "https://www.arewewebyet.org/",
+      "saved_at": "2026-01-29T20:59:00Z",
+      "state": "unread",
+      "hint": "rust"
+    },
+    {
+      "id": "s041",
+      "title": "squawk: linter for Postgres migrations and SQL",
+      "url": "https://github.com/sbdchd/squawk",
+      "saved_at": "2026-02-01T08:44:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s042",
+      "title": "ALTER TABLE",
+      "url": "https://www.postgresql.org/docs/current/sql-altertable.html",
+      "saved_at": "2026-02-04T18:11:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s043",
+      "title": "Multiversion concurrency control",
+      "url": "https://en.wikipedia.org/wiki/Multiversion_concurrency_control",
+      "saved_at": "2026-02-06T23:08:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s044",
+      "title": "Safe and unsafe operations for high volume PostgreSQL",
+      "url": "https://leopard.in.ua/2016/09/20/safe-and-unsafe-operations-postgresql",
+      "saved_at": "2026-02-09T08:01:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s045",
+      "title": "Zero-downtime Postgres migrations - the hard parts",
+      "url": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/",
+      "saved_at": "2026-02-10T13:24:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s046",
+      "title": "Migration Style Guide | GitLab Docs",
+      "url": "https://docs.gitlab.com/development/migration_style_guide/",
+      "saved_at": "2026-02-10T22:13:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s047",
+      "title": "Blameless PostMortems and a Just Culture",
+      "url": "https://www.etsy.com/codeascraft/blameless-postmortems",
+      "saved_at": "2026-02-10T23:21:00Z",
+      "state": "unread",
+      "hint": "postmortem"
+    },
+    {
+      "id": "s048",
+      "title": "Lock Monitoring - PostgreSQL wiki",
+      "url": "https://wiki.postgresql.org/wiki/Lock_Monitoring",
+      "saved_at": "2026-02-11T13:02:00Z",
+      "state": "opened",
+      "opened_at": "2026-02-14T20:21:18Z",
+      "hint": "postgres"
+    },
+    {
+      "id": "s049",
+      "title": "Concurrency Control - The Internals of PostgreSQL",
+      "url": "https://www.interdb.jp/pg/pgsql05.html",
+      "saved_at": "2026-02-11T13:22:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s050",
+      "title": "A collection of postmortems",
+      "url": "https://github.com/danluu/post-mortems",
+      "saved_at": "2026-02-11T20:01:00Z",
+      "state": "unread",
+      "hint": "postmortem"
+    },
+    {
+      "id": "s051",
+      "title": "Incident Postmortem: Process & Best Practices",
+      "url": "https://www.atlassian.com/incident-management/postmortem",
+      "saved_at": "2026-02-11T21:37:00Z",
+      "state": "unread",
+      "hint": "postmortem"
+    },
+    {
+      "id": "s052",
+      "title": "13.2. Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "saved_at": "2026-02-12T21:13:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s053",
+      "title": "explain.depesz.com",
+      "url": "https://explain.depesz.com/",
+      "saved_at": "2026-02-13T20:58:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s054",
+      "title": "Postgres Lock Conflicts",
+      "url": "https://pglocks.org/",
+      "saved_at": "2026-02-13T23:09:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s055",
+      "title": "LOCK",
+      "url": "https://www.postgresql.org/docs/current/sql-lock.html",
+      "saved_at": "2026-02-14T08:50:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s056",
+      "title": "19.11. Client Connection Defaults",
+      "url": "https://www.postgresql.org/docs/current/runtime-config-client.html",
+      "saved_at": "2026-02-14T12:31:00Z",
+      "state": "opened",
+      "opened_at": "2026-02-15T21:15:21Z",
+      "hint": "postgres"
+    },
+    {
+      "id": "s057",
+      "title": "Schema changes and the Postgres lock queue",
+      "url": "https://xata.io/blog/migrations-and-exclusive-locks",
+      "saved_at": "2026-02-14T13:31:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s058",
+      "title": "53.14. pg_locks",
+      "url": "https://www.postgresql.org/docs/current/view-pg-locks.html",
+      "saved_at": "2026-02-14T13:58:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s059",
+      "title": "Jepsen: PostgreSQL 12.3",
+      "url": "https://jepsen.io/analyses/postgresql-12.3",
+      "saved_at": "2026-02-14T21:48:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s060",
+      "title": "CREATE INDEX",
+      "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+      "saved_at": "2026-02-14T23:48:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s061",
+      "title": "F.34. pg_stat_statements: track statistics of SQL planning and execution",
+      "url": "https://www.postgresql.org/docs/current/pgstatstatements.html",
+      "saved_at": "2026-02-15T13:24:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s062",
+      "title": "Postgres Locking Revealed",
+      "url": "https://engineering.nextdoor.com/postgres-locking-revealed-4ca3c3d8bd9c",
+      "saved_at": "2026-02-15T18:35:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s063",
+      "title": "How Postgres Makes Transactions Atomic",
+      "url": "https://brandur.org/postgres-atomicity",
+      "saved_at": "2026-02-16T13:21:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s064",
+      "title": "27.2. The Cumulative Statistics System",
+      "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+      "saved_at": "2026-02-16T13:30:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s065",
+      "title": "Blameless Postmortem for System Resilience",
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "saved_at": "2026-02-16T20:13:00Z",
+      "state": "unread",
+      "hint": "postmortem"
+    },
+    {
+      "id": "s066",
+      "title": "We need tool support for keyset pagination",
+      "url": "https://use-the-index-luke.com/no-offset",
+      "saved_at": "2026-02-16T22:48:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s067",
+      "title": "The Internals of PostgreSQL",
+      "url": "https://www.interdb.jp/pg/",
+      "saved_at": "2026-02-17T21:04:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s068",
+      "title": "strong_migrations: Catch unsafe migrations in development",
+      "url": "https://github.com/ankane/strong_migrations",
+      "saved_at": "2026-02-17T21:48:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s069",
+      "title": "9.29. System Administration Functions",
+      "url": "https://www.postgresql.org/docs/current/functions-admin.html",
+      "saved_at": "2026-02-17T23:29:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s070",
+      "title": "When Postgres blocks: 7 tips for dealing with locks",
+      "url": "https://www.citusdata.com/blog/2018/02/22/seven-tips-for-dealing-with-postgres-locks/",
+      "saved_at": "2026-02-17T23:36:00Z",
+      "state": "opened",
+      "opened_at": "2026-02-19T11:45:24Z",
+      "hint": "postgres"
+    },
+    {
+      "id": "s071",
+      "title": "Don't Do This - PostgreSQL wiki",
+      "url": "https://wiki.postgresql.org/wiki/Don%27t_Do_This",
+      "saved_at": "2026-02-18T08:56:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s072",
+      "title": "13.1. Introduction (Concurrency Control)",
+      "url": "https://www.postgresql.org/docs/current/mvcc-intro.html",
+      "saved_at": "2026-02-18T22:15:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s073",
+      "title": "13.3. Explicit Locking",
+      "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "saved_at": "2026-02-18T23:55:00Z",
+      "state": "opened",
+      "opened_at": "2026-02-22T06:46:45Z",
+      "hint": "postgres"
+    },
+    {
+      "id": "s074",
+      "title": "Zero-downtime Postgres schema migrations need this: lock_timeout and retries",
+      "url": "https://postgres.ai/blog/20210923-zero-downtime-postgres-schema-migrations-lock-timeout-and-retries",
+      "saved_at": "2026-02-19T07:01:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s075",
+      "title": "Use The Index, Luke: SQL Indexing and Tuning e-Book",
+      "url": "https://use-the-index-luke.com/",
+      "saved_at": "2026-02-19T21:47:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s076",
+      "title": "Postgres Job Queues & Failure By MVCC",
+      "url": "https://brandur.org/postgres-queues",
+      "saved_at": "2026-02-19T22:33:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s077",
+      "title": "Postmortem Practices for Incident Management",
+      "url": "https://sre.google/workbook/postmortem-culture/",
+      "saved_at": "2026-02-20T13:06:00Z",
+      "state": "unread",
+      "hint": "postmortem"
+    },
+    {
+      "id": "s078",
+      "title": "PostgreSQL rocks, except when it blocks: Understanding locks",
+      "url": "https://www.citusdata.com/blog/2018/02/15/when-postgresql-blocks/",
+      "saved_at": "2026-02-20T18:20:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s079",
+      "title": "Postmortem of database outage of January 31",
+      "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+      "saved_at": "2026-02-20T23:04:00Z",
+      "state": "unread",
+      "hint": "postmortem"
+    },
+    {
+      "id": "s080",
+      "title": "24.1. Routine Vacuuming",
+      "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+      "saved_at": "2026-02-21T20:50:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s081",
+      "title": "Sourdough",
+      "url": "https://en.wikipedia.org/wiki/Sourdough",
+      "saved_at": "2026-03-01T22:46:00Z",
+      "state": "unread",
+      "hint": "sourdough"
+    },
+    {
+      "id": "s082",
+      "title": "About Form W-2, Wage and Tax Statement",
+      "url": "https://www.irs.gov/forms-pubs/about-form-w-2",
+      "saved_at": "2026-03-02T13:28:00Z",
+      "state": "unread",
+      "hint": "tax"
+    },
+    {
+      "id": "s083",
+      "title": "Avoiding downtime in migrations",
+      "url": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/",
+      "saved_at": "2026-03-02T18:20:00Z",
+      "state": "opened",
+      "opened_at": "2026-03-05T10:58:35Z",
+      "hint": "postgres"
+    },
+    {
+      "id": "s084",
+      "title": "E-file: Do your taxes for free",
+      "url": "https://www.irs.gov/e-file-do-your-taxes-for-free",
+      "saved_at": "2026-03-02T21:43:00Z",
+      "state": "unread",
+      "hint": "tax"
+    },
+    {
+      "id": "s085",
+      "title": "How to file your federal income tax return",
+      "url": "https://www.usa.gov/file-taxes",
+      "saved_at": "2026-03-03T13:40:00Z",
+      "state": "unread",
+      "hint": "tax"
+    },
+    {
+      "id": "s086",
+      "title": "pgroll: zero-downtime, reversible schema migrations for Postgres",
+      "url": "https://github.com/xataio/pgroll",
+      "saved_at": "2026-03-03T13:56:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s087",
+      "title": "Sourdough Starter Recipe",
+      "url": "https://www.kingarthurbaking.com/recipes/sourdough-starter-recipe",
+      "saved_at": "2026-03-08T18:52:00Z",
+      "state": "unread",
+      "hint": "sourdough"
+    },
+    {
+      "id": "s088",
+      "title": "The Bread Baker’s Guide to Hydration",
+      "url": "https://www.kingarthurbaking.com/blog/2023/09/25/bread-dough-hydration",
+      "saved_at": "2026-03-08T23:30:00Z",
+      "state": "unread",
+      "hint": "sourdough"
+    },
+    {
+      "id": "s089",
+      "title": "Topic no. 409, Capital gains and losses",
+      "url": "https://www.irs.gov/taxtopics/tc409",
+      "saved_at": "2026-03-12T13:34:00Z",
+      "state": "unread",
+      "hint": "tax"
+    },
+    {
+      "id": "s090",
+      "title": "How to create database migrations (Django)",
+      "url": "https://docs.djangoproject.com/en/stable/howto/writing-migrations/",
+      "saved_at": "2026-03-18T21:25:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s091",
+      "title": "Filing",
+      "url": "https://www.irs.gov/filing",
+      "saved_at": "2026-03-19T18:06:00Z",
+      "state": "unread",
+      "hint": "tax"
+    },
+    {
+      "id": "s092",
+      "title": "About Form 1040, U.S. Individual Income Tax Return",
+      "url": "https://www.irs.gov/forms-pubs/about-form-1040",
+      "saved_at": "2026-03-19T23:30:00Z",
+      "state": "unread",
+      "hint": "tax"
+    },
+    {
+      "id": "s093",
+      "title": "Beginner's Sourdough Bread",
+      "url": "https://www.theperfectloaf.com/beginners-sourdough-bread/",
+      "saved_at": "2026-03-19T23:56:00Z",
+      "state": "unread",
+      "hint": "sourdough"
+    },
+    {
+      "id": "s094",
+      "title": "5.8. Modifying Tables",
+      "url": "https://www.postgresql.org/docs/current/ddl-alter.html",
+      "saved_at": "2026-03-25T18:13:00Z",
+      "state": "unread",
+      "hint": "postgres"
+    },
+    {
+      "id": "s095",
+      "title": "About Publication 17, Your Federal Income Tax (For Individuals)",
+      "url": "https://www.irs.gov/forms-pubs/about-publication-17",
+      "saved_at": "2026-03-26T22:56:00Z",
+      "state": "unread",
+      "hint": "tax"
+    },
+    {
+      "id": "s096",
+      "title": "Refunds",
+      "url": "https://www.irs.gov/refunds",
+      "saved_at": "2026-03-28T13:23:00Z",
+      "state": "unread",
+      "hint": "tax"
+    },
+    {
+      "id": "s097",
+      "title": "Making an Incredible Sourdough Starter from Scratch in 7 Easy Steps",
+      "url": "https://www.theperfectloaf.com/7-easy-steps-making-incredible-sourdough-starter-scratch/",
+      "saved_at": "2026-03-30T13:00:00Z",
+      "state": "unread",
+      "hint": "sourdough"
+    },
+    {
+      "id": "s098",
+      "title": "Rustic Sourdough Bread Recipe",
+      "url": "https://www.kingarthurbaking.com/recipes/rustic-sourdough-bread-recipe",
+      "saved_at": "2026-03-30T21:41:00Z",
+      "state": "unread",
+      "hint": "sourdough"
+    },
+    {
+      "id": "s099",
+      "title": "Load Balancing with Client Side Throttling",
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "saved_at": "2026-04-01T20:03:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s100",
+      "title": "6.5840: Distributed Systems",
+      "url": "https://pdos.csail.mit.edu/6.824/",
+      "saved_at": "2026-04-02T21:59:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s101",
+      "title": "Strong consistency models",
+      "url": "https://aphyr.com/posts/313-strong-consistency-models",
+      "saved_at": "2026-04-03T21:46:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s102",
+      "title": "Exponential Backoff And Jitter",
+      "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+      "saved_at": "2026-04-04T22:10:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s103",
+      "title": "In Search of an Understandable Consensus Algorithm",
+      "url": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
+      "saved_at": "2026-04-05T13:05:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s104",
+      "title": "CAP theorem",
+      "url": "https://en.wikipedia.org/wiki/CAP_theorem",
+      "saved_at": "2026-04-05T18:43:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s105",
+      "title": "Paxos vs Raft: Have we reached consensus on distributed consensus?",
+      "url": "https://arxiv.org/abs/2004.05074",
+      "saved_at": "2026-04-06T23:41:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s106",
+      "title": "Jepsen analyses",
+      "url": "https://jepsen.io/analyses",
+      "saved_at": "2026-04-09T20:28:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s107",
+      "title": "A Brief Tour of FLP Impossibility",
+      "url": "https://www.the-paper-trail.org/post/2008-08-13-a-brief-tour-of-flp-impossibility/",
+      "saved_at": "2026-04-09T21:44:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s108",
+      "title": "Verifying Strong Eventual Consistency in Distributed Systems",
+      "url": "https://arxiv.org/abs/1707.01747",
+      "saved_at": "2026-04-11T07:30:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s109",
+      "title": "Spanner: Google’s Globally-Distributed Database",
+      "url": "https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett",
+      "saved_at": "2026-04-11T21:08:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s110",
+      "title": "Paxos Made Simple",
+      "url": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+      "saved_at": "2026-04-11T23:35:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s111",
+      "title": "Flexible Paxos: Quorum intersection revisited",
+      "url": "https://arxiv.org/abs/1608.06696",
+      "saved_at": "2026-04-15T21:57:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s112",
+      "title": "Metastability and Distributed Systems",
+      "url": "https://brooker.co.za/blog/2021/05/24/metastable.html",
+      "saved_at": "2026-04-17T12:56:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s113",
+      "title": "Amazon's Dynamo",
+      "url": "https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html",
+      "saved_at": "2026-04-20T13:58:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s114",
+      "title": "Consistency Models (Jepsen)",
+      "url": "https://jepsen.io/consistency",
+      "saved_at": "2026-04-21T23:18:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s115",
+      "title": "The Raft Consensus Algorithm",
+      "url": "https://raft.github.io/",
+      "saved_at": "2026-04-22T07:00:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s116",
+      "title": "A Conflict-Free Replicated JSON Datatype",
+      "url": "https://arxiv.org/abs/1608.03960",
+      "saved_at": "2026-04-25T08:23:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s117",
+      "title": "Amazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service",
+      "url": "https://www.usenix.org/conference/atc22/presentation/elhemali",
+      "saved_at": "2026-04-26T12:11:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s118",
+      "title": "How to do distributed locking",
+      "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "saved_at": "2026-04-27T20:36:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s119",
+      "title": "Local-first software: You own your data, in spite of the cloud",
+      "url": "https://www.inkandswitch.com/essay/local-first/",
+      "saved_at": "2026-04-28T22:02:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s120",
+      "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+      "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+      "saved_at": "2026-04-28T23:45:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s121",
+      "title": "Notes on Distributed Systems for Young Bloods",
+      "url": "https://www.somethingsimilar.com/2013/01/14/notes-on-distributed-systems-for-young-bloods/",
+      "saved_at": "2026-04-29T23:20:00Z",
+      "state": "unread",
+      "hint": "distsys"
+    },
+    {
+      "id": "s122",
+      "title": "Context propagation",
+      "url": "https://opentelemetry.io/docs/concepts/context-propagation/",
+      "saved_at": "2026-05-02T13:49:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s123",
+      "title": "Trace Context",
+      "url": "https://www.w3.org/TR/trace-context/",
+      "saved_at": "2026-05-02T21:55:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s124",
+      "title": "Introduction | Jaeger",
+      "url": "https://www.jaegertracing.io/docs/latest/",
+      "saved_at": "2026-05-04T20:15:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s125",
+      "title": "Prometheus Alerting: Turn SLOs into Alerts",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "saved_at": "2026-05-05T21:49:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s126",
+      "title": "The RED Method: How to instrument your services",
+      "url": "https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/",
+      "saved_at": "2026-05-08T22:00:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s127",
+      "title": "Linux Performance",
+      "url": "https://www.brendangregg.com/linuxperf.html",
+      "saved_at": "2026-05-12T13:11:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s128",
+      "title": "Flame Graphs",
+      "url": "https://www.brendangregg.com/flamegraphs.html",
+      "saved_at": "2026-05-12T23:06:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s129",
+      "title": "Sampling",
+      "url": "https://opentelemetry.io/docs/concepts/sampling/",
+      "saved_at": "2026-05-15T22:29:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s130",
+      "title": "Traces",
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "saved_at": "2026-05-17T21:13:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s131",
+      "title": "The USE Method",
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "saved_at": "2026-05-20T22:38:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s132",
+      "title": "OpenTelemetry semantic conventions",
+      "url": "https://opentelemetry.io/docs/specs/semconv/",
+      "saved_at": "2026-05-21T13:33:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s133",
+      "title": "SRE Responsibilities and Management Frameworks",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "saved_at": "2026-05-22T12:41:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s134",
+      "title": "Logs vs Structured Events",
+      "url": "https://charity.wtf/p/logs-vs-structured-events",
+      "saved_at": "2026-05-23T22:23:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s135",
+      "title": "Alerting",
+      "url": "https://prometheus.io/docs/practices/alerting/",
+      "saved_at": "2026-05-24T22:12:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s136",
+      "title": "Structured Logging with slog",
+      "url": "https://go.dev/blog/slog",
+      "saved_at": "2026-05-25T23:14:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s137",
+      "title": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",
+      "url": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/",
+      "saved_at": "2026-05-26T23:15:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s138",
+      "title": "Histograms and summaries",
+      "url": "https://prometheus.io/docs/practices/histograms/",
+      "saved_at": "2026-05-27T13:47:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s139",
+      "title": "What is OpenTelemetry?",
+      "url": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+      "saved_at": "2026-05-30T21:31:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s140",
+      "title": "Collector",
+      "url": "https://opentelemetry.io/docs/collector/",
+      "saved_at": "2026-05-31T07:19:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s141",
+      "title": "Metric and label naming",
+      "url": "https://prometheus.io/docs/practices/naming/",
+      "saved_at": "2026-05-31T21:32:00Z",
+      "state": "unread",
+      "hint": "observability"
+    },
+    {
+      "id": "s142",
+      "title": "How to give a great technical talk",
+      "url": "https://www.cs.cmu.edu/~jhm/Readings/Talk.pdf",
+      "saved_at": "2026-06-01T08:21:00Z",
+      "state": "unread",
+      "hint": "talks"
+    },
+    {
+      "id": "s143",
+      "title": "Kubernetes The Hard Way",
+      "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way",
+      "saved_at": "2026-06-02T13:10:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s144",
+      "title": "Frequently Asked Questions | Houseplants | Illinois Extension",
+      "url": "https://extension.illinois.edu/houseplants/frequently-asked-questions",
+      "saved_at": "2026-06-02T21:56:00Z",
+      "state": "unread",
+      "hint": "plants"
+    },
+    {
+      "id": "s145",
+      "title": "Horizontal Pod Autoscaling",
+      "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/",
+      "saved_at": "2026-06-05T22:12:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s146",
+      "title": "Root rot",
+      "url": "https://en.wikipedia.org/wiki/Root_rot",
+      "saved_at": "2026-06-07T07:36:00Z",
+      "state": "unread",
+      "hint": "plants"
+    },
+    {
+      "id": "s147",
+      "title": "Repotting | Houseplants | Illinois Extension",
+      "url": "https://extension.illinois.edu/houseplants/repotting",
+      "saved_at": "2026-06-07T08:12:00Z",
+      "state": "unread",
+      "hint": "plants"
+    },
+    {
+      "id": "s148",
+      "title": "Houseplant 101",
+      "url": "https://www.rhs.org.uk/plants/types/houseplants/houseplant-101",
+      "saved_at": "2026-06-10T21:34:00Z",
+      "state": "unread",
+      "hint": "plants"
+    },
+    {
+      "id": "s149",
+      "title": "Node-pressure Eviction",
+      "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/",
+      "saved_at": "2026-06-13T13:14:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s150",
+      "title": "Pod Lifecycle",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+      "saved_at": "2026-06-19T23:44:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s151",
+      "title": "Disruptions",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/",
+      "saved_at": "2026-06-23T13:09:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s152",
+      "title": "Large-scale cluster management at Google with Borg",
+      "url": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/",
+      "saved_at": "2026-06-23T23:29:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s153",
+      "title": "Lighting | Houseplants | Illinois Extension",
+      "url": "https://extension.illinois.edu/houseplants/lighting",
+      "saved_at": "2026-06-24T23:58:00Z",
+      "state": "unread",
+      "hint": "plants"
+    },
+    {
+      "id": "s154",
+      "title": "Pothos | Houseplants | Illinois Extension",
+      "url": "https://extension.illinois.edu/houseplants/pothos",
+      "saved_at": "2026-06-26T08:32:00Z",
+      "state": "unread",
+      "hint": "plants"
+    },
+    {
+      "id": "s155",
+      "title": "A visual guide on troubleshooting Kubernetes deployments",
+      "url": "https://learnkube.com/troubleshooting-deployments",
+      "saved_at": "2026-06-26T13:22:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s156",
+      "title": "Watering | Houseplants | Illinois Extension",
+      "url": "https://extension.illinois.edu/houseplants/watering",
+      "saved_at": "2026-06-28T18:14:00Z",
+      "state": "opened",
+      "opened_at": "2026-06-29T07:16:08Z",
+      "hint": "plants"
+    },
+    {
+      "id": "s157",
+      "title": "Troubleshooting | Houseplants | Illinois Extension",
+      "url": "https://extension.illinois.edu/houseplants/troubleshooting",
+      "saved_at": "2026-06-28T20:03:00Z",
+      "state": "unread",
+      "hint": "plants"
+    },
+    {
+      "id": "s158",
+      "title": "Configure Liveness, Readiness and Startup Probes",
+      "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+      "saved_at": "2026-06-30T13:07:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s159",
+      "title": "For the Love of God, Stop Using CPU Limits on Kubernetes",
+      "url": "https://home.robusta.dev/blog/stop-using-cpu-limits",
+      "saved_at": "2026-06-30T22:58:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s160",
+      "title": "Resource Management for Pods and Containers",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "saved_at": "2026-06-30T23:41:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s161",
+      "title": "Deployments",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "saved_at": "2026-06-30T23:51:00Z",
+      "state": "unread",
+      "hint": "kubernetes"
+    },
+    {
+      "id": "s162",
+      "title": "Holistic Evaluation of Language Models",
+      "url": "https://arxiv.org/abs/2211.09110",
+      "saved_at": "2026-07-02T07:13:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s163",
+      "title": "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)",
+      "url": "https://eugeneyan.com/writing/llm-evaluators/",
+      "saved_at": "2026-07-06T13:27:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s164",
+      "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+      "url": "https://arxiv.org/abs/2411.00640",
+      "saved_at": "2026-07-08T22:31:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s165",
+      "title": "Using LLM-as-a-Judge For Evaluation: A Complete Guide",
+      "url": "https://hamel.dev/blog/posts/llm-judge/",
+      "saved_at": "2026-07-09T21:28:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s166",
+      "title": "Define success criteria and build evaluations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "saved_at": "2026-07-11T23:54:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s167",
+      "title": "Inspect",
+      "url": "https://inspect.aisi.org.uk/",
+      "saved_at": "2026-07-12T23:19:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s168",
+      "title": "A Field Guide to Rapidly Improving AI Products",
+      "url": "https://hamel.dev/blog/posts/field-guide/",
+      "saved_at": "2026-07-15T22:12:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s169",
+      "title": "What We’ve Learned From A Year of Building with LLMs",
+      "url": "https://applied-llms.org/",
+      "saved_at": "2026-07-18T21:41:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s170",
+      "title": "Your AI Product Needs Evals",
+      "url": "https://hamel.dev/blog/posts/evals/",
+      "saved_at": "2026-07-18T22:21:00Z",
+      "state": "opened",
+      "opened_at": "2026-07-20T03:31:52Z",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s171",
+      "title": "lm-evaluation-harness: A framework for few-shot evaluation of language models",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "saved_at": "2026-07-19T22:36:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s172",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "saved_at": "2026-07-20T18:54:00Z",
+      "state": "opened",
+      "opened_at": "2026-07-23T12:24:57Z",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s173",
+      "title": "Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences",
+      "url": "https://arxiv.org/abs/2404.12272",
+      "saved_at": "2026-07-20T21:23:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s174",
+      "title": "Cohen's kappa",
+      "url": "https://en.wikipedia.org/wiki/Cohen%27s_kappa",
+      "saved_at": "2026-07-24T08:34:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s175",
+      "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+      "url": "https://arxiv.org/abs/2403.04132",
+      "saved_at": "2026-07-24T13:20:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s176",
+      "title": "Task-Specific LLM Evals that Do & Don’t Work",
+      "url": "https://eugeneyan.com/writing/evals/",
+      "saved_at": "2026-07-25T08:07:00Z",
+      "state": "opened",
+      "opened_at": "2026-07-26T12:42:09Z",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s177",
+      "title": "Evaluate on the Hub",
+      "url": "https://huggingface.co/docs/evaluate/index",
+      "saved_at": "2026-07-25T22:46:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s178",
+      "title": "Patterns for Building LLM-based Systems & Products",
+      "url": "https://eugeneyan.com/writing/llm-patterns/",
+      "saved_at": "2026-07-26T20:58:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s179",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "saved_at": "2026-07-27T23:25:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s180",
+      "title": "A statistical approach to model evaluations",
+      "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals",
+      "saved_at": "2026-07-30T20:55:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s181",
+      "title": "An LLM-as-Judge Won't Save The Product, Fixing Your Process Will",
+      "url": "https://eugeneyan.com/writing/eval-process/",
+      "saved_at": "2026-07-31T21:41:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s182",
+      "title": "openai/evals",
+      "url": "https://github.com/openai/evals",
+      "saved_at": "2026-07-31T23:38:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s183",
+      "title": "Hypothesis",
+      "url": "https://hypothesis.readthedocs.io/en/latest/",
+      "saved_at": "2026-08-04T21:00:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s184",
+      "title": "How to parametrize fixtures and test functions",
+      "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+      "saved_at": "2026-08-06T08:12:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s185",
+      "title": "429 Too Many Requests",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+      "saved_at": "2026-08-07T21:37:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s186",
+      "title": "Pydantic Validation",
+      "url": "https://docs.pydantic.dev/latest/",
+      "saved_at": "2026-08-11T21:32:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s187",
+      "title": "JSON Lines",
+      "url": "https://jsonlines.org/",
+      "saved_at": "2026-08-12T13:31:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s188",
+      "title": "concurrent.futures — Launching parallel tasks",
+      "url": "https://docs.python.org/3/library/concurrent.futures.html",
+      "saved_at": "2026-08-13T23:26:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s189",
+      "title": "statistics — Mathematical statistics functions",
+      "url": "https://docs.python.org/3/library/statistics.html",
+      "saved_at": "2026-08-15T23:03:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s190",
+      "title": "asyncio — Asynchronous I/O",
+      "url": "https://docs.python.org/3/library/asyncio.html",
+      "saved_at": "2026-08-16T23:12:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s191",
+      "title": "Tenacity: retrying library for Python",
+      "url": "https://tenacity.readthedocs.io/en/latest/",
+      "saved_at": "2026-08-17T13:21:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s192",
+      "title": "Prompt caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "saved_at": "2026-08-18T20:35:00Z",
+      "state": "unread",
+      "hint": "llm-evals"
+    },
+    {
+      "id": "s193",
+      "title": "uv: An extremely fast Python package and project manager",
+      "url": "https://docs.astral.sh/uv/",
+      "saved_at": "2026-08-22T23:46:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s194",
+      "title": "How to use fixtures",
+      "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+      "saved_at": "2026-08-25T21:43:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s195",
+      "title": "JSON Functions And Operators (SQLite)",
+      "url": "https://www.sqlite.org/json1.html",
+      "saved_at": "2026-08-31T13:09:00Z",
+      "state": "unread",
+      "hint": "python"
+    },
+    {
+      "id": "s196",
+      "title": "Password Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "saved_at": "2026-09-03T20:47:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s197",
+      "title": "NIST Special Publication 800-63B: Digital Identity Guidelines",
+      "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+      "saved_at": "2026-09-04T13:47:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s198",
+      "title": "RFC 9457: Problem Details for HTTP APIs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457",
+      "saved_at": "2026-09-04T22:51:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s199",
+      "title": "Using HTTP cookies",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "saved_at": "2026-09-04T23:27:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s200",
+      "title": "RFC 9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "saved_at": "2026-09-05T13:54:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s201",
+      "title": "API Tokens: A Tedious Survey",
+      "url": "https://fly.io/blog/api-tokens-a-tedious-survey/",
+      "saved_at": "2026-09-06T07:13:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s202",
+      "title": "RFC 7636: Proof Key for Code Exchange by OAuth Public Clients",
+      "url": "https://www.rfc-editor.org/rfc/rfc7636",
+      "saved_at": "2026-09-06T13:09:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s203",
+      "title": "OAuth 2.0",
+      "url": "https://oauth.net/2/",
+      "saved_at": "2026-09-07T22:44:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s204",
+      "title": "Web Authentication API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API",
+      "saved_at": "2026-09-10T08:41:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s205",
+      "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749",
+      "saved_at": "2026-09-10T21:26:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s206",
+      "title": "Session Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "saved_at": "2026-09-10T21:48:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s207",
+      "title": "The OAuth 2.1 Authorization Framework",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/",
+      "saved_at": "2026-09-13T08:30:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s208",
+      "title": "Web Authentication: An API for accessing Public Key Credentials - Level 3",
+      "url": "https://www.w3.org/TR/webauthn-3/",
+      "saved_at": "2026-09-14T21:16:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s209",
+      "title": "RFC 9700: Best Current Practice for OAuth 2.0 Security",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700",
+      "saved_at": "2026-09-17T08:57:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s210",
+      "title": "OWASP Top 10",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "saved_at": "2026-09-18T23:30:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s211",
+      "title": "Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "saved_at": "2026-09-20T08:34:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s212",
+      "title": "RFC 7519: JSON Web Token (JWT)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7519",
+      "saved_at": "2026-09-22T07:58:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s213",
+      "title": "RFC 8725: JSON Web Token Best Current Practices",
+      "url": "https://www.rfc-editor.org/rfc/rfc8725",
+      "saved_at": "2026-09-23T12:45:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s214",
+      "title": "JSON Web Token Introduction",
+      "url": "https://jwt.io/introduction",
+      "saved_at": "2026-09-24T21:01:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s215",
+      "title": "How OpenID Connect Works",
+      "url": "https://openid.net/developers/how-connect-works/",
+      "saved_at": "2026-09-26T22:15:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s216",
+      "title": "Passkeys Developer Resources",
+      "url": "https://passkeys.dev/",
+      "saved_at": "2026-09-27T08:19:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s217",
+      "title": "RFC 6265: HTTP State Management Mechanism",
+      "url": "https://www.rfc-editor.org/rfc/rfc6265",
+      "saved_at": "2026-09-30T21:24:00Z",
+      "state": "unread",
+      "hint": "auth"
+    },
+    {
+      "id": "s218",
+      "title": "Home Row Mods guide",
+      "url": "https://precondition.github.io/home-row-mods",
+      "saved_at": "2026-10-05T07:48:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-06T17:03:15Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s219",
+      "title": "Corne keyboard (crkbd)",
+      "url": "https://github.com/foostan/crkbd",
+      "saved_at": "2026-10-05T13:44:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-06T12:07:58Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s220",
+      "title": "ZMK Firmware",
+      "url": "https://zmk.dev/",
+      "saved_at": "2026-10-05T21:01:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-06T01:54:51Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s221",
+      "title": "VIA",
+      "url": "https://www.caniusevia.com/",
+      "saved_at": "2026-10-15T13:44:00Z",
+      "state": "unread",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s222",
+      "title": "miryoku: an ergonomic, minimal, orthogonal, and universal keyboard layout",
+      "url": "https://github.com/manna-harbour/miryoku",
+      "saved_at": "2026-10-15T20:02:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-16T22:50:28Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s223",
+      "title": "Split keyboards: the beginners guide",
+      "url": "https://splitkb.com/pages/split-keyboards-the-beginners-guide",
+      "saved_at": "2026-10-16T07:18:00Z",
+      "state": "unread",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s224",
+      "title": "Keyboard Layout Editor",
+      "url": "https://www.keyboard-layout-editor.com/",
+      "saved_at": "2026-10-16T08:13:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-16T21:30:55Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s225",
+      "title": "QMK Configurator",
+      "url": "https://config.qmk.fm/",
+      "saved_at": "2026-10-20T22:54:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-21T03:55:57Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s226",
+      "title": "Colemak",
+      "url": "https://en.wikipedia.org/wiki/Colemak",
+      "saved_at": "2026-10-21T08:59:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-22T21:06:10Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s227",
+      "title": "QMK Firmware",
+      "url": "https://docs.qmk.fm/",
+      "saved_at": "2026-10-22T12:51:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-22T19:48:49Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s228",
+      "title": "How to choose mechanical keyboard switches",
+      "url": "https://www.keychron.com/blogs/news/how-to-choose-mechanical-keyboard-switches",
+      "saved_at": "2026-10-22T21:29:00Z",
+      "state": "unread",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s229",
+      "title": "Monkeytype",
+      "url": "https://monkeytype.com/",
+      "saved_at": "2026-10-23T21:48:00Z",
+      "state": "unread",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s230",
+      "title": "Mod-Tap",
+      "url": "https://docs.qmk.fm/mod_tap",
+      "saved_at": "2026-10-27T21:24:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-29T01:37:03Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s231",
+      "title": "Keyboard technology",
+      "url": "https://en.wikipedia.org/wiki/Keyboard_technology",
+      "saved_at": "2026-10-28T20:41:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-28T23:27:52Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s232",
+      "title": "The QMK Tutorial",
+      "url": "https://docs.qmk.fm/newbs",
+      "saved_at": "2026-10-28T21:06:00Z",
+      "state": "opened",
+      "opened_at": "2026-10-30T00:24:15Z",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s233",
+      "title": "Cherry MX - Deskthority wiki",
+      "url": "https://deskthority.net/wiki/Cherry_MX",
+      "saved_at": "2026-10-28T23:01:00Z",
+      "state": "unread",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s234",
+      "title": "Colemak Mod-DH",
+      "url": "https://colemakmods.github.io/mod-dh/",
+      "saved_at": "2026-10-30T23:41:00Z",
+      "state": "unread",
+      "hint": "keyboards"
+    },
+    {
+      "id": "s235",
+      "title": "Writing is Networking for Introverts",
+      "url": "https://lethain.com/writing-is-networking-for-introverts/",
+      "saved_at": "2026-11-03T21:32:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s236",
+      "title": "Stories of reaching Staff-plus engineering roles",
+      "url": "https://staffeng.com/stories/",
+      "saved_at": "2026-11-04T08:22:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s237",
+      "title": "Getting the title where you are",
+      "url": "https://staffeng.com/guides/getting-the-title-where-you-are/",
+      "saved_at": "2026-11-04T13:37:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s238",
+      "title": "Writing an engineering strategy",
+      "url": "https://staffeng.com/guides/writing-engineering-strategy/",
+      "saved_at": "2026-11-04T22:41:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s239",
+      "title": "On Being A Senior Engineer",
+      "url": "https://www.kitchensoap.com/2012/10/25/on-being-a-senior-engineer/",
+      "saved_at": "2026-11-05T21:05:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s240",
+      "title": "The Staff Engineer’s Path",
+      "url": "https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/",
+      "saved_at": "2026-11-06T18:56:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s241",
+      "title": "Salary Negotiation: Make More Money, Be More Valued",
+      "url": "https://www.kalzumeus.com/2012/01/23/salary-negotiation/",
+      "saved_at": "2026-11-08T22:01:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s242",
+      "title": "Documenting Architecture Decisions",
+      "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+      "saved_at": "2026-11-08T23:59:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s243",
+      "title": "Get your work recognized: write a brag document",
+      "url": "https://jvns.ca/blog/brag-documents/",
+      "saved_at": "2026-11-09T13:14:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s244",
+      "title": "Design Docs at Google",
+      "url": "https://www.industrialempathy.com/posts/design-docs-at-google/",
+      "saved_at": "2026-11-09T22:51:00Z",
+      "state": "opened",
+      "opened_at": "2026-11-11T21:21:06Z",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s245",
+      "title": "Being Glue",
+      "url": "https://noidea.dog/glue",
+      "saved_at": "2026-11-10T13:36:00Z",
+      "state": "opened",
+      "opened_at": "2026-11-11T04:07:35Z",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s246",
+      "title": "Peter principle",
+      "url": "https://en.wikipedia.org/wiki/Peter_principle",
+      "saved_at": "2026-11-11T21:37:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s247",
+      "title": "How to Do Great Work",
+      "url": "https://www.paulgraham.com/greatwork.html",
+      "saved_at": "2026-11-13T22:33:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s248",
+      "title": "Maximizing Developer Effectiveness",
+      "url": "https://martinfowler.com/articles/developer-effectiveness.html",
+      "saved_at": "2026-11-13T23:13:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s249",
+      "title": "Some reasons to work on productivity and velocity",
+      "url": "https://danluu.com/productivity-velocity/",
+      "saved_at": "2026-11-14T23:14:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s250",
+      "title": "Work on what matters",
+      "url": "https://staffeng.com/guides/work-on-what-matters/",
+      "saved_at": "2026-11-15T08:15:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s251",
+      "title": "Maker's Schedule, Manager's Schedule",
+      "url": "https://www.paulgraham.com/makersschedule.html",
+      "saved_at": "2026-11-15T21:48:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s252",
+      "title": "Willingness to look stupid",
+      "url": "https://danluu.com/look-stupid/",
+      "saved_at": "2026-11-17T18:48:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s253",
+      "title": "Engineering career ladders",
+      "url": "https://www.progression.fyi/",
+      "saved_at": "2026-11-19T18:58:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s254",
+      "title": "A Career Cold Start Algorithm",
+      "url": "https://boz.com/articles/career-cold-start",
+      "saved_at": "2026-11-20T18:59:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s255",
+      "title": "The Engineer/Manager Pendulum",
+      "url": "https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/",
+      "saved_at": "2026-11-21T12:13:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s256",
+      "title": "Normalization of deviance",
+      "url": "https://danluu.com/wat/",
+      "saved_at": "2026-11-22T18:09:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s257",
+      "title": "Staff archetypes",
+      "url": "https://staffeng.com/guides/staff-archetypes/",
+      "saved_at": "2026-11-24T13:03:00Z",
+      "state": "opened",
+      "opened_at": "2026-11-25T11:44:23Z",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s258",
+      "title": "Manage technical quality",
+      "url": "https://staffeng.com/guides/manage-technical-quality/",
+      "saved_at": "2026-11-25T20:31:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s259",
+      "title": "Scaling the Practice of Architecture, Conversationally",
+      "url": "https://martinfowler.com/articles/scaling-architecture-conversationally.html",
+      "saved_at": "2026-11-26T23:37:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s260",
+      "title": "Write five, then synthesize: good engineering strategy is boring",
+      "url": "https://lethain.com/good-engineering-strategy-is-boring/",
+      "saved_at": "2026-11-27T20:12:00Z",
+      "state": "unread",
+      "hint": "staff-eng"
+    },
+    {
+      "id": "s261",
+      "title": "The Need to Read",
+      "url": "https://www.paulgraham.com/read.html",
+      "saved_at": "2026-12-02T23:02:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s262",
+      "title": "Instapaper",
+      "url": "https://www.instapaper.com/",
+      "saved_at": "2026-12-03T07:32:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s263",
+      "title": "Tsundoku",
+      "url": "https://en.wikipedia.org/wiki/Tsundoku",
+      "saved_at": "2026-12-03T13:50:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s264",
+      "title": "Book notes by Derek Sivers",
+      "url": "https://sive.rs/book",
+      "saved_at": "2026-12-03T20:09:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s265",
+      "title": "Pocket (service)",
+      "url": "https://en.wikipedia.org/wiki/Pocket_(service)",
+      "saved_at": "2026-12-04T12:45:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s266",
+      "title": "Read More: The Simple System I’m Using to Read 30+ Books Per Year",
+      "url": "https://jamesclear.com/read-more",
+      "saved_at": "2026-12-04T23:45:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s267",
+      "title": "How to Read a Paper",
+      "url": "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf",
+      "saved_at": "2026-12-05T08:34:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s268",
+      "title": "The Best Summary of How to Read a Book by Mortimer Adler",
+      "url": "https://fs.blog/how-to-read-a-book/",
+      "saved_at": "2026-12-06T18:47:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s269",
+      "title": "Why books don’t work",
+      "url": "https://andymatuschak.org/books/",
+      "saved_at": "2026-12-07T23:25:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s270",
+      "title": "Readwise Reader",
+      "url": "https://readwise.io/read",
+      "saved_at": "2026-12-09T07:45:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s271",
+      "title": "wallabag: a self-hostable application for saving web pages",
+      "url": "https://github.com/wallabag/wallabag",
+      "saved_at": "2026-12-09T23:04:00Z",
+      "state": "unread",
+      "hint": "reading"
+    },
+    {
+      "id": "s272",
+      "title": "How You Know",
+      "url": "https://www.paulgraham.com/know.html",
+      "saved_at": "2026-12-09T23:21:00Z",
+      "state": "unread",
+      "hint": "reading"
+    }
+  ],
+  "highlights": [
+    {
+      "id": "h01",
+      "item_id": "s018",
+      "kind": "quote",
+      "text": "Ownership is a set of rules that govern how a Rust program manages memory.",
+      "attribution": "The Rust Programming Language",
+      "verified": false,
+      "created_at": "2026-01-10T04:27:15Z"
+    },
+    {
+      "id": "h02",
+      "item_id": "s018",
+      "kind": "note",
+      "text": "Third January reading this chapter. It clicked this time: one owner, moves are cheap, and every .clone() is a small confession.",
+      "created_at": "2026-01-10T04:37:15Z"
+    },
+    {
+      "id": "h03",
+      "item_id": "s003",
+      "kind": "note",
+      "text": "Got through variables and functions. Stopped at move_semantics again. Same exercise as last January, same coffee.",
+      "created_at": "2026-01-05T09:57:08Z"
+    },
+    {
+      "id": "h04",
+      "item_id": "s073",
+      "kind": "quote",
+      "text": "This mode guarantees that the holder is the only transaction accessing the table in any way.",
+      "attribution": "PostgreSQL documentation",
+      "verified": false,
+      "created_at": "2026-02-22T07:00:45Z"
+    },
+    {
+      "id": "h05",
+      "item_id": "s073",
+      "kind": "note",
+      "text": "This was our incident. The ALTER never got its lock; it waited behind one long SELECT, and every read after it queued behind the ALTER.",
+      "created_at": "2026-02-22T07:08:45Z"
+    },
+    {
+      "id": "h06",
+      "item_id": "s056",
+      "kind": "quote",
+      "text": "Abort any statement that waits longer than the specified amount of time while attempting to acquire a lock",
+      "attribution": "PostgreSQL documentation",
+      "verified": false,
+      "created_at": "2026-02-15T21:34:21Z"
+    },
+    {
+      "id": "h07",
+      "item_id": "s056",
+      "kind": "note",
+      "text": "Rule for the guide: every migration starts with SET lock_timeout = '2s' and retries. Failing fast beats a 40-minute queue.",
+      "created_at": "2026-02-15T21:41:21Z"
+    },
+    {
+      "id": "h08",
+      "item_id": "s070",
+      "kind": "quote",
+      "text": "even if your DDL command can run very quickly, it might be in a queue for a long time waiting for queries to finish",
+      "attribution": "Citus Data blog",
+      "verified": false,
+      "created_at": "2026-02-19T11:59:24Z"
+    },
+    {
+      "id": "h09",
+      "item_id": "s048",
+      "kind": "note",
+      "text": "Copied the pg_blocking_pids() query into our runbook. It would have named the blocker in five seconds, not forty minutes.",
+      "created_at": "2026-02-14T20:36:18Z"
+    },
+    {
+      "id": "h10",
+      "item_id": "s083",
+      "kind": "note",
+      "text": "CREATE INDEX CONCURRENTLY cannot run inside a transaction, and our migration tool wraps everything in one. Next fight, page two of the guide.",
+      "created_at": "2026-03-05T11:11:35Z"
+    },
+    {
+      "id": "h11",
+      "item_id": "s156",
+      "kind": "note",
+      "text": "Root rot, not neglect. I was killing the pothos with kindness. Water when the top inch is dry, not on Sundays.",
+      "created_at": "2026-06-29T07:32:08Z"
+    },
+    {
+      "id": "h12",
+      "item_id": "s170",
+      "kind": "quote",
+      "text": "unsuccessful products almost always share a common root cause: a failure to create robust evaluation systems.",
+      "attribution": "Hamel Husain",
+      "verified": false,
+      "created_at": "2026-07-20T03:51:52Z"
+    },
+    {
+      "id": "h13",
+      "item_id": "s170",
+      "kind": "note",
+      "text": "Our current eval is me reading five outputs and saying \"seems better\". Start with 50 real cases and a pass/fail label instead.",
+      "created_at": "2026-07-20T04:00:52Z"
+    },
+    {
+      "id": "h14",
+      "item_id": "s176",
+      "kind": "note",
+      "text": "Binary pass/fail over 1-to-5 scores. Nobody agrees on what a 3 is, including me a week later.",
+      "created_at": "2026-07-26T12:55:09Z"
+    },
+    {
+      "id": "h15",
+      "item_id": "s172",
+      "kind": "quote",
+      "text": "strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement",
+      "attribution": "Zheng et al., MT-Bench paper",
+      "verified": false,
+      "created_at": "2026-07-23T12:41:57Z"
+    },
+    {
+      "id": "h16",
+      "item_id": "s172",
+      "kind": "note",
+      "text": "Position bias: the judge prefers whichever answer comes first. Run every pair twice with the order swapped, or the harness lies.",
+      "created_at": "2026-07-23T12:51:57Z"
+    },
+    {
+      "id": "h17",
+      "item_id": "s257",
+      "kind": "quote",
+      "text": "The Solver digs deep into arbitrarily complex problems and finds an appropriate path forward.",
+      "attribution": "Will Larson",
+      "verified": false,
+      "created_at": "2026-11-25T12:02:23Z"
+    },
+    {
+      "id": "h18",
+      "item_id": "s257",
+      "kind": "note",
+      "text": "I want to be an Architect, I think I am a Solver, and I have been doing Tech Lead work without the title since February.",
+      "created_at": "2026-11-25T12:11:23Z"
+    },
+    {
+      "id": "h19",
+      "item_id": "s245",
+      "kind": "quote",
+      "text": "Glue work is the difference between a project that succeeds and one that fails.",
+      "attribution": "Tanya Reilly",
+      "verified": false,
+      "created_at": "2026-11-11T04:23:35Z"
+    },
+    {
+      "id": "h20",
+      "item_id": "s245",
+      "kind": "note",
+      "text": "Counted my calendar: most of this quarter was docs, reviews and the migration guide. Apparently that is the job, so write it down.",
+      "created_at": "2026-11-11T04:30:35Z"
+    },
+    {
+      "id": "h21",
+      "item_id": "s244",
+      "kind": "quote",
+      "text": "The design doc is the place to write down the trade-offs you made in designing your software.",
+      "attribution": "Malte Ubl",
+      "verified": false,
+      "created_at": "2026-11-11T21:41:06Z"
+    },
+    {
+      "id": "h22",
+      "item_id": "s231",
+      "kind": "note",
+      "text": "Tactile, not clicky. My team shares a room and already knows too much about my typing.",
+      "created_at": "2026-10-28T23:43:52Z"
+    },
+    {
+      "id": "h23",
+      "item_id": "s218",
+      "kind": "note",
+      "text": "Home row mods: Ctrl and Shift under my resting fingers. Two days of typos, then I stopped reaching for the corners.",
+      "created_at": "2026-10-06T17:20:15Z"
+    },
+    {
+      "id": "h24",
+      "item_id": "s219",
+      "kind": "note",
+      "text": "Forty-two keys is enough. I said the same about Rust and one chapter.",
+      "created_at": "2026-10-06T12:25:58Z"
+    },
+    {
+      "id": "h25",
+      "item_id": "s232",
+      "kind": "note",
+      "text": "Read the whole tutorial in one sitting and flashed firmware by midnight. Turns out I finish reading when there is a thing to hold at the end.",
+      "created_at": "2026-10-30T00:41:15Z"
+    }
+  ],
+  "made": [
+    {
+      "id": "m1",
+      "title": "Postgres migrations without the 3 a.m. page: a team guide",
+      "kind": "guide",
+      "made_at": "2026-03-19",
+      "related_item_ids": [
+        "s073",
+        "s056",
+        "s070",
+        "s048"
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "The lock queue ate our Tuesday: a meetup talk on one Postgres incident",
+      "kind": "talk",
+      "made_at": "2026-06-18",
+      "related_item_ids": [
+        "s073",
+        "s083",
+        "s065"
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "evalkit: a small LLM eval harness with pass/fail labels and swapped-order judging",
+      "kind": "tool",
+      "made_at": "2026-08-21",
+      "related_item_ids": [
+        "s170",
+        "s176",
+        "s172",
+        "s164"
+      ]
+    }
+  ]
+}

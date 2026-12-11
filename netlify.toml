@@ -1,6 +1,21 @@
 [build]
   command = "npm run build"
-  publish = "public"
+  publish = "dist"
 
 [functions]
   node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/y/*"
+  to = "/y/index.html"
+  status = 200
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/y/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

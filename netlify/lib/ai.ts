@@ -68,6 +68,9 @@ async function once(call: ModelCall<unknown>, signal: AbortSignal) {
       {
         model: call.model,
         max_tokens: call.maxTokens,
+        // Short structured tasks: no extended thinking, so the whole token ceiling goes to the answer.
+        // (Sonnet 5.5 spells "off" as between_tools; Haiku 5.5 as disabled.)
+        thinking: call.model.startsWith("claude-sonnet") ? { type: "between_tools" } : { type: "disabled" },
         system: call.system,
         messages: [{ role: "user", content: call.user }],
       },
@@ -112,7 +115,13 @@ export async function callModel<T>(call: ModelCall<T>): Promise<ModelResult<T>> 
       tokensIn = r.tokensIn;
       tokensOut = r.tokensOut;
       model = r.model || call.model;
-      const data = call.validate(extractJson(r.text));
+      let parsed: unknown;
+      try {
+        parsed = extractJson(r.text);
+      } catch {
+        throw new Error(`no JSON in reply (${tokensOut} tokens): ${r.text.slice(0, 160)}`);
+      }
+      const data = call.validate(parsed);
       const ms = Date.now() - t0;
       const credits = creditsFor(model, tokensIn, tokensOut);
       ledger.push(row(call, model, tokensIn, tokensOut, credits, ms, true));

@@ -4,12 +4,16 @@
   "type": "module",
   "version": "0.1.0",
   "scripts": {
-    "build": "echo spike"
+    "build": "vite build && node scripts/prerender.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
   },
   "devDependencies": {
     "@netlify/database-dev": "^1.0.2",
     "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
     "netlify-cli": "^27.27.0",
+    "playwright-core": "1.66.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"

@@ -150,7 +150,9 @@ WITH rel AS (
 )
 SELECT m.id, m.title, m.kind, to_char(m.made_at, 'YYYY-MM-DD') AS made_at,
        t.name AS topic, p.month AS peak_month, p.saved AS peak_saved,
-       cardinality(m.related_item_ids) AS related
+       (SELECT json_agg(json_build_object('id', i.id, 'title', i.title, 'url', i.url) ORDER BY i.saved_at)
+        FROM unnest(m.related_item_ids) AS r(item_id)
+        JOIN items i ON i.library_id = m.library_id AND i.id = r.item_id) AS sources
 FROM made m
 JOIN main_topic mt ON mt.id = m.id
 JOIN topics t      ON t.id = mt.topic_id

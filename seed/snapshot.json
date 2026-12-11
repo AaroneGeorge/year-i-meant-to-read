@@ -1,0 +1,3275 @@
+{
+ "hero": {
+  "name": "hero",
+  "sql": "SELECT count(*)::int                                   AS saved,\n       count(*) FILTER (WHERE state = 'opened')::int   AS opened,\n       round(100.0 * count(*) FILTER (WHERE state = 'opened')\n             / nullif(count(*), 0), 1)::float          AS pct\nFROM items\nWHERE library_id = $1",
+  "rows": [
+   {
+    "saved": 250,
+    "opened": 25,
+    "pct": 10
+   }
+  ],
+  "ms": 82.1,
+  "ranAt": "2026-12-11T11:12:23.761Z",
+  "build": true
+ },
+ "map": {
+  "name": "map",
+  "sql": "SELECT to_char(date_trunc('month', i.saved_at), 'YYYY-MM') AS month,\n       t.slug                                           AS topic,\n       t.name                                           AS topic_name,\n       count(*)::int                                    AS saved,\n       count(*) FILTER (WHERE i.state = 'opened')::int  AS opened\nFROM items i\nJOIN topics t ON t.id = i.topic_id\nWHERE i.library_id = $1\nGROUP BY 1, 2, 3\nORDER BY 1, saved DESC, topic",
+  "rows": [
+   {
+    "month": "2026-01",
+    "topic": "rust-language",
+    "topic_name": "Rust language",
+    "saved": 38,
+    "opened": 2
+   },
+   {
+    "month": "2026-02",
+    "topic": "postgres-locks",
+    "topic_name": "Postgres locks",
+    "saved": 31,
+    "opened": 4
+   },
+   {
+    "month": "2026-02",
+    "topic": "incident-postmortems",
+    "topic_name": "Incident postmortems",
+    "saved": 5,
+    "opened": 0
+   },
+   {
+    "month": "2026-02",
+    "topic": "distributed-consensus",
+    "topic_name": "Distributed consensus",
+    "saved": 1,
+    "opened": 0
+   },
+   {
+    "month": "2026-02",
+    "topic": "observability-tracing",
+    "topic_name": "Observability tracing",
+    "saved": 1,
+    "opened": 0
+   },
+   {
+    "month": "2026-03",
+    "topic": "us-income-tax",
+    "topic_name": "US income tax",
+    "saved": 8,
+    "opened": 0
+   },
+   {
+    "month": "2026-03",
+    "topic": "sourdough-baking",
+    "topic_name": "Sourdough baking",
+    "saved": 5,
+    "opened": 0
+   },
+   {
+    "month": "2026-03",
+    "topic": "postgres-locks",
+    "topic_name": "Postgres locks",
+    "saved": 2,
+    "opened": 1
+   },
+   {
+    "month": "2026-04",
+    "topic": "distributed-consensus",
+    "topic_name": "Distributed consensus",
+    "saved": 21,
+    "opened": 0
+   },
+   {
+    "month": "2026-05",
+    "topic": "observability-tracing",
+    "topic_name": "Observability tracing",
+    "saved": 19,
+    "opened": 0
+   },
+   {
+    "month": "2026-06",
+    "topic": "kubernetes-operations",
+    "topic_name": "Kubernetes operations",
+    "saved": 11,
+    "opened": 0
+   },
+   {
+    "month": "2026-06",
+    "topic": "houseplant-care",
+    "topic_name": "Houseplant care",
+    "saved": 8,
+    "opened": 1
+   },
+   {
+    "month": "2026-07",
+    "topic": "llm-evaluation",
+    "topic_name": "LLM evaluation",
+    "saved": 21,
+    "opened": 3
+   },
+   {
+    "month": "2026-08",
+    "topic": "python-tooling",
+    "topic_name": "Python tooling",
+    "saved": 10,
+    "opened": 0
+   },
+   {
+    "month": "2026-08",
+    "topic": "llm-evaluation",
+    "topic_name": "LLM evaluation",
+    "saved": 1,
+    "opened": 0
+   },
+   {
+    "month": "2026-08",
+    "topic": "web-authentication",
+    "topic_name": "Web authentication",
+    "saved": 1,
+    "opened": 0
+   },
+   {
+    "month": "2026-09",
+    "topic": "web-authentication",
+    "topic_name": "Web authentication",
+    "saved": 20,
+    "opened": 0
+   },
+   {
+    "month": "2026-10",
+    "topic": "custom-keyboards",
+    "topic_name": "Custom keyboards",
+    "saved": 14,
+    "opened": 11
+   },
+   {
+    "month": "2026-11",
+    "topic": "staff-engineering",
+    "topic_name": "Staff engineering",
+    "saved": 21,
+    "opened": 3
+   },
+   {
+    "month": "2026-12",
+    "topic": "reading-habits",
+    "topic_name": "Reading habits",
+    "saved": 11,
+    "opened": 0
+   },
+   {
+    "month": "2026-12",
+    "topic": "staff-engineering",
+    "topic_name": "Staff engineering",
+    "saved": 1,
+    "opened": 0
+   }
+  ],
+  "ms": 44.1,
+  "ranAt": "2026-12-11T11:12:23.809Z",
+  "build": true
+ },
+ "kept_coming_back": {
+  "name": "kept_coming_back",
+  "sql": "SELECT t.name                                              AS topic,\n       count(DISTINCT date_trunc('month', i.saved_at))::int AS months,\n       count(*)::int                                       AS saved,\n       count(*) FILTER (WHERE i.state = 'opened')::int     AS opened,\n       rank() OVER (ORDER BY count(DISTINCT date_trunc('month', i.saved_at)) DESC)::int AS rank\nFROM items i\nJOIN topics t ON t.id = i.topic_id\nWHERE i.library_id = $1\nGROUP BY t.name\nORDER BY rank, saved DESC\nLIMIT 5",
+  "rows": [
+   {
+    "topic": "Postgres locks",
+    "months": 2,
+    "saved": 33,
+    "opened": 5,
+    "rank": 1
+   },
+   {
+    "topic": "LLM evaluation",
+    "months": 2,
+    "saved": 22,
+    "opened": 3,
+    "rank": 1
+   },
+   {
+    "topic": "Distributed consensus",
+    "months": 2,
+    "saved": 22,
+    "opened": 0,
+    "rank": 1
+   },
+   {
+    "topic": "Staff engineering",
+    "months": 2,
+    "saved": 22,
+    "opened": 3,
+    "rank": 1
+   },
+   {
+    "topic": "Web authentication",
+    "months": 2,
+    "saved": 21,
+    "opened": 0,
+    "rank": 1
+   }
+  ],
+  "ms": 43.8,
+  "ranAt": "2026-12-11T11:12:23.853Z",
+  "build": true
+ },
+ "jury_agreement": {
+  "name": "jury_agreement",
+  "sql": "SELECT coalesce(a.item_id, o.item_id) AS item_id,\n       it.title, it.url, it.domain,\n       a.rank   AS claude_rank, o.rank   AS gpt_rank,\n       a.reason AS claude_reason, o.reason AS gpt_reason,\n       CASE WHEN a.item_id IS NOT NULL AND o.item_id IS NOT NULL THEN 'both'\n            WHEN a.item_id IS NOT NULL THEN 'claude'\n            ELSE 'gpt' END AS verdict\nFROM      (SELECT item_id, rank, reason FROM picks\n           WHERE library_id = $1 AND provider = 'anthropic') a\nFULL OUTER JOIN\n          (SELECT item_id, rank, reason FROM picks\n           WHERE library_id = $1 AND provider = 'openai') o\n       ON a.item_id = o.item_id\nJOIN items it ON it.library_id = $1 AND it.id = coalesce(a.item_id, o.item_id)\nORDER BY (a.item_id IS NOT NULL AND o.item_id IS NOT NULL) DESC,\n         least(coalesce(a.rank, 99), coalesce(o.rank, 99)),\n         coalesce(a.rank, 99)",
+  "rows": [
+   {
+    "item_id": "s072",
+    "title": "Zero-downtime Postgres schema migrations need this: lock_timeout and retries",
+    "url": "https://postgres.ai/blog/20210923-zero-downtime-postgres-schema-migrations-lock-timeout-and-retries",
+    "domain": "postgres.ai",
+    "claude_rank": 3,
+    "gpt_rank": 7,
+    "claude_reason": "lock_timeout and retry patterns are a concrete fix for the lock queue problem behind their Tuesday outage talk.",
+    "gpt_reason": "Lock_timeout and retries are directly relevant to avoiding 3 a.m. migration surprises.",
+    "verdict": "both"
+   },
+   {
+    "item_id": "s121",
+    "title": "Prometheus Alerting: Turn SLOs into Alerts",
+    "url": "https://sre.google/workbook/alerting-on-slos/",
+    "domain": "sre.google",
+    "claude_rank": 4,
+    "gpt_rank": 11,
+    "claude_reason": "Turning SLOs into alerts helps with the observability gaps that tend to surface during backend incidents.",
+    "gpt_reason": "SLO-driven alerting helps you turn monitoring into actionable pages without noise.",
+    "verdict": "both"
+   },
+   {
+    "item_id": "s041",
+    "title": "squawk: linter for Postgres migrations and SQL",
+    "url": "https://github.com/sbdchd/squawk",
+    "domain": "github.com",
+    "claude_rank": 1,
+    "gpt_rank": null,
+    "claude_reason": "A linter for Postgres migrations directly targets the lock-safety work this person already shipped and wrote up.",
+    "gpt_reason": null,
+    "verdict": "claude"
+   },
+   {
+    "item_id": "s017",
+    "title": "The Rust Performance Book",
+    "url": "https://nnethercote.github.io/perf-book/",
+    "domain": "nnethercote.github.io",
+    "claude_rank": null,
+    "gpt_rank": 1,
+    "claude_reason": null,
+    "gpt_reason": "A practical way to keep Rust code fast, which matches your backend performance instincts.",
+    "verdict": "gpt"
+   },
+   {
+    "item_id": "s045",
+    "title": "Zero-downtime Postgres migrations - the hard parts",
+    "url": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts",
+    "domain": "gocardless.com",
+    "claude_rank": 2,
+    "gpt_rank": null,
+    "claude_reason": "Zero-downtime migration hard cases extend the migration guide and the lock-queue incident they already wrote about.",
+    "gpt_reason": null,
+    "verdict": "claude"
+   },
+   {
+    "item_id": "s002",
+    "title": "Error Handling - The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch09-00-error-handling.html",
+    "domain": "doc.rust-lang.org",
+    "claude_rank": null,
+    "gpt_rank": 2,
+    "claude_reason": null,
+    "gpt_reason": "Error Handling is core to building reliable services with clean failure modes in Rust.",
+    "verdict": "gpt"
+   },
+   {
+    "item_id": "s013",
+    "title": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/",
+    "domain": "doc.rust-lang.org",
+    "claude_rank": null,
+    "gpt_rank": 3,
+    "claude_reason": null,
+    "gpt_reason": "The language reference can tighten your mental model before tackling trickier async or unsafe.",
+    "verdict": "gpt"
+   },
+   {
+    "item_id": "s022",
+    "title": "The Rustonomicon",
+    "url": "https://doc.rust-lang.org/nomicon/",
+    "domain": "doc.rust-lang.org",
+    "claude_rank": null,
+    "gpt_rank": 4,
+    "claude_reason": null,
+    "gpt_reason": "Rustonomicon helps avoid footguns that show up during low-level systems work.",
+    "verdict": "gpt"
+   },
+   {
+    "item_id": "s162",
+    "title": "Inspect",
+    "url": "https://inspect.aisi.org.uk/",
+    "domain": "inspect.aisi.org.uk",
+    "claude_rank": 5,
+    "gpt_rank": null,
+    "claude_reason": "Inspect is a hands-on eval framework that fits their evalkit project and lets them compare approaches directly.",
+    "gpt_reason": null,
+    "verdict": "claude"
+   },
+   {
+    "item_id": "s061",
+    "title": "How Postgres Makes Transactions Atomic",
+    "url": "https://brandur.org/postgres-atomicity",
+    "domain": "brandur.org",
+    "claude_rank": null,
+    "gpt_rank": 5,
+    "claude_reason": null,
+    "gpt_reason": "Understanding how Postgres makes transactions atomic connects directly to the lock incidents you saw.",
+    "verdict": "gpt"
+   },
+   {
+    "item_id": "s168",
+    "title": "Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences",
+    "url": "https://arxiv.org/abs/2404.12272",
+    "domain": "arxiv.org",
+    "claude_rank": 6,
+    "gpt_rank": null,
+    "claude_reason": "Aligning LLM judges with human preferences speaks straight to the swapped-order judging their harness already does.",
+    "gpt_reason": null,
+    "verdict": "claude"
+   },
+   {
+    "item_id": "s051",
+    "title": "13.2. Transaction Isolation",
+    "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "domain": "postgresql.org",
+    "claude_rank": null,
+    "gpt_rank": 6,
+    "claude_reason": null,
+    "gpt_reason": "Transaction isolation details explain why locks and anomalies behave the way they do.",
+    "verdict": "gpt"
+   },
+   {
+    "item_id": "s160",
+    "title": "Using LLM-as-a-Judge For Evaluation: A Complete Guide",
+    "url": "https://hamel.dev/blog/posts/llm-judge/",
+    "domain": "hamel.dev",
+    "claude_rank": 7,
+    "gpt_rank": null,
+    "claude_reason": "A practical guide to LLM-as-a-judge pairs well with the eval harness they built this year.",
+    "gpt_reason": null,
+    "verdict": "claude"
+   },
+   {
+    "item_id": "s170",
+    "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+    "url": "https://arxiv.org/abs/2403.04132",
+    "domain": "arxiv.org",
+    "claude_rank": 8,
+    "gpt_rank": null,
+    "claude_reason": "Human-preference evaluation covers a different angle from pass/fail labels, useful for judging their own eval results.",
+    "gpt_reason": null,
+    "verdict": "claude"
+   },
+   {
+    "item_id": "s084",
+    "title": "pgroll: zero-downtime, reversible schema migrations for Postgres",
+    "url": "https://github.com/xataio/pgroll",
+    "domain": "github.com",
+    "claude_rank": null,
+    "gpt_rank": 8,
+    "claude_reason": null,
+    "gpt_reason": "A reversible migrations approach is likely useful for your next rollout with less operational risk.",
+    "verdict": "gpt"
+   },
+   {
+    "item_id": "s112",
+    "title": "The Raft Consensus Algorithm",
+    "url": "https://raft.github.io/",
+    "domain": "raft.github.io",
+    "claude_rank": 9,
+    "gpt_rank": null,
+    "claude_reason": "The Raft paper is a short, widely used reference for consensus, relevant to the distributed systems they keep returning to.",
+    "gpt_reason": null,
+    "verdict": "claude"
+   },
+   {
+    "item_id": "s060",
+    "title": "F.34. pg_stat_statements: track statistics of SQL planning and execution",
+    "url": "https://www.postgresql.org/docs/current/pgstatstatements.html",
+    "domain": "postgresql.org",
+    "claude_rank": null,
+    "gpt_rank": 9,
+    "claude_reason": null,
+    "gpt_reason": "Knowing pg_stat_statements better supports debugging and tuning during incidents and regressions.",
+    "verdict": "gpt"
+   },
+   {
+    "item_id": "s115",
+    "title": "How to do distributed locking",
+    "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+    "domain": "martin.kleppmann.com",
+    "claude_rank": 10,
+    "gpt_rank": null,
+    "claude_reason": "Distributed locking is a natural next step after their Postgres lock work and crosses into systems design.",
+    "gpt_reason": null,
+    "verdict": "claude"
+   },
+   {
+    "item_id": "s119",
+    "title": "Context propagation",
+    "url": "https://opentelemetry.io/docs/concepts/context-propagation/",
+    "domain": "opentelemetry.io",
+    "claude_rank": null,
+    "gpt_rank": 10,
+    "claude_reason": null,
+    "gpt_reason": "Context propagation matters for tracing across services, aligning with your observability interests.",
+    "verdict": "gpt"
+   },
+   {
+    "item_id": "s194",
+    "title": "Using HTTP cookies",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+    "domain": "developer.mozilla.org",
+    "claude_rank": 11,
+    "gpt_rank": null,
+    "claude_reason": "Cookie handling is a small, practical read for the web auth work a backend engineer keeps running into.",
+    "gpt_reason": null,
+    "verdict": "claude"
+   },
+   {
+    "item_id": "s231",
+    "title": "Get your work recognized: write a brag document",
+    "url": "https://jvns.ca/blog/brag-documents/",
+    "domain": "jvns.ca",
+    "claude_rank": 12,
+    "gpt_rank": null,
+    "claude_reason": "A brag document is a short, immediately usable habit for documenting the migration guide and talk for promotion.",
+    "gpt_reason": null,
+    "verdict": "claude"
+   },
+   {
+    "item_id": "s163",
+    "title": "A Field Guide to Rapidly Improving AI Products",
+    "url": "https://hamel.dev/blog/posts/field-guide/",
+    "domain": "hamel.dev",
+    "claude_rank": null,
+    "gpt_rank": 12,
+    "claude_reason": null,
+    "gpt_reason": "A fast framework for improving eval systems could help you iterate on your LLM product work.",
+    "verdict": "gpt"
+   }
+  ],
+  "ms": 42.7,
+  "ranAt": "2026-12-11T11:12:23.896Z",
+  "build": true
+ },
+ "citations": {
+  "name": "citations",
+  "sql": "SELECT li.position, li.idea, li.detail,\n       count(h.id)::int AS sources,\n       coalesce(json_agg(json_build_object(\n                  'id', h.id, 'kind', h.kind, 'text', h.text,\n                  'attribution', h.attribution, 'title', it.title, 'url', it.url)\n                ORDER BY h.id) FILTER (WHERE h.id IS NOT NULL), '[]') AS highlights\nFROM learned_ideas li\nLEFT JOIN learned_sources ls ON ls.idea_id = li.id\nLEFT JOIN highlights h  ON h.library_id = ls.library_id AND h.id = ls.highlight_id\nLEFT JOIN items it      ON it.library_id = h.library_id AND it.id = h.item_id\nWHERE li.library_id = $1\nGROUP BY li.id\nORDER BY li.position",
+  "rows": [
+   {
+    "position": 1,
+    "idea": "Lock queues block reads behind a waiting ALTER",
+    "detail": "Our incident: the ALTER waited behind one long SELECT, and every later read queued behind the ALTER. Failing fast with lock_timeout beats a 40-minute pile-up.",
+    "sources": 3,
+    "highlights": [
+     {
+      "id": "h05",
+      "kind": "note",
+      "text": "This was our incident. The ALTER never got its lock; it waited behind one long SELECT, and every read after it queued behind the ALTER.",
+      "attribution": null,
+      "title": "13.3. Explicit Locking",
+      "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
+     },
+     {
+      "id": "h07",
+      "kind": "note",
+      "text": "Rule for the guide: every migration starts with SET lock_timeout = '2s' and retries. Failing fast beats a 40-minute queue.",
+      "attribution": null,
+      "title": "19.11. Client Connection Defaults",
+      "url": "https://www.postgresql.org/docs/current/runtime-config-client.html"
+     },
+     {
+      "id": "h08",
+      "kind": "quote",
+      "text": "even if your DDL command can run very quickly, it might be in a queue for a long time waiting for queries to finish",
+      "attribution": "Citus Data blog",
+      "title": "When Postgres blocks: 7 tips for dealing with locks",
+      "url": "https://www.citusdata.com/blog/2018/02/22/seven-tips-for-dealing-with-postgres-locks/"
+     }
+    ]
+   },
+   {
+    "position": 2,
+    "idea": "Evals start with 50 real cases and binary pass/fail",
+    "detail": "Reading five outputs and saying 'seems better' is not an eval. Binary labels avoid the argument over what a 3 means.",
+    "sources": 2,
+    "highlights": [
+     {
+      "id": "h13",
+      "kind": "note",
+      "text": "Our current eval is me reading five outputs and saying \"seems better\". Start with 50 real cases and a pass/fail label instead.",
+      "attribution": null,
+      "title": "Your AI Product Needs Evals",
+      "url": "https://hamel.dev/blog/posts/evals/"
+     },
+     {
+      "id": "h14",
+      "kind": "note",
+      "text": "Binary pass/fail over 1-to-5 scores. Nobody agrees on what a 3 is, including me a week later.",
+      "attribution": null,
+      "title": "Task-Specific LLM Evals that Do & Don’t Work",
+      "url": "https://eugeneyan.com/writing/evals"
+     }
+    ]
+   },
+   {
+    "position": 3,
+    "idea": "An LLM judge needs order swapped or it lies",
+    "detail": "Judges favor whichever answer comes first, so each pair gets run twice with the order reversed before the harness can be trusted.",
+    "sources": 2,
+    "highlights": [
+     {
+      "id": "h15",
+      "kind": "quote",
+      "text": "strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement",
+      "attribution": "Zheng et al., MT-Bench paper",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "url": "https://arxiv.org/abs/2306.05685"
+     },
+     {
+      "id": "h16",
+      "kind": "note",
+      "text": "Position bias: the judge prefers whichever answer comes first. Run every pair twice with the order swapped, or the harness lies.",
+      "attribution": null,
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "url": "https://arxiv.org/abs/2306.05685"
+     }
+    ]
+   },
+   {
+    "position": 4,
+    "idea": "I was doing glue and tech lead work without the title",
+    "detail": "My calendar showed docs, reviews and the migration guide filling the quarter. That counts as the job, and I should write it down.",
+    "sources": 3,
+    "highlights": [
+     {
+      "id": "h18",
+      "kind": "note",
+      "text": "I want to be an Architect, I think I am a Solver, and I have been doing Tech Lead work without the title since February.",
+      "attribution": null,
+      "title": "Staff archetypes",
+      "url": "https://staffeng.com/guides/staff-archetypes/"
+     },
+     {
+      "id": "h19",
+      "kind": "quote",
+      "text": "Glue work is the difference between a project that succeeds and one that fails.",
+      "attribution": "Tanya Reilly",
+      "title": "Being Glue",
+      "url": "https://www.noidea.dog/glue"
+     },
+     {
+      "id": "h20",
+      "kind": "note",
+      "text": "Counted my calendar: most of this quarter was docs, reviews and the migration guide. Apparently that is the job, so write it down.",
+      "attribution": null,
+      "title": "Being Glue",
+      "url": "https://www.noidea.dog/glue"
+     }
+    ]
+   },
+   {
+    "position": 5,
+    "idea": "I finish reading when there is a thing to hold",
+    "detail": "The QMK tutorial got read in one sitting because firmware was waiting at the end. The keyboard projects stuck for the same reason; the Rust chapter had no such payoff.",
+    "sources": 3,
+    "highlights": [
+     {
+      "id": "h23",
+      "kind": "note",
+      "text": "Home row mods: Ctrl and Shift under my resting fingers. Two days of typos, then I stopped reaching for the corners.",
+      "attribution": null,
+      "title": "Home Row Mods guide",
+      "url": "https://precondition.github.io/home-row-mods"
+     },
+     {
+      "id": "h24",
+      "kind": "note",
+      "text": "Forty-two keys is enough. I said the same about Rust and one chapter.",
+      "attribution": null,
+      "title": "Corne keyboard (crkbd)",
+      "url": "https://github.com/foostan/crkbd"
+     },
+     {
+      "id": "h25",
+      "kind": "note",
+      "text": "Read the whole tutorial in one sitting and flashed firmware by midnight. Turns out I finish reading when there is a thing to hold at the end.",
+      "attribution": null,
+      "title": "The QMK Tutorial",
+      "url": "https://docs.qmk.fm/newbs"
+     }
+    ]
+   },
+   {
+    "position": 6,
+    "idea": "Raft and Paxos are worth understanding side by side",
+    "detail": "Several consensus papers and a course are saved but unopened. The topic keeps pulling at me without anything I read this year backing it.",
+    "sources": 0,
+    "highlights": []
+   },
+   {
+    "position": 7,
+    "idea": "Pod resource limits and node eviction are worth knowing",
+    "detail": "Saved Kubernetes pages on resource management and eviction suggest I mean to learn how pods get squeezed or killed. Nothing I read this year covers it.",
+    "sources": 0,
+    "highlights": []
+   }
+  ],
+  "ms": 42.8,
+  "ranAt": "2026-12-11T11:12:23.938Z",
+  "build": true
+ },
+ "made": {
+  "name": "made",
+  "sql": "WITH rel AS (\n  SELECT m.id, i.topic_id\n  FROM made m\n  CROSS JOIN LATERAL unnest(m.related_item_ids) AS r(item_id)\n  JOIN items i ON i.library_id = m.library_id AND i.id = r.item_id\n  WHERE m.library_id = $1\n), main_topic AS (\n  SELECT DISTINCT ON (id) id, topic_id\n  FROM rel GROUP BY id, topic_id\n  ORDER BY id, count(*) DESC, topic_id\n), peak AS (\n  SELECT mt.id, to_char(date_trunc('month', i.saved_at), 'YYYY-MM') AS month, count(*)::int AS saved,\n         row_number() OVER (PARTITION BY mt.id ORDER BY count(*) DESC, date_trunc('month', i.saved_at)) AS rn\n  FROM main_topic mt\n  JOIN made m  ON m.library_id = $1 AND m.id = mt.id\n  JOIN items i ON i.library_id = $1 AND i.topic_id = mt.topic_id AND i.saved_at < m.made_at\n  GROUP BY mt.id, date_trunc('month', i.saved_at)\n)\nSELECT m.id, m.title, m.kind, to_char(m.made_at, 'YYYY-MM-DD') AS made_at,\n       t.name AS topic, p.month AS peak_month, p.saved AS peak_saved,\n       (SELECT json_agg(json_build_object('id', i.id, 'title', i.title, 'url', i.url) ORDER BY i.saved_at)\n        FROM unnest(m.related_item_ids) AS r(item_id)\n        JOIN items i ON i.library_id = m.library_id AND i.id = r.item_id) AS sources\nFROM made m\nJOIN main_topic mt ON mt.id = m.id\nJOIN topics t      ON t.id = mt.topic_id\nLEFT JOIN peak p   ON p.id = m.id AND p.rn = 1\nWHERE m.library_id = $1\nORDER BY m.made_at",
+  "rows": [
+   {
+    "id": "m1",
+    "title": "Postgres migrations without the 3 a.m. page: a team guide",
+    "kind": "guide",
+    "made_at": "2026-03-19",
+    "topic": "Postgres locks",
+    "peak_month": "2026-02",
+    "peak_saved": 31,
+    "sources": [
+     {
+      "id": "s047",
+      "title": "Lock Monitoring - PostgreSQL wiki",
+      "url": "https://wiki.postgresql.org/wiki/Lock_Monitoring"
+     },
+     {
+      "id": "s055",
+      "title": "19.11. Client Connection Defaults",
+      "url": "https://www.postgresql.org/docs/current/runtime-config-client.html"
+     },
+     {
+      "id": "s068",
+      "title": "When Postgres blocks: 7 tips for dealing with locks",
+      "url": "https://www.citusdata.com/blog/2018/02/22/seven-tips-for-dealing-with-postgres-locks/"
+     },
+     {
+      "id": "s071",
+      "title": "13.3. Explicit Locking",
+      "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
+     }
+    ]
+   },
+   {
+    "id": "m2",
+    "title": "The lock queue ate our Tuesday: a meetup talk on one Postgres incident",
+    "kind": "talk",
+    "made_at": "2026-06-18",
+    "topic": "Postgres locks",
+    "peak_month": "2026-02",
+    "peak_saved": 31,
+    "sources": [
+     {
+      "id": "s063",
+      "title": "Blameless Postmortem for System Resilience",
+      "url": "https://sre.google/sre-book/postmortem-culture/"
+     },
+     {
+      "id": "s071",
+      "title": "13.3. Explicit Locking",
+      "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
+     },
+     {
+      "id": "s081",
+      "title": "Avoiding downtime in migrations",
+      "url": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/"
+     }
+    ]
+   },
+   {
+    "id": "m3",
+    "title": "evalkit: a small LLM eval harness with pass/fail labels and swapped-order judging",
+    "kind": "tool",
+    "made_at": "2026-08-21",
+    "topic": "LLM evaluation",
+    "peak_month": "2026-07",
+    "peak_saved": 21,
+    "sources": [
+     {
+      "id": "s159",
+      "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+      "url": "https://arxiv.org/abs/2411.00640"
+     },
+     {
+      "id": "s165",
+      "title": "Your AI Product Needs Evals",
+      "url": "https://hamel.dev/blog/posts/evals/"
+     },
+     {
+      "id": "s167",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "url": "https://arxiv.org/abs/2306.05685"
+     },
+     {
+      "id": "s171",
+      "title": "Task-Specific LLM Evals that Do & Don’t Work",
+      "url": "https://eugeneyan.com/writing/evals"
+     }
+    ]
+   }
+  ],
+  "ms": 43.8,
+  "ranAt": "2026-12-11T11:12:23.982Z",
+  "build": true
+ },
+ "punch_topic": {
+  "name": "punch_topic",
+  "sql": "SELECT t.name AS topic,\n       count(*)::int                                  AS saved,\n       count(*) FILTER (WHERE i.state = 'opened')::int AS opened\nFROM items i\nJOIN topics t ON t.id = i.topic_id\nWHERE i.library_id = $1\nGROUP BY t.name\nORDER BY (count(*) FILTER (WHERE i.state = 'opened') = 0) DESC, saved DESC, topic\nLIMIT 1",
+  "rows": [
+   {
+    "topic": "Distributed consensus",
+    "saved": 22,
+    "opened": 0
+   }
+  ],
+  "ms": 41.9,
+  "ranAt": "2026-12-11T11:12:24.024Z",
+  "build": true
+ },
+ "punch_domain": {
+  "name": "punch_domain",
+  "sql": "SELECT domain, count(*)::int AS saved\nFROM items\nWHERE library_id = $1 AND domain IS NOT NULL\nGROUP BY domain\nORDER BY saved DESC, domain\nLIMIT 1",
+  "rows": [
+   {
+    "domain": "postgresql.org",
+    "saved": 12
+   }
+  ],
+  "ms": 42,
+  "ranAt": "2026-12-11T11:12:24.066Z",
+  "build": true
+ },
+ "topics": {
+  "name": "topics",
+  "sql": "SELECT t.slug, t.name,\n       count(i.id)::int                                AS saved,\n       count(i.id) FILTER (WHERE i.state = 'opened')::int AS opened\nFROM topics t\nLEFT JOIN items i ON i.topic_id = t.id\nWHERE t.library_id = $1\nGROUP BY t.id\nHAVING count(i.id) > 0\nORDER BY saved DESC, t.name",
+  "rows": [
+   {
+    "slug": "rust-language",
+    "name": "Rust language",
+    "saved": 38,
+    "opened": 2
+   },
+   {
+    "slug": "postgres-locks",
+    "name": "Postgres locks",
+    "saved": 33,
+    "opened": 5
+   },
+   {
+    "slug": "distributed-consensus",
+    "name": "Distributed consensus",
+    "saved": 22,
+    "opened": 0
+   },
+   {
+    "slug": "llm-evaluation",
+    "name": "LLM evaluation",
+    "saved": 22,
+    "opened": 3
+   },
+   {
+    "slug": "staff-engineering",
+    "name": "Staff engineering",
+    "saved": 22,
+    "opened": 3
+   },
+   {
+    "slug": "web-authentication",
+    "name": "Web authentication",
+    "saved": 21,
+    "opened": 0
+   },
+   {
+    "slug": "observability-tracing",
+    "name": "Observability tracing",
+    "saved": 20,
+    "opened": 0
+   },
+   {
+    "slug": "custom-keyboards",
+    "name": "Custom keyboards",
+    "saved": 14,
+    "opened": 11
+   },
+   {
+    "slug": "kubernetes-operations",
+    "name": "Kubernetes operations",
+    "saved": 11,
+    "opened": 0
+   },
+   {
+    "slug": "reading-habits",
+    "name": "Reading habits",
+    "saved": 11,
+    "opened": 0
+   },
+   {
+    "slug": "python-tooling",
+    "name": "Python tooling",
+    "saved": 10,
+    "opened": 0
+   },
+   {
+    "slug": "houseplant-care",
+    "name": "Houseplant care",
+    "saved": 8,
+    "opened": 1
+   },
+   {
+    "slug": "us-income-tax",
+    "name": "US income tax",
+    "saved": 8,
+    "opened": 0
+   },
+   {
+    "slug": "incident-postmortems",
+    "name": "Incident postmortems",
+    "saved": 5,
+    "opened": 0
+   },
+   {
+    "slug": "sourdough-baking",
+    "name": "Sourdough baking",
+    "saved": 5,
+    "opened": 0
+   }
+  ],
+  "ms": 43.1,
+  "ranAt": "2026-12-11T11:12:24.109Z",
+  "build": true
+ },
+ "pile": {
+  "name": "pile",
+  "sql": "SELECT i.id, i.title, i.url, i.domain, i.state,\n       to_char(i.saved_at, 'YYYY-MM') AS month,\n       t.slug AS topic\nFROM items i\nLEFT JOIN topics t ON t.id = i.topic_id\nWHERE i.library_id = $1\nORDER BY i.saved_at NULLS LAST, i.position",
+  "rows": [
+   {
+    "id": "s001",
+    "title": "Rust for Linux",
+    "url": "https://rust-for-linux.com/",
+    "domain": "rust-for-linux.com",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s002",
+    "title": "Error Handling - The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch09-00-error-handling.html",
+    "domain": "doc.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s003",
+    "title": "rustlings: Small exercises to get you used to reading and writing Rust code",
+    "url": "https://github.com/rust-lang/rustlings",
+    "domain": "github.com",
+    "state": "opened",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s004",
+    "title": "Study of std::io::Error",
+    "url": "https://matklad.github.io/2020/10/15/study-of-std-io-error.html",
+    "domain": "matklad.github.io",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s005",
+    "title": "Welcome to Comprehensive Rust",
+    "url": "https://google.github.io/comprehensive-rust/",
+    "domain": "google.github.io",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s006",
+    "title": "Validating References with Lifetimes",
+    "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html",
+    "domain": "doc.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s007",
+    "title": "Error Handling in Rust",
+    "url": "https://burntsushi.net/rust-error-handling/",
+    "domain": "burntsushi.net",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s008",
+    "title": "Rust API Guidelines",
+    "url": "https://rust-lang.github.io/api-guidelines/",
+    "domain": "rust-lang.github.io",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s009",
+    "title": "This Week in Rust",
+    "url": "https://this-week-in-rust.org/",
+    "domain": "this-week-in-rust.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s010",
+    "title": "Effective Rust",
+    "url": "https://www.lurklurk.org/effective-rust/",
+    "domain": "lurklurk.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s011",
+    "title": "Announcing Rust 1.0",
+    "url": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/",
+    "domain": "blog.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s012",
+    "title": "Announcing Rust 1.85.0 and Rust 2024",
+    "url": "https://blog.rust-lang.org/2025/02/20/Rust-1.85.0/",
+    "domain": "blog.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s013",
+    "title": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/",
+    "domain": "doc.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s014",
+    "title": "Asynchronous Programming in Rust",
+    "url": "https://rust-lang.github.io/async-book/",
+    "domain": "rust-lang.github.io",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s015",
+    "title": "Writing an OS in Rust",
+    "url": "https://os.phil-opp.com/",
+    "domain": "os.phil-opp.com",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s016",
+    "title": "Rust Language Cheat Sheet",
+    "url": "https://cheats.rs/",
+    "domain": "cheats.rs",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s017",
+    "title": "The Rust Performance Book",
+    "url": "https://nnethercote.github.io/perf-book/",
+    "domain": "nnethercote.github.io",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s018",
+    "title": "What Is Ownership? - The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+    "domain": "doc.rust-lang.org",
+    "state": "opened",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s019",
+    "title": "Learning Rust",
+    "url": "https://quinedot.github.io/rust-learning/",
+    "domain": "quinedot.github.io",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s020",
+    "title": "Rust on Exercism",
+    "url": "https://exercism.org/tracks/rust",
+    "domain": "exercism.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s021",
+    "title": "Installation - The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/ch01-01-installation.html",
+    "domain": "doc.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s022",
+    "title": "The Rustonomicon",
+    "url": "https://doc.rust-lang.org/nomicon/",
+    "domain": "doc.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s023",
+    "title": "Pin",
+    "url": "https://without.boats/blog/pin/",
+    "domain": "without.boats",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s024",
+    "title": "rust-analyzer",
+    "url": "https://rust-analyzer.github.io/",
+    "domain": "rust-analyzer.github.io",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s025",
+    "title": "Clippy Documentation",
+    "url": "https://doc.rust-lang.org/clippy/",
+    "domain": "doc.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s026",
+    "title": "Learn Rust",
+    "url": "https://rust-lang.org/learn/",
+    "domain": "rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s027",
+    "title": "Rust 2024 - The Rust Edition Guide",
+    "url": "https://doc.rust-lang.org/edition-guide/rust-2024/index.html",
+    "domain": "doc.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s028",
+    "title": "Install Rust",
+    "url": "https://rust-lang.org/tools/install/",
+    "domain": "rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s029",
+    "title": "Rust By Example",
+    "url": "https://doc.rust-lang.org/rust-by-example/",
+    "domain": "doc.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s030",
+    "title": "The Embedded Rust Book",
+    "url": "https://docs.rust-embedded.org/book/",
+    "domain": "docs.rust-embedded.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s031",
+    "title": "Overview · Serde",
+    "url": "https://serde.rs/",
+    "domain": "serde.rs",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s032",
+    "title": "The Cargo Book",
+    "url": "https://doc.rust-lang.org/cargo/",
+    "domain": "doc.rust-lang.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s033",
+    "title": "tokio - Rust",
+    "url": "https://docs.rs/tokio/latest/tokio/",
+    "domain": "docs.rs",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s034",
+    "title": "Rust Design Patterns",
+    "url": "https://rust-unofficial.github.io/patterns/",
+    "domain": "rust-unofficial.github.io",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s035",
+    "title": "Rust (programming language)",
+    "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+    "domain": "en.wikipedia.org",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s036",
+    "title": "100 Exercises To Learn Rust",
+    "url": "https://rust-exercises.com/100-exercises/",
+    "domain": "rust-exercises.com",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s037",
+    "title": "A half-hour to learn Rust",
+    "url": "https://fasterthanli.me/articles/a-half-hour-to-learn-rust",
+    "domain": "fasterthanli.me",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s038",
+    "title": "Learning Rust With Entirely Too Many Linked Lists",
+    "url": "https://rust-unofficial.github.io/too-many-lists/",
+    "domain": "rust-unofficial.github.io",
+    "state": "unread",
+    "month": "2026-01",
+    "topic": "rust-language"
+   },
+   {
+    "id": "s041",
+    "title": "squawk: linter for Postgres migrations and SQL",
+    "url": "https://github.com/sbdchd/squawk",
+    "domain": "github.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s042",
+    "title": "ALTER TABLE",
+    "url": "https://www.postgresql.org/docs/current/sql-altertable.html",
+    "domain": "postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s043",
+    "title": "Multiversion concurrency control",
+    "url": "https://en.wikipedia.org/wiki/Multiversion_concurrency_control",
+    "domain": "en.wikipedia.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s044",
+    "title": "Safe and unsafe operations for high volume PostgreSQL",
+    "url": "https://leopard.in.ua/2016/09/20/safe-and-unsafe-operations-postgresql",
+    "domain": "leopard.in.ua",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s045",
+    "title": "Zero-downtime Postgres migrations - the hard parts",
+    "url": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts",
+    "domain": "gocardless.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s046",
+    "title": "Migration Style Guide | GitLab Docs",
+    "url": "https://docs.gitlab.com/development/migration_style_guide/",
+    "domain": "docs.gitlab.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s047",
+    "title": "Lock Monitoring - PostgreSQL wiki",
+    "url": "https://wiki.postgresql.org/wiki/Lock_Monitoring",
+    "domain": "wiki.postgresql.org",
+    "state": "opened",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s048",
+    "title": "Concurrency Control - The Internals of PostgreSQL",
+    "url": "https://www.interdb.jp/pg/pgsql05.html",
+    "domain": "interdb.jp",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s049",
+    "title": "A collection of postmortems",
+    "url": "https://github.com/danluu/post-mortems",
+    "domain": "github.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "incident-postmortems"
+   },
+   {
+    "id": "s050",
+    "title": "Incident Postmortem: Process & Best Practices",
+    "url": "https://www.atlassian.com/incident-management/postmortem",
+    "domain": "atlassian.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "incident-postmortems"
+   },
+   {
+    "id": "s051",
+    "title": "13.2. Transaction Isolation",
+    "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "domain": "postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s052",
+    "title": "explain.depesz.com",
+    "url": "https://explain.depesz.com/",
+    "domain": "explain.depesz.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s053",
+    "title": "Postgres Lock Conflicts",
+    "url": "https://pglocks.org/",
+    "domain": "pglocks.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s054",
+    "title": "LOCK",
+    "url": "https://www.postgresql.org/docs/current/sql-lock.html",
+    "domain": "postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s055",
+    "title": "19.11. Client Connection Defaults",
+    "url": "https://www.postgresql.org/docs/current/runtime-config-client.html",
+    "domain": "postgresql.org",
+    "state": "opened",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s056",
+    "title": "Schema changes and the Postgres lock queue",
+    "url": "https://xata.io/blog/migrations-and-exclusive-locks",
+    "domain": "xata.io",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s057",
+    "title": "53.14. pg_locks",
+    "url": "https://www.postgresql.org/docs/current/view-pg-locks.html",
+    "domain": "postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s058",
+    "title": "Jepsen: PostgreSQL 12.3",
+    "url": "https://jepsen.io/analyses/postgresql-12.3",
+    "domain": "jepsen.io",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s059",
+    "title": "CREATE INDEX",
+    "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+    "domain": "postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s060",
+    "title": "F.34. pg_stat_statements: track statistics of SQL planning and execution",
+    "url": "https://www.postgresql.org/docs/current/pgstatstatements.html",
+    "domain": "postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s061",
+    "title": "How Postgres Makes Transactions Atomic",
+    "url": "https://brandur.org/postgres-atomicity",
+    "domain": "brandur.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s062",
+    "title": "27.2. The Cumulative Statistics System",
+    "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+    "domain": "postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s063",
+    "title": "Blameless Postmortem for System Resilience",
+    "url": "https://sre.google/sre-book/postmortem-culture/",
+    "domain": "sre.google",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "incident-postmortems"
+   },
+   {
+    "id": "s064",
+    "title": "We need tool support for keyset pagination",
+    "url": "https://use-the-index-luke.com/no-offset",
+    "domain": "use-the-index-luke.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s065",
+    "title": "The Internals of PostgreSQL",
+    "url": "https://www.interdb.jp/pg/",
+    "domain": "interdb.jp",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s066",
+    "title": "strong_migrations: Catch unsafe migrations in development",
+    "url": "https://github.com/ankane/strong_migrations",
+    "domain": "github.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s067",
+    "title": "9.29. System Administration Functions",
+    "url": "https://www.postgresql.org/docs/current/functions-admin.html",
+    "domain": "postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s068",
+    "title": "When Postgres blocks: 7 tips for dealing with locks",
+    "url": "https://www.citusdata.com/blog/2018/02/22/seven-tips-for-dealing-with-postgres-locks/",
+    "domain": "citusdata.com",
+    "state": "opened",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s069",
+    "title": "Don't Do This - PostgreSQL wiki",
+    "url": "https://wiki.postgresql.org/wiki/Don%27t_Do_This",
+    "domain": "wiki.postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s070",
+    "title": "13.1. Introduction (Concurrency Control)",
+    "url": "https://www.postgresql.org/docs/current/mvcc-intro.html",
+    "domain": "postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s071",
+    "title": "13.3. Explicit Locking",
+    "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+    "domain": "postgresql.org",
+    "state": "opened",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s072",
+    "title": "Zero-downtime Postgres schema migrations need this: lock_timeout and retries",
+    "url": "https://postgres.ai/blog/20210923-zero-downtime-postgres-schema-migrations-lock-timeout-and-retries",
+    "domain": "postgres.ai",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s073",
+    "title": "Use The Index, Luke: SQL Indexing and Tuning e-Book",
+    "url": "https://use-the-index-luke.com/",
+    "domain": "use-the-index-luke.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s074",
+    "title": "Postgres Job Queues & Failure By MVCC",
+    "url": "https://brandur.org/postgres-queues",
+    "domain": "brandur.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s075",
+    "title": "Postmortem Practices for Incident Management",
+    "url": "https://sre.google/workbook/postmortem-culture/",
+    "domain": "sre.google",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "incident-postmortems"
+   },
+   {
+    "id": "s076",
+    "title": "PostgreSQL rocks, except when it blocks: Understanding locks",
+    "url": "https://www.citusdata.com/blog/2018/02/15/when-postgresql-blocks/",
+    "domain": "citusdata.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s077",
+    "title": "Postmortem of database outage of January 31",
+    "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+    "domain": "about.gitlab.com",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "incident-postmortems"
+   },
+   {
+    "id": "s078",
+    "title": "24.1. Routine Vacuuming",
+    "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+    "domain": "postgresql.org",
+    "state": "unread",
+    "month": "2026-02",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s079",
+    "title": "Sourdough",
+    "url": "https://en.wikipedia.org/wiki/Sourdough",
+    "domain": "en.wikipedia.org",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "sourdough-baking"
+   },
+   {
+    "id": "s080",
+    "title": "About Form W-2, Wage and Tax Statement",
+    "url": "https://www.irs.gov/forms-pubs/about-form-w-2",
+    "domain": "irs.gov",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "us-income-tax"
+   },
+   {
+    "id": "s081",
+    "title": "Avoiding downtime in migrations",
+    "url": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/",
+    "domain": "docs.gitlab.com",
+    "state": "opened",
+    "month": "2026-03",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s082",
+    "title": "E-file: Do your taxes for free",
+    "url": "https://www.irs.gov/e-file-do-your-taxes-for-free",
+    "domain": "irs.gov",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "us-income-tax"
+   },
+   {
+    "id": "s083",
+    "title": "How to file your federal income tax return",
+    "url": "https://www.usa.gov/file-taxes",
+    "domain": "usa.gov",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "us-income-tax"
+   },
+   {
+    "id": "s084",
+    "title": "pgroll: zero-downtime, reversible schema migrations for Postgres",
+    "url": "https://github.com/xataio/pgroll",
+    "domain": "github.com",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "postgres-locks"
+   },
+   {
+    "id": "s085",
+    "title": "Sourdough Starter Recipe",
+    "url": "https://www.kingarthurbaking.com/recipes/sourdough-starter-recipe",
+    "domain": "kingarthurbaking.com",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "sourdough-baking"
+   },
+   {
+    "id": "s086",
+    "title": "Topic no. 409, Capital gains and losses",
+    "url": "https://www.irs.gov/taxtopics/tc409",
+    "domain": "irs.gov",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "us-income-tax"
+   },
+   {
+    "id": "s088",
+    "title": "Filing",
+    "url": "https://www.irs.gov/filing",
+    "domain": "irs.gov",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "us-income-tax"
+   },
+   {
+    "id": "s089",
+    "title": "About Form 1040, U.S. Individual Income Tax Return",
+    "url": "https://www.irs.gov/forms-pubs/about-form-1040",
+    "domain": "irs.gov",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "us-income-tax"
+   },
+   {
+    "id": "s090",
+    "title": "Beginner's Sourdough Bread",
+    "url": "https://www.theperfectloaf.com/beginners-sourdough-bread/",
+    "domain": "theperfectloaf.com",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "sourdough-baking"
+   },
+   {
+    "id": "s092",
+    "title": "About Publication 17, Your Federal Income Tax (For Individuals)",
+    "url": "https://www.irs.gov/forms-pubs/about-publication-17",
+    "domain": "irs.gov",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "us-income-tax"
+   },
+   {
+    "id": "s093",
+    "title": "Refunds",
+    "url": "https://www.irs.gov/refunds",
+    "domain": "irs.gov",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "us-income-tax"
+   },
+   {
+    "id": "s094",
+    "title": "Making an Incredible Sourdough Starter from Scratch in 7 Easy Steps",
+    "url": "https://www.theperfectloaf.com/7-easy-steps-making-incredible-sourdough-starter-scratch/",
+    "domain": "theperfectloaf.com",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "sourdough-baking"
+   },
+   {
+    "id": "s095",
+    "title": "Rustic Sourdough Bread Recipe",
+    "url": "https://www.kingarthurbaking.com/recipes/rustic-sourdough-bread-recipe",
+    "domain": "kingarthurbaking.com",
+    "state": "unread",
+    "month": "2026-03",
+    "topic": "sourdough-baking"
+   },
+   {
+    "id": "s096",
+    "title": "Load Balancing with Client Side Throttling",
+    "url": "https://sre.google/sre-book/handling-overload/",
+    "domain": "sre.google",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s097",
+    "title": "6.5840: Distributed Systems",
+    "url": "https://pdos.csail.mit.edu/6.824/",
+    "domain": "pdos.csail.mit.edu",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s098",
+    "title": "Strong consistency models",
+    "url": "https://aphyr.com/posts/313-strong-consistency-models",
+    "domain": "aphyr.com",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s099",
+    "title": "Exponential Backoff And Jitter",
+    "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+    "domain": "aws.amazon.com",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s100",
+    "title": "In Search of an Understandable Consensus Algorithm",
+    "url": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
+    "domain": "usenix.org",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s101",
+    "title": "CAP theorem",
+    "url": "https://en.wikipedia.org/wiki/CAP_theorem",
+    "domain": "en.wikipedia.org",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s102",
+    "title": "Paxos vs Raft: Have we reached consensus on distributed consensus?",
+    "url": "https://arxiv.org/abs/2004.05074",
+    "domain": "arxiv.org",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s103",
+    "title": "Jepsen analyses",
+    "url": "https://jepsen.io/analyses",
+    "domain": "jepsen.io",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s104",
+    "title": "A Brief Tour of FLP Impossibility",
+    "url": "https://www.the-paper-trail.org/post/2008-08-13-a-brief-tour-of-flp-impossibility/",
+    "domain": "the-paper-trail.org",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s105",
+    "title": "Verifying Strong Eventual Consistency in Distributed Systems",
+    "url": "https://arxiv.org/abs/1707.01747",
+    "domain": "arxiv.org",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s106",
+    "title": "Spanner: Google’s Globally-Distributed Database",
+    "url": "https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett",
+    "domain": "usenix.org",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s107",
+    "title": "Paxos Made Simple",
+    "url": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+    "domain": "lamport.azurewebsites.net",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s108",
+    "title": "Flexible Paxos: Quorum intersection revisited",
+    "url": "https://arxiv.org/abs/1608.06696",
+    "domain": "arxiv.org",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s109",
+    "title": "Metastability and Distributed Systems",
+    "url": "https://brooker.co.za/blog/2021/05/24/metastable.html",
+    "domain": "brooker.co.za",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s110",
+    "title": "Amazon's Dynamo",
+    "url": "https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html",
+    "domain": "allthingsdistributed.com",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s111",
+    "title": "Consistency Models (Jepsen)",
+    "url": "https://jepsen.io/consistency",
+    "domain": "jepsen.io",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s112",
+    "title": "The Raft Consensus Algorithm",
+    "url": "https://raft.github.io/",
+    "domain": "raft.github.io",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s113",
+    "title": "A Conflict-Free Replicated JSON Datatype",
+    "url": "https://arxiv.org/abs/1608.03960",
+    "domain": "arxiv.org",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s114",
+    "title": "Amazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service",
+    "url": "https://www.usenix.org/conference/atc22/presentation/elhemali",
+    "domain": "usenix.org",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s115",
+    "title": "How to do distributed locking",
+    "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+    "domain": "martin.kleppmann.com",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s116",
+    "title": "Local-first software: You own your data, in spite of the cloud",
+    "url": "https://www.inkandswitch.com/essay/local-first/",
+    "domain": "inkandswitch.com",
+    "state": "unread",
+    "month": "2026-04",
+    "topic": "distributed-consensus"
+   },
+   {
+    "id": "s119",
+    "title": "Context propagation",
+    "url": "https://opentelemetry.io/docs/concepts/context-propagation/",
+    "domain": "opentelemetry.io",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s120",
+    "title": "Introduction | Jaeger",
+    "url": "https://www.jaegertracing.io/docs/2.23/",
+    "domain": "jaegertracing.io",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s121",
+    "title": "Prometheus Alerting: Turn SLOs into Alerts",
+    "url": "https://sre.google/workbook/alerting-on-slos/",
+    "domain": "sre.google",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s122",
+    "title": "The RED Method: How to instrument your services",
+    "url": "https://grafana.com/blog/the-red-method-how-to-instrument-your-services/",
+    "domain": "grafana.com",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s123",
+    "title": "Linux Performance",
+    "url": "https://www.brendangregg.com/linuxperf.html",
+    "domain": "brendangregg.com",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s124",
+    "title": "Flame Graphs",
+    "url": "https://www.brendangregg.com/flamegraphs.html",
+    "domain": "brendangregg.com",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s125",
+    "title": "Sampling",
+    "url": "https://opentelemetry.io/docs/concepts/sampling/",
+    "domain": "opentelemetry.io",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s126",
+    "title": "Traces",
+    "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+    "domain": "opentelemetry.io",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s127",
+    "title": "The USE Method",
+    "url": "https://www.brendangregg.com/usemethod.html",
+    "domain": "brendangregg.com",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s128",
+    "title": "OpenTelemetry semantic conventions",
+    "url": "https://opentelemetry.io/docs/specs/semconv/",
+    "domain": "opentelemetry.io",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s129",
+    "title": "SRE Responsibilities and Management Frameworks",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "domain": "sre.google",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s130",
+    "title": "Logs vs Structured Events",
+    "url": "https://charity.wtf/p/logs-vs-structured-events",
+    "domain": "charity.wtf",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s131",
+    "title": "Alerting",
+    "url": "https://prometheus.io/docs/practices/alerting/",
+    "domain": "prometheus.io",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s132",
+    "title": "Structured Logging with slog",
+    "url": "https://go.dev/blog/slog",
+    "domain": "go.dev",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s133",
+    "title": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",
+    "url": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/",
+    "domain": "research.google",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s134",
+    "title": "Histograms and summaries",
+    "url": "https://prometheus.io/docs/practices/histograms/",
+    "domain": "prometheus.io",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s135",
+    "title": "What is OpenTelemetry?",
+    "url": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+    "domain": "opentelemetry.io",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s136",
+    "title": "Collector",
+    "url": "https://opentelemetry.io/docs/collector/",
+    "domain": "opentelemetry.io",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s137",
+    "title": "Metric and label naming",
+    "url": "https://prometheus.io/docs/practices/naming/",
+    "domain": "prometheus.io",
+    "state": "unread",
+    "month": "2026-05",
+    "topic": "observability-tracing"
+   },
+   {
+    "id": "s138",
+    "title": "Kubernetes The Hard Way",
+    "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way",
+    "domain": "github.com",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s139",
+    "title": "Frequently Asked Questions | Houseplants | Illinois Extension",
+    "url": "https://extension.illinois.edu/houseplants/frequently-asked-questions",
+    "domain": "extension.illinois.edu",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "houseplant-care"
+   },
+   {
+    "id": "s140",
+    "title": "Horizontal Pod Autoscaling",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+    "domain": "kubernetes.io",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s141",
+    "title": "Root rot",
+    "url": "https://en.wikipedia.org/wiki/Root_rot",
+    "domain": "en.wikipedia.org",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "houseplant-care"
+   },
+   {
+    "id": "s142",
+    "title": "Repotting | Houseplants | Illinois Extension",
+    "url": "https://extension.illinois.edu/houseplants/repotting",
+    "domain": "extension.illinois.edu",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "houseplant-care"
+   },
+   {
+    "id": "s143",
+    "title": "Houseplant 101",
+    "url": "https://www.rhs.org.uk/plants/types/houseplants/houseplant-101",
+    "domain": "rhs.org.uk",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "houseplant-care"
+   },
+   {
+    "id": "s144",
+    "title": "Node-pressure Eviction",
+    "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/",
+    "domain": "kubernetes.io",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s145",
+    "title": "Pod Lifecycle",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "domain": "kubernetes.io",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s146",
+    "title": "Disruptions",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/",
+    "domain": "kubernetes.io",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s147",
+    "title": "Large-scale cluster management at Google with Borg",
+    "url": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/",
+    "domain": "research.google",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s148",
+    "title": "Lighting | Houseplants | Illinois Extension",
+    "url": "https://extension.illinois.edu/houseplants/lighting",
+    "domain": "extension.illinois.edu",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "houseplant-care"
+   },
+   {
+    "id": "s149",
+    "title": "Pothos | Houseplants | Illinois Extension",
+    "url": "https://extension.illinois.edu/houseplants/pothos",
+    "domain": "extension.illinois.edu",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "houseplant-care"
+   },
+   {
+    "id": "s150",
+    "title": "A visual guide on troubleshooting Kubernetes deployments",
+    "url": "https://learnkube.com/troubleshooting-deployments",
+    "domain": "learnkube.com",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s151",
+    "title": "Watering | Houseplants | Illinois Extension",
+    "url": "https://extension.illinois.edu/houseplants/watering",
+    "domain": "extension.illinois.edu",
+    "state": "opened",
+    "month": "2026-06",
+    "topic": "houseplant-care"
+   },
+   {
+    "id": "s152",
+    "title": "Troubleshooting | Houseplants | Illinois Extension",
+    "url": "https://extension.illinois.edu/houseplants/troubleshooting",
+    "domain": "extension.illinois.edu",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "houseplant-care"
+   },
+   {
+    "id": "s153",
+    "title": "Configure Liveness, Readiness and Startup Probes",
+    "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "domain": "kubernetes.io",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s154",
+    "title": "For the Love of God, Stop Using CPU Limits on Kubernetes",
+    "url": "https://home.robusta.dev/blog/stop-using-cpu-limits",
+    "domain": "home.robusta.dev",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s155",
+    "title": "Resource Management for Pods and Containers",
+    "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+    "domain": "kubernetes.io",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s156",
+    "title": "Deployments",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "domain": "kubernetes.io",
+    "state": "unread",
+    "month": "2026-06",
+    "topic": "kubernetes-operations"
+   },
+   {
+    "id": "s157",
+    "title": "Holistic Evaluation of Language Models",
+    "url": "https://arxiv.org/abs/2211.09110",
+    "domain": "arxiv.org",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s158",
+    "title": "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)",
+    "url": "https://eugeneyan.com/writing/llm-evaluators",
+    "domain": "eugeneyan.com",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s159",
+    "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+    "url": "https://arxiv.org/abs/2411.00640",
+    "domain": "arxiv.org",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s160",
+    "title": "Using LLM-as-a-Judge For Evaluation: A Complete Guide",
+    "url": "https://hamel.dev/blog/posts/llm-judge/",
+    "domain": "hamel.dev",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s161",
+    "title": "Define success criteria and build evaluations",
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+    "domain": "platform.claude.com",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s162",
+    "title": "Inspect",
+    "url": "https://inspect.aisi.org.uk/",
+    "domain": "inspect.aisi.org.uk",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s163",
+    "title": "A Field Guide to Rapidly Improving AI Products",
+    "url": "https://hamel.dev/blog/posts/field-guide/",
+    "domain": "hamel.dev",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s164",
+    "title": "What We’ve Learned From A Year of Building with LLMs",
+    "url": "https://applied-llms.org/",
+    "domain": "applied-llms.org",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s165",
+    "title": "Your AI Product Needs Evals",
+    "url": "https://hamel.dev/blog/posts/evals/",
+    "domain": "hamel.dev",
+    "state": "opened",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s166",
+    "title": "lm-evaluation-harness: A framework for few-shot evaluation of language models",
+    "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+    "domain": "github.com",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s167",
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "url": "https://arxiv.org/abs/2306.05685",
+    "domain": "arxiv.org",
+    "state": "opened",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s168",
+    "title": "Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences",
+    "url": "https://arxiv.org/abs/2404.12272",
+    "domain": "arxiv.org",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s169",
+    "title": "Cohen's kappa",
+    "url": "https://en.wikipedia.org/wiki/Cohen%27s_kappa",
+    "domain": "en.wikipedia.org",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s170",
+    "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+    "url": "https://arxiv.org/abs/2403.04132",
+    "domain": "arxiv.org",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s171",
+    "title": "Task-Specific LLM Evals that Do & Don’t Work",
+    "url": "https://eugeneyan.com/writing/evals",
+    "domain": "eugeneyan.com",
+    "state": "opened",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s172",
+    "title": "Evaluate on the Hub",
+    "url": "https://huggingface.co/docs/evaluate/index",
+    "domain": "huggingface.co",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s173",
+    "title": "Patterns for Building LLM-based Systems & Products",
+    "url": "https://eugeneyan.com/writing/llm-patterns",
+    "domain": "eugeneyan.com",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s174",
+    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "url": "https://arxiv.org/abs/2310.06770",
+    "domain": "arxiv.org",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s175",
+    "title": "A statistical approach to model evaluations",
+    "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals",
+    "domain": "anthropic.com",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s176",
+    "title": "An LLM-as-Judge Won't Save The Product, Fixing Your Process Will",
+    "url": "https://eugeneyan.com/writing/eval-process",
+    "domain": "eugeneyan.com",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s177",
+    "title": "openai/evals",
+    "url": "https://github.com/openai/evals",
+    "domain": "github.com",
+    "state": "unread",
+    "month": "2026-07",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s178",
+    "title": "Hypothesis",
+    "url": "https://hypothesis.readthedocs.io/en/latest/",
+    "domain": "hypothesis.readthedocs.io",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "python-tooling"
+   },
+   {
+    "id": "s179",
+    "title": "How to parametrize fixtures and test functions",
+    "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+    "domain": "docs.pytest.org",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "python-tooling"
+   },
+   {
+    "id": "s180",
+    "title": "429 Too Many Requests",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+    "domain": "developer.mozilla.org",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s181",
+    "title": "Pydantic Validation",
+    "url": "https://pydantic.dev/docs/validation/latest/get-started/",
+    "domain": "pydantic.dev",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "python-tooling"
+   },
+   {
+    "id": "s182",
+    "title": "JSON Lines",
+    "url": "https://jsonlines.org/",
+    "domain": "jsonlines.org",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "python-tooling"
+   },
+   {
+    "id": "s183",
+    "title": "concurrent.futures — Launching parallel tasks",
+    "url": "https://docs.python.org/3/library/concurrent.futures.html",
+    "domain": "docs.python.org",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "python-tooling"
+   },
+   {
+    "id": "s184",
+    "title": "statistics — Mathematical statistics functions",
+    "url": "https://docs.python.org/3/library/statistics.html",
+    "domain": "docs.python.org",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "python-tooling"
+   },
+   {
+    "id": "s185",
+    "title": "asyncio — Asynchronous I/O",
+    "url": "https://docs.python.org/3/library/asyncio.html",
+    "domain": "docs.python.org",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "python-tooling"
+   },
+   {
+    "id": "s186",
+    "title": "Tenacity: retrying library for Python",
+    "url": "https://tenacity.readthedocs.io/en/latest/",
+    "domain": "tenacity.readthedocs.io",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "python-tooling"
+   },
+   {
+    "id": "s187",
+    "title": "Prompt caching",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "domain": "platform.claude.com",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "llm-evaluation"
+   },
+   {
+    "id": "s188",
+    "title": "uv: An extremely fast Python package and project manager",
+    "url": "https://docs.astral.sh/uv/",
+    "domain": "docs.astral.sh",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "python-tooling"
+   },
+   {
+    "id": "s189",
+    "title": "How to use fixtures",
+    "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+    "domain": "docs.pytest.org",
+    "state": "unread",
+    "month": "2026-08",
+    "topic": "python-tooling"
+   },
+   {
+    "id": "s191",
+    "title": "Password Storage Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+    "domain": "cheatsheetseries.owasp.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s192",
+    "title": "NIST Special Publication 800-63B: Digital Identity Guidelines",
+    "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+    "domain": "pages.nist.gov",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s193",
+    "title": "RFC 9457: Problem Details for HTTP APIs",
+    "url": "https://www.rfc-editor.org/info/rfc9457/",
+    "domain": "rfc-editor.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s194",
+    "title": "Using HTTP cookies",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+    "domain": "developer.mozilla.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s195",
+    "title": "RFC 9110: HTTP Semantics",
+    "url": "https://www.rfc-editor.org/info/rfc9110/",
+    "domain": "rfc-editor.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s196",
+    "title": "API Tokens: A Tedious Survey",
+    "url": "https://fly.io/blog/api-tokens-a-tedious-survey/",
+    "domain": "fly.io",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s197",
+    "title": "RFC 7636: Proof Key for Code Exchange by OAuth Public Clients",
+    "url": "https://www.rfc-editor.org/info/rfc7636/",
+    "domain": "rfc-editor.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s198",
+    "title": "OAuth 2.0",
+    "url": "https://oauth.net/2/",
+    "domain": "oauth.net",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s199",
+    "title": "Web Authentication API",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API",
+    "domain": "developer.mozilla.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s200",
+    "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+    "url": "https://www.rfc-editor.org/info/rfc6749/",
+    "domain": "rfc-editor.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s201",
+    "title": "Session Management Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+    "domain": "cheatsheetseries.owasp.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s202",
+    "title": "The OAuth 2.1 Authorization Framework",
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/",
+    "domain": "datatracker.ietf.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s203",
+    "title": "RFC 9700: Best Current Practice for OAuth 2.0 Security",
+    "url": "https://www.rfc-editor.org/info/rfc9700/",
+    "domain": "rfc-editor.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s204",
+    "title": "OWASP Top 10",
+    "url": "https://owasp.org/projects/top-ten",
+    "domain": "owasp.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s205",
+    "title": "Cross-Origin Resource Sharing (CORS)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+    "domain": "developer.mozilla.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s206",
+    "title": "RFC 7519: JSON Web Token (JWT)",
+    "url": "https://www.rfc-editor.org/info/rfc7519/",
+    "domain": "rfc-editor.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s207",
+    "title": "RFC 8725: JSON Web Token Best Current Practices",
+    "url": "https://www.rfc-editor.org/info/rfc8725/",
+    "domain": "rfc-editor.org",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s208",
+    "title": "JSON Web Token Introduction",
+    "url": "https://www.jwt.io/introduction",
+    "domain": "jwt.io",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s209",
+    "title": "How OpenID Connect Works",
+    "url": "https://openid.net/developers/how-connect-works/",
+    "domain": "openid.net",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s210",
+    "title": "Passkeys Developer Resources",
+    "url": "https://passkeys.dev/",
+    "domain": "passkeys.dev",
+    "state": "unread",
+    "month": "2026-09",
+    "topic": "web-authentication"
+   },
+   {
+    "id": "s212",
+    "title": "Home Row Mods guide",
+    "url": "https://precondition.github.io/home-row-mods",
+    "domain": "precondition.github.io",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s213",
+    "title": "Corne keyboard (crkbd)",
+    "url": "https://github.com/foostan/crkbd",
+    "domain": "github.com",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s214",
+    "title": "ZMK Firmware",
+    "url": "https://zmk.dev/",
+    "domain": "zmk.dev",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s215",
+    "title": "VIA",
+    "url": "https://www.caniusevia.com/",
+    "domain": "caniusevia.com",
+    "state": "unread",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s216",
+    "title": "miryoku: an ergonomic, minimal, orthogonal, and universal keyboard layout",
+    "url": "https://github.com/manna-harbour/miryoku",
+    "domain": "github.com",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s217",
+    "title": "Keyboard Layout Editor",
+    "url": "https://www.keyboard-layout-editor.com/",
+    "domain": "keyboard-layout-editor.com",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s218",
+    "title": "QMK Configurator",
+    "url": "https://config.qmk.fm/",
+    "domain": "config.qmk.fm",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s219",
+    "title": "Colemak",
+    "url": "https://en.wikipedia.org/wiki/Colemak",
+    "domain": "en.wikipedia.org",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s220",
+    "title": "QMK Firmware",
+    "url": "https://docs.qmk.fm/",
+    "domain": "docs.qmk.fm",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s221",
+    "title": "Monkeytype",
+    "url": "https://monkeytype.com/",
+    "domain": "monkeytype.com",
+    "state": "unread",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s222",
+    "title": "Mod-Tap",
+    "url": "https://docs.qmk.fm/mod_tap",
+    "domain": "docs.qmk.fm",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s223",
+    "title": "Keyboard technology",
+    "url": "https://en.wikipedia.org/wiki/Keyboard_technology",
+    "domain": "en.wikipedia.org",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s224",
+    "title": "The QMK Tutorial",
+    "url": "https://docs.qmk.fm/newbs",
+    "domain": "docs.qmk.fm",
+    "state": "opened",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s225",
+    "title": "Colemak Mod-DH",
+    "url": "https://colemakmods.github.io/mod-dh/",
+    "domain": "colemakmods.github.io",
+    "state": "unread",
+    "month": "2026-10",
+    "topic": "custom-keyboards"
+   },
+   {
+    "id": "s226",
+    "title": "Stories of reaching Staff-plus engineering roles",
+    "url": "https://staffeng.com/stories/",
+    "domain": "staffeng.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s227",
+    "title": "Getting the title where you are",
+    "url": "https://staffeng.com/guides/getting-the-title-where-you-are/",
+    "domain": "staffeng.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s228",
+    "title": "On Being A Senior Engineer",
+    "url": "https://www.kitchensoap.com/2012/10/25/on-being-a-senior-engineer/",
+    "domain": "kitchensoap.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s229",
+    "title": "Salary Negotiation: Make More Money, Be More Valued",
+    "url": "https://www.kalzumeus.com/2012/01/23/salary-negotiation/",
+    "domain": "kalzumeus.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s230",
+    "title": "Documenting Architecture Decisions",
+    "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+    "domain": "cognitect.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s231",
+    "title": "Get your work recognized: write a brag document",
+    "url": "https://jvns.ca/blog/brag-documents/",
+    "domain": "jvns.ca",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s232",
+    "title": "Design Docs at Google",
+    "url": "https://www.industrialempathy.com/posts/design-docs-at-google/",
+    "domain": "industrialempathy.com",
+    "state": "opened",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s233",
+    "title": "Being Glue",
+    "url": "https://www.noidea.dog/glue",
+    "domain": "noidea.dog",
+    "state": "opened",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s234",
+    "title": "Peter principle",
+    "url": "https://en.wikipedia.org/wiki/Peter_principle",
+    "domain": "en.wikipedia.org",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s235",
+    "title": "How to Do Great Work",
+    "url": "https://www.paulgraham.com/greatwork.html",
+    "domain": "paulgraham.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s236",
+    "title": "Maximizing Developer Effectiveness",
+    "url": "https://martinfowler.com/articles/developer-effectiveness.html",
+    "domain": "martinfowler.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s237",
+    "title": "Some reasons to work on productivity and velocity",
+    "url": "https://danluu.com/productivity-velocity/",
+    "domain": "danluu.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s238",
+    "title": "Work on what matters",
+    "url": "https://staffeng.com/guides/work-on-what-matters/",
+    "domain": "staffeng.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s239",
+    "title": "Maker's Schedule, Manager's Schedule",
+    "url": "https://www.paulgraham.com/makersschedule.html",
+    "domain": "paulgraham.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s240",
+    "title": "Willingness to look stupid",
+    "url": "https://danluu.com/look-stupid/",
+    "domain": "danluu.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s241",
+    "title": "A Career Cold Start Algorithm",
+    "url": "https://boz.com/articles/career-cold-start",
+    "domain": "boz.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s242",
+    "title": "The Engineer/Manager Pendulum",
+    "url": "https://charity.wtf/p/the-engineer-manager-pendulum",
+    "domain": "charity.wtf",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s243",
+    "title": "Normalization of deviance",
+    "url": "https://danluu.com/wat/",
+    "domain": "danluu.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s244",
+    "title": "Staff archetypes",
+    "url": "https://staffeng.com/guides/staff-archetypes/",
+    "domain": "staffeng.com",
+    "state": "opened",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s245",
+    "title": "Manage technical quality",
+    "url": "https://staffeng.com/guides/manage-technical-quality/",
+    "domain": "staffeng.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s246",
+    "title": "Scaling the Practice of Architecture, Conversationally",
+    "url": "https://martinfowler.com/articles/scaling-architecture-conversationally.html",
+    "domain": "martinfowler.com",
+    "state": "unread",
+    "month": "2026-11",
+    "topic": "staff-engineering"
+   },
+   {
+    "id": "s248",
+    "title": "The Need to Read",
+    "url": "https://www.paulgraham.com/read.html",
+    "domain": "paulgraham.com",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s249",
+    "title": "Instapaper",
+    "url": "https://www.instapaper.com/",
+    "domain": "instapaper.com",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s250",
+    "title": "Tsundoku",
+    "url": "https://en.wikipedia.org/wiki/Tsundoku",
+    "domain": "en.wikipedia.org",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s251",
+    "title": "Book notes by Derek Sivers",
+    "url": "https://sive.rs/book",
+    "domain": "sive.rs",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s252",
+    "title": "Pocket (service)",
+    "url": "https://en.wikipedia.org/wiki/Pocket_(service)",
+    "domain": "en.wikipedia.org",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s253",
+    "title": "Read More: The Simple System I’m Using to Read 30+ Books Per Year",
+    "url": "https://jamesclear.com/read-more",
+    "domain": "jamesclear.com",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s254",
+    "title": "How to Read a Paper",
+    "url": "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf",
+    "domain": "web.stanford.edu",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s255",
+    "title": "The Best Summary of How to Read a Book by Mortimer Adler",
+    "url": "https://fs.blog/how-to-read-a-book/",
+    "domain": "fs.blog",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s256",
+    "title": "Why books don’t work",
+    "url": "https://andymatuschak.org/books/",
+    "domain": "andymatuschak.org",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s257",
+    "title": "Readwise Reader",
+    "url": "https://readwise.io/read",
+    "domain": "readwise.io",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s258",
+    "title": "wallabag: a self-hostable application for saving web pages",
+    "url": "https://github.com/wallabag/wallabag",
+    "domain": "github.com",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "reading-habits"
+   },
+   {
+    "id": "s259",
+    "title": "How You Know",
+    "url": "https://www.paulgraham.com/know.html",
+    "domain": "paulgraham.com",
+    "state": "unread",
+    "month": "2026-12",
+    "topic": "staff-engineering"
+   }
+  ],
+  "ms": 46,
+  "ranAt": "2026-12-11T11:12:24.155Z",
+  "build": true
+ },
+ "ledger": {
+  "name": "ledger",
+  "sql": "SELECT task, provider, model, tokens_in, tokens_out,\n       credits::float AS credits, ms, ok\nFROM ai_calls\nWHERE library_id = $1\nORDER BY id",
+  "rows": [
+   {
+    "task": "topic_names",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 7262,
+    "tokens_out": 401,
+    "credits": 0.16681,
+    "ms": 1862,
+    "ok": true
+   },
+   {
+    "task": "sample_assign",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 1777,
+    "tokens_out": 536,
+    "credits": 0.08023,
+    "ms": 1931,
+    "ok": true
+   },
+   {
+    "task": "sample_assign",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 1880,
+    "tokens_out": 628,
+    "credits": 0.09036,
+    "ms": 2178,
+    "ok": true
+   },
+   {
+    "task": "sample_assign",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 1817,
+    "tokens_out": 644,
+    "credits": 0.09067,
+    "ms": 2335,
+    "ok": true
+   },
+   {
+    "task": "sample_assign",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 2034,
+    "tokens_out": 604,
+    "credits": 0.09097,
+    "ms": 2106,
+    "ok": true
+   },
+   {
+    "task": "sample_assign",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 1670,
+    "tokens_out": 610,
+    "credits": 0.08496,
+    "ms": 2154,
+    "ok": true
+   },
+   {
+    "task": "sample_picks_anthropic",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 10441,
+    "tokens_out": 597,
+    "credits": 0.24167,
+    "ms": 3243,
+    "ok": true
+   },
+   {
+    "task": "sample_picks_openai",
+    "provider": "openai",
+    "model": "gpt-5.4-nano",
+    "tokens_in": 6564,
+    "tokens_out": 298,
+    "credits": 0.30335,
+    "ms": 2676,
+    "ok": true
+   },
+   {
+    "task": "month_lines",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 907,
+    "tokens_out": 833,
+    "credits": 0.0913,
+    "ms": 3767,
+    "ok": true
+   },
+   {
+    "task": "learned",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 2740,
+    "tokens_out": 680,
+    "credits": 2.2104,
+    "ms": 5054,
+    "ok": true
+   },
+   {
+    "task": "letter",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 761,
+    "tokens_out": 349,
+    "credits": 0.04511,
+    "ms": 2621,
+    "ok": false
+   },
+   {
+    "task": "letter",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 761,
+    "tokens_out": 297,
+    "credits": 0.04043,
+    "ms": 2136,
+    "ok": true
+   },
+   {
+    "task": "proof_sort",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 524,
+    "tokens_out": 154,
+    "credits": 0.02329,
+    "ms": 926,
+    "ok": true
+   },
+   {
+    "task": "paste_sort",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 716,
+    "tokens_out": 387,
+    "credits": 0.04772,
+    "ms": 1827,
+    "ok": true
+   },
+   {
+    "task": "paste_second_opinion",
+    "provider": "openai",
+    "model": "gpt-5.4-nano",
+    "tokens_in": 431,
+    "tokens_out": 88,
+    "credits": 0.03532,
+    "ms": 1524,
+    "ok": true
+   }
+  ],
+  "ms": 48.2,
+  "ranAt": "2026-12-11T11:12:24.204Z",
+  "build": true
+ }
+}

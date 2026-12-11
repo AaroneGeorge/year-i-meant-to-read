@@ -1,0 +1,1145 @@
+{
+ "ledger": {},
+ "topics": {
+  "data": {
+   "topics": [
+    {
+     "slug": "rust-language",
+     "name": "Rust language"
+    },
+    {
+     "slug": "postgres-locks",
+     "name": "Postgres locks"
+    },
+    {
+     "slug": "distributed-consensus",
+     "name": "Distributed consensus"
+    },
+    {
+     "slug": "kubernetes-operations",
+     "name": "Kubernetes operations"
+    },
+    {
+     "slug": "observability-tracing",
+     "name": "Observability tracing"
+    },
+    {
+     "slug": "llm-evaluation",
+     "name": "LLM evaluation"
+    },
+    {
+     "slug": "sourdough-baking",
+     "name": "Sourdough baking"
+    },
+    {
+     "slug": "us-income-tax",
+     "name": "US income tax"
+    },
+    {
+     "slug": "incident-postmortems",
+     "name": "Incident postmortems"
+    },
+    {
+     "slug": "web-authentication",
+     "name": "Web authentication"
+    },
+    {
+     "slug": "python-tooling",
+     "name": "Python tooling"
+    },
+    {
+     "slug": "houseplant-care",
+     "name": "Houseplant care"
+    },
+    {
+     "slug": "custom-keyboards",
+     "name": "Custom keyboards"
+    },
+    {
+     "slug": "staff-engineering",
+     "name": "Staff engineering"
+    },
+    {
+     "slug": "reading-habits",
+     "name": "Reading habits"
+    }
+   ],
+   "assign": {
+    "s001": "rust-language",
+    "s002": "rust-language",
+    "s003": "rust-language",
+    "s004": "rust-language",
+    "s005": "rust-language",
+    "s006": "rust-language",
+    "s007": "rust-language",
+    "s008": "rust-language",
+    "s009": "rust-language",
+    "s010": "rust-language",
+    "s011": "rust-language",
+    "s012": "rust-language",
+    "s013": "rust-language",
+    "s014": "rust-language",
+    "s015": "rust-language",
+    "s016": "rust-language",
+    "s017": "rust-language",
+    "s018": "rust-language",
+    "s019": "rust-language",
+    "s020": "rust-language",
+    "s021": "rust-language",
+    "s022": "rust-language",
+    "s023": "rust-language",
+    "s024": "rust-language",
+    "s025": "rust-language",
+    "s026": "rust-language",
+    "s027": "rust-language",
+    "s028": "rust-language",
+    "s029": "rust-language",
+    "s030": "rust-language",
+    "s031": "rust-language",
+    "s032": "rust-language",
+    "s033": "rust-language",
+    "s034": "rust-language",
+    "s035": "rust-language",
+    "s036": "rust-language",
+    "s037": "rust-language",
+    "s038": "rust-language",
+    "s041": "postgres-locks",
+    "s042": "postgres-locks",
+    "s043": "postgres-locks",
+    "s044": "postgres-locks",
+    "s045": "postgres-locks",
+    "s046": "postgres-locks",
+    "s047": "postgres-locks",
+    "s048": "postgres-locks",
+    "s049": "incident-postmortems",
+    "s050": "incident-postmortems",
+    "s051": "postgres-locks",
+    "s052": "postgres-locks",
+    "s053": "postgres-locks",
+    "s054": "postgres-locks",
+    "s055": "postgres-locks",
+    "s056": "postgres-locks",
+    "s057": "postgres-locks",
+    "s058": "distributed-consensus",
+    "s059": "postgres-locks",
+    "s060": "postgres-locks",
+    "s061": "postgres-locks",
+    "s062": "observability-tracing",
+    "s063": "incident-postmortems",
+    "s064": "postgres-locks",
+    "s065": "postgres-locks",
+    "s066": "postgres-locks",
+    "s067": "postgres-locks",
+    "s068": "postgres-locks",
+    "s069": "postgres-locks",
+    "s070": "postgres-locks",
+    "s071": "postgres-locks",
+    "s072": "postgres-locks",
+    "s073": "postgres-locks",
+    "s074": "postgres-locks",
+    "s075": "incident-postmortems",
+    "s076": "postgres-locks",
+    "s077": "incident-postmortems",
+    "s078": "postgres-locks",
+    "s079": "sourdough-baking",
+    "s080": "us-income-tax",
+    "s081": "postgres-locks",
+    "s082": "us-income-tax",
+    "s083": "us-income-tax",
+    "s084": "postgres-locks",
+    "s085": "sourdough-baking",
+    "s086": "us-income-tax",
+    "s088": "us-income-tax",
+    "s089": "us-income-tax",
+    "s090": "sourdough-baking",
+    "s092": "us-income-tax",
+    "s093": "us-income-tax",
+    "s094": "sourdough-baking",
+    "s095": "sourdough-baking",
+    "s096": "distributed-consensus",
+    "s097": "distributed-consensus",
+    "s098": "distributed-consensus",
+    "s099": "distributed-consensus",
+    "s100": "distributed-consensus",
+    "s101": "distributed-consensus",
+    "s102": "distributed-consensus",
+    "s103": "distributed-consensus",
+    "s104": "distributed-consensus",
+    "s105": "distributed-consensus",
+    "s106": "distributed-consensus",
+    "s107": "distributed-consensus",
+    "s108": "distributed-consensus",
+    "s109": "distributed-consensus",
+    "s110": "distributed-consensus",
+    "s111": "distributed-consensus",
+    "s112": "distributed-consensus",
+    "s113": "distributed-consensus",
+    "s114": "distributed-consensus",
+    "s115": "distributed-consensus",
+    "s116": "distributed-consensus",
+    "s119": "observability-tracing",
+    "s120": "observability-tracing",
+    "s121": "observability-tracing",
+    "s122": "observability-tracing",
+    "s123": "observability-tracing",
+    "s124": "observability-tracing",
+    "s125": "observability-tracing",
+    "s126": "observability-tracing",
+    "s127": "observability-tracing",
+    "s128": "observability-tracing",
+    "s129": "observability-tracing",
+    "s130": "observability-tracing",
+    "s131": "observability-tracing",
+    "s132": "observability-tracing",
+    "s133": "observability-tracing",
+    "s134": "observability-tracing",
+    "s135": "observability-tracing",
+    "s136": "observability-tracing",
+    "s137": "observability-tracing",
+    "s138": "kubernetes-operations",
+    "s139": "houseplant-care",
+    "s140": "kubernetes-operations",
+    "s141": "houseplant-care",
+    "s142": "houseplant-care",
+    "s143": "houseplant-care",
+    "s144": "kubernetes-operations",
+    "s145": "kubernetes-operations",
+    "s146": "kubernetes-operations",
+    "s147": "kubernetes-operations",
+    "s148": "houseplant-care",
+    "s149": "houseplant-care",
+    "s150": "kubernetes-operations",
+    "s151": "houseplant-care",
+    "s152": "houseplant-care",
+    "s153": "kubernetes-operations",
+    "s154": "kubernetes-operations",
+    "s155": "kubernetes-operations",
+    "s156": "kubernetes-operations",
+    "s157": "llm-evaluation",
+    "s158": "llm-evaluation",
+    "s159": "llm-evaluation",
+    "s160": "llm-evaluation",
+    "s161": "llm-evaluation",
+    "s162": "llm-evaluation",
+    "s163": "llm-evaluation",
+    "s164": "llm-evaluation",
+    "s165": "llm-evaluation",
+    "s166": "llm-evaluation",
+    "s167": "llm-evaluation",
+    "s168": "llm-evaluation",
+    "s169": "llm-evaluation",
+    "s170": "llm-evaluation",
+    "s171": "llm-evaluation",
+    "s172": "llm-evaluation",
+    "s173": "llm-evaluation",
+    "s174": "llm-evaluation",
+    "s175": "llm-evaluation",
+    "s176": "llm-evaluation",
+    "s177": "llm-evaluation",
+    "s178": "python-tooling",
+    "s179": "python-tooling",
+    "s180": "web-authentication",
+    "s181": "python-tooling",
+    "s182": "python-tooling",
+    "s183": "python-tooling",
+    "s184": "python-tooling",
+    "s185": "python-tooling",
+    "s186": "python-tooling",
+    "s187": "llm-evaluation",
+    "s188": "python-tooling",
+    "s189": "python-tooling",
+    "s191": "web-authentication",
+    "s192": "web-authentication",
+    "s193": "web-authentication",
+    "s194": "web-authentication",
+    "s195": "web-authentication",
+    "s196": "web-authentication",
+    "s197": "web-authentication",
+    "s198": "web-authentication",
+    "s199": "web-authentication",
+    "s200": "web-authentication",
+    "s201": "web-authentication",
+    "s202": "web-authentication",
+    "s203": "web-authentication",
+    "s204": "web-authentication",
+    "s205": "web-authentication",
+    "s206": "web-authentication",
+    "s207": "web-authentication",
+    "s208": "web-authentication",
+    "s209": "web-authentication",
+    "s210": "web-authentication",
+    "s212": "custom-keyboards",
+    "s213": "custom-keyboards",
+    "s214": "custom-keyboards",
+    "s215": "custom-keyboards",
+    "s216": "custom-keyboards",
+    "s217": "custom-keyboards",
+    "s218": "custom-keyboards",
+    "s219": "custom-keyboards",
+    "s220": "custom-keyboards",
+    "s221": "custom-keyboards",
+    "s222": "custom-keyboards",
+    "s223": "custom-keyboards",
+    "s224": "custom-keyboards",
+    "s225": "custom-keyboards",
+    "s226": "staff-engineering",
+    "s227": "staff-engineering",
+    "s228": "staff-engineering",
+    "s229": "staff-engineering",
+    "s230": "staff-engineering",
+    "s231": "staff-engineering",
+    "s232": "staff-engineering",
+    "s233": "staff-engineering",
+    "s234": "staff-engineering",
+    "s235": "staff-engineering",
+    "s236": "staff-engineering",
+    "s237": "staff-engineering",
+    "s238": "staff-engineering",
+    "s239": "staff-engineering",
+    "s240": "staff-engineering",
+    "s241": "staff-engineering",
+    "s242": "staff-engineering",
+    "s243": "staff-engineering",
+    "s244": "staff-engineering",
+    "s245": "staff-engineering",
+    "s246": "staff-engineering",
+    "s248": "reading-habits",
+    "s249": "reading-habits",
+    "s250": "reading-habits",
+    "s251": "reading-habits",
+    "s252": "reading-habits",
+    "s253": "reading-habits",
+    "s254": "reading-habits",
+    "s255": "reading-habits",
+    "s256": "reading-habits",
+    "s257": "reading-habits",
+    "s258": "reading-habits",
+    "s259": "staff-engineering"
+   }
+  },
+  "ledger": [
+   {
+    "task": "topic_names",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 7262,
+    "tokens_out": 401,
+    "credits": 0.16681,
+    "ms": 1862,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T11:09:02.230Z"
+   },
+   {
+    "task": "sample_assign",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 1777,
+    "tokens_out": 536,
+    "credits": 0.08023,
+    "ms": 1931,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T11:09:04.479Z"
+   },
+   {
+    "task": "sample_assign",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 1880,
+    "tokens_out": 628,
+    "credits": 0.09036,
+    "ms": 2178,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T11:09:08.067Z"
+   },
+   {
+    "task": "sample_assign",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 1817,
+    "tokens_out": 644,
+    "credits": 0.09067,
+    "ms": 2335,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T11:09:05.611Z"
+   },
+   {
+    "task": "sample_assign",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 2034,
+    "tokens_out": 604,
+    "credits": 0.09097,
+    "ms": 2106,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T11:09:07.269Z"
+   },
+   {
+    "task": "sample_assign",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 1670,
+    "tokens_out": 610,
+    "credits": 0.08496,
+    "ms": 2154,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T11:09:04.862Z"
+   }
+  ]
+ },
+ "picks_anthropic": {
+  "data": {
+   "picks": [
+    {
+     "id": "s041",
+     "reason": "A linter for Postgres migrations directly targets the lock-safety work this person already shipped and wrote up."
+    },
+    {
+     "id": "s045",
+     "reason": "Zero-downtime migration hard cases extend the migration guide and the lock-queue incident they already wrote about."
+    },
+    {
+     "id": "s072",
+     "reason": "lock_timeout and retry patterns are a concrete fix for the lock queue problem behind their Tuesday outage talk."
+    },
+    {
+     "id": "s121",
+     "reason": "Turning SLOs into alerts helps with the observability gaps that tend to surface during backend incidents."
+    },
+    {
+     "id": "s162",
+     "reason": "Inspect is a hands-on eval framework that fits their evalkit project and lets them compare approaches directly."
+    },
+    {
+     "id": "s168",
+     "reason": "Aligning LLM judges with human preferences speaks straight to the swapped-order judging their harness already does."
+    },
+    {
+     "id": "s160",
+     "reason": "A practical guide to LLM-as-a-judge pairs well with the eval harness they built this year."
+    },
+    {
+     "id": "s170",
+     "reason": "Human-preference evaluation covers a different angle from pass/fail labels, useful for judging their own eval results."
+    },
+    {
+     "id": "s112",
+     "reason": "The Raft paper is a short, widely used reference for consensus, relevant to the distributed systems they keep returning to."
+    },
+    {
+     "id": "s115",
+     "reason": "Distributed locking is a natural next step after their Postgres lock work and crosses into systems design."
+    },
+    {
+     "id": "s194",
+     "reason": "Cookie handling is a small, practical read for the web auth work a backend engineer keeps running into."
+    },
+    {
+     "id": "s231",
+     "reason": "A brag document is a short, immediately usable habit for documenting the migration guide and talk for promotion."
+    }
+   ]
+  },
+  "ledger": [
+   {
+    "task": "sample_picks_anthropic",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 10441,
+    "tokens_out": 597,
+    "credits": 0.24167,
+    "ms": 3243,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T10:53:35.463Z"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "tokensIn": 10441,
+  "tokensOut": 597,
+  "credits": 0.24167,
+  "ms": 3243
+ },
+ "picks_openai": {
+  "data": {
+   "picks": [
+    {
+     "id": "s017",
+     "reason": "A practical way to keep Rust code fast, which matches your backend performance instincts."
+    },
+    {
+     "id": "s002",
+     "reason": "Error Handling is core to building reliable services with clean failure modes in Rust."
+    },
+    {
+     "id": "s013",
+     "reason": "The language reference can tighten your mental model before tackling trickier async or unsafe."
+    },
+    {
+     "id": "s022",
+     "reason": "Rustonomicon helps avoid footguns that show up during low-level systems work."
+    },
+    {
+     "id": "s061",
+     "reason": "Understanding how Postgres makes transactions atomic connects directly to the lock incidents you saw."
+    },
+    {
+     "id": "s051",
+     "reason": "Transaction isolation details explain why locks and anomalies behave the way they do."
+    },
+    {
+     "id": "s072",
+     "reason": "Lock_timeout and retries are directly relevant to avoiding 3 a.m. migration surprises."
+    },
+    {
+     "id": "s084",
+     "reason": "A reversible migrations approach is likely useful for your next rollout with less operational risk."
+    },
+    {
+     "id": "s060",
+     "reason": "Knowing pg_stat_statements better supports debugging and tuning during incidents and regressions."
+    },
+    {
+     "id": "s119",
+     "reason": "Context propagation matters for tracing across services, aligning with your observability interests."
+    },
+    {
+     "id": "s121",
+     "reason": "SLO-driven alerting helps you turn monitoring into actionable pages without noise."
+    },
+    {
+     "id": "s163",
+     "reason": "A fast framework for improving eval systems could help you iterate on your LLM product work."
+    }
+   ]
+  },
+  "ledger": [
+   {
+    "task": "sample_picks_openai",
+    "lane": "sample",
+    "provider": "openai",
+    "model": "gpt-5.4-nano",
+    "tokens_in": 6564,
+    "tokens_out": 298,
+    "credits": 0.30335,
+    "ms": 2676,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T10:53:38.627Z"
+   }
+  ],
+  "model": "gpt-5.4-nano-2026-03-17",
+  "tokensIn": 6564,
+  "tokensOut": 298,
+  "credits": 0.30335,
+  "ms": 2676
+ },
+ "months": {
+  "data": {
+   "months": [
+    {
+     "month": "2026-01",
+     "label": "Rust, again",
+     "caption": "Thirty-eight saved, two opened. Ambition, meet reality.",
+     "goodbye": "Goodbye, borrow checker."
+    },
+    {
+     "month": "2026-02",
+     "label": "Locks and postmortems",
+     "caption": "Postgres locks got attention. The rest waited.",
+     "goodbye": "Goodbye, lock contention and consensus."
+    },
+    {
+     "month": "2026-03",
+     "label": "Taxes and sourdough",
+     "caption": "Taxes stayed unopened, bread stayed unbaked.",
+     "goodbye": "Goodbye, tax code and starter."
+    },
+    {
+     "month": "2026-04",
+     "label": "Distributed consensus",
+     "caption": "Twenty-one saved on consensus. Not one opened.",
+     "goodbye": "Goodbye, Paxos and Raft."
+    },
+    {
+     "month": "2026-05",
+     "label": "Observability tracing",
+     "caption": "Nineteen traces saved, none of them followed.",
+     "goodbye": "Goodbye, spans nobody traced."
+    },
+    {
+     "month": "2026-06",
+     "label": "Kubernetes and houseplants",
+     "caption": "One plant article read. The cluster stayed put.",
+     "goodbye": "Goodbye, pods and ferns."
+    },
+    {
+     "month": "2026-07",
+     "label": "LLM evaluation",
+     "caption": "Twenty-one saved on evals, three opened. Progress.",
+     "goodbye": "Goodbye, benchmark papers."
+    },
+    {
+     "month": "2026-08",
+     "label": "Python tooling",
+     "caption": "Ten tooling links saved, none of them opened.",
+     "goodbye": "Goodbye, linters and login flows."
+    },
+    {
+     "month": "2026-09",
+     "label": "Web authentication",
+     "caption": "Twenty auth guides saved. Passwords still rule.",
+     "goodbye": "Goodbye, tokens and sessions."
+    },
+    {
+     "month": "2026-10",
+     "label": "Custom keyboards",
+     "caption": "Eleven of fourteen opened. A rare good month.",
+     "goodbye": "Goodbye, switches and keycaps you finished."
+    },
+    {
+     "month": "2026-11",
+     "label": "Staff engineering",
+     "caption": "Twenty-one saved on the path up. Three read.",
+     "goodbye": "Goodbye, promotion playbooks."
+    },
+    {
+     "month": "2026-12",
+     "label": "Reading about reading",
+     "caption": "Eleven saved on reading habits. Read none.",
+     "goodbye": "Goodbye, guides to better reading."
+    }
+   ]
+  },
+  "ledger": [
+   {
+    "task": "month_lines",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 907,
+    "tokens_out": 833,
+    "credits": 0.0913,
+    "ms": 3767,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T11:10:04.017Z"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "tokensIn": 907,
+  "tokensOut": 833,
+  "credits": 0.0913,
+  "ms": 3767,
+  "edited": [
+   {
+    "month": "2026-08",
+    "field": "caption",
+    "was": "Tooling collected dust, auth got one visit.",
+    "why": "August had no opens; the model read one auth save as a visit"
+   }
+  ]
+ },
+ "learned": {
+  "data": {
+   "ideas": [
+    {
+     "idea": "Lock queues block reads behind a waiting ALTER",
+     "detail": "Our incident: the ALTER waited behind one long SELECT, and every later read queued behind the ALTER. Failing fast with lock_timeout beats a 40-minute pile-up.",
+     "highlight_ids": [
+      "h05",
+      "h07",
+      "h08"
+     ]
+    },
+    {
+     "idea": "Evals start with 50 real cases and binary pass/fail",
+     "detail": "Reading five outputs and saying 'seems better' is not an eval. Binary labels avoid the argument over what a 3 means.",
+     "highlight_ids": [
+      "h13",
+      "h14"
+     ]
+    },
+    {
+     "idea": "An LLM judge needs order swapped or it lies",
+     "detail": "Judges favor whichever answer comes first, so each pair gets run twice with the order reversed before the harness can be trusted.",
+     "highlight_ids": [
+      "h16",
+      "h15"
+     ]
+    },
+    {
+     "idea": "I was doing glue and tech lead work without the title",
+     "detail": "My calendar showed docs, reviews and the migration guide filling the quarter. That counts as the job, and I should write it down.",
+     "highlight_ids": [
+      "h18",
+      "h20",
+      "h19"
+     ]
+    },
+    {
+     "idea": "I finish reading when there is a thing to hold",
+     "detail": "The QMK tutorial got read in one sitting because firmware was waiting at the end. The keyboard projects stuck for the same reason; the Rust chapter had no such payoff.",
+     "highlight_ids": [
+      "h25",
+      "h23",
+      "h24"
+     ]
+    },
+    {
+     "idea": "Raft and Paxos are worth understanding side by side",
+     "detail": "Several consensus papers and a course are saved but unopened. The topic keeps pulling at me without anything I read this year backing it.",
+     "highlight_ids": []
+    },
+    {
+     "idea": "Pod resource limits and node eviction are worth knowing",
+     "detail": "Saved Kubernetes pages on resource management and eviction suggest I mean to learn how pods get squeezed or killed. Nothing I read this year covers it.",
+     "highlight_ids": []
+    }
+   ]
+  },
+  "ledger": [
+   {
+    "task": "learned",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 2740,
+    "tokens_out": 680,
+    "credits": 2.2104,
+    "ms": 5054,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T10:57:15.239Z"
+   }
+  ],
+  "model": "claude-sonnet-5-5",
+  "tokensIn": 2740,
+  "tokensOut": 680,
+  "credits": 2.2104,
+  "ms": 5054
+ },
+ "letter": {
+  "data": {
+   "letter": "Dear January,\n\nI saved 250 things this year and opened 25, which means I let go of 218 without reading them. Most of the Rust pile is still sitting there untouched. Thirty-eight saved, two opened. I'm not proud of that, but I'm not hiding it from you either.\n\nThe good news is that I did not just hoard. I wrote a team guide on Postgres migrations, gave a meetup talk on one incident where the lock queue ate our Tuesday, and built evalkit, a small LLM eval harness. Those came from reading the Postgres and LLM stuff, which I did open. So the pile was not all dead weight.\n\nYou promised to learn Rust for the third year running. I'm going to be gentle with you: start with the seven I kept for the last week, and open one before you open anything new. Mostly, keep the promise small enough to keep.\n\nDecember"
+  },
+  "ledger": [
+   {
+    "task": "letter",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 761,
+    "tokens_out": 349,
+    "credits": 0.04511,
+    "ms": 2621,
+    "ok": false,
+    "library_id": null,
+    "created_at": "2026-12-11T11:09:38.608Z"
+   },
+   {
+    "task": "letter",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 761,
+    "tokens_out": 297,
+    "credits": 0.04043,
+    "ms": 2136,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T11:09:40.744Z"
+   }
+  ],
+  "model": "claude-haiku-5-5",
+  "tokensIn": 761,
+  "tokensOut": 297,
+  "credits": 0.04043,
+  "ms": 2136
+ },
+ "proof": {
+  "items": [
+   {
+    "id": "s002",
+    "title": "Error Handling - The Rust Programming Language"
+   },
+   {
+    "id": "s041",
+    "title": "squawk: linter for Postgres migrations and SQL"
+   },
+   {
+    "id": "s058",
+    "title": "Jepsen: PostgreSQL 12.3"
+   },
+   {
+    "id": "s212",
+    "title": "Home Row Mods guide"
+   },
+   {
+    "id": "s012",
+    "title": "Announcing Rust 1.85.0 and Rust 2024"
+   },
+   {
+    "id": "s053",
+    "title": "Postgres Lock Conflicts"
+   },
+   {
+    "id": "s100",
+    "title": "In Search of an Understandable Consensus Algorithm"
+   },
+   {
+    "id": "s213",
+    "title": "Corne keyboard (crkbd)"
+   },
+   {
+    "id": "s021",
+    "title": "Installation - The Rust Programming Language"
+   },
+   {
+    "id": "s068",
+    "title": "When Postgres blocks: 7 tips for dealing with locks"
+   },
+   {
+    "id": "s109",
+    "title": "Metastability and Distributed Systems"
+   },
+   {
+    "id": "s217",
+    "title": "Keyboard Layout Editor"
+   }
+  ],
+  "columns": [
+   {
+    "slug": "rust-language",
+    "name": "Rust language"
+   },
+   {
+    "slug": "postgres-locks",
+    "name": "Postgres locks"
+   },
+   {
+    "slug": "distributed-consensus",
+    "name": "Distributed consensus"
+   },
+   {
+    "slug": "custom-keyboards",
+    "name": "Custom keyboards"
+   }
+  ],
+  "recorded": {
+   "assign": {
+    "s002": "rust-language",
+    "s041": "postgres-locks",
+    "s058": "distributed-consensus",
+    "s212": "custom-keyboards",
+    "s012": "rust-language",
+    "s053": "postgres-locks",
+    "s100": "distributed-consensus",
+    "s213": "custom-keyboards",
+    "s021": "rust-language",
+    "s068": "postgres-locks",
+    "s109": "distributed-consensus",
+    "s217": "custom-keyboards"
+   },
+   "model": "claude-haiku-5-5",
+   "tokensIn": 524,
+   "tokensOut": 154,
+   "credits": 0.02329,
+   "ms": 926,
+   "at": "2026-12-11T11:09:42.999Z"
+  },
+  "ledger": [
+   {
+    "task": "proof_sort",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 524,
+    "tokens_out": 154,
+    "credits": 0.02329,
+    "ms": 926,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T11:09:42.826Z"
+   }
+  ]
+ },
+ "paste": {
+  "text": "How You Know https://www.paulgraham.com/know.html\nColemak Mod-DH https://colemakmods.github.io/mod-dh/\nPasskeys Developer Resources https://passkeys.dev/\nHow to use fixtures https://docs.pytest.org/en/stable/how-to/fixtures.html\nPrompt caching https://platform.claude.com/docs/en/build-with-claude/prompt-caching\nDeployments https://kubernetes.io/docs/concepts/workloads/controllers/deployment/\nMetric and label naming https://prometheus.io/docs/practices/naming/\nLocal-first software: You own your data, in spite of the cloud https://www.inkandswitch.com/essay/local-first/\nHow to do distributed locking https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html\nAmazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service https://www.usenix.org/conference/atc22/presentation/elhemali",
+  "ledger": [
+   {
+    "task": "paste_sort",
+    "lane": "sample",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "tokens_in": 716,
+    "tokens_out": 387,
+    "credits": 0.04772,
+    "ms": 1827,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T10:57:45.251Z"
+   },
+   {
+    "task": "paste_second_opinion",
+    "lane": "sample",
+    "provider": "openai",
+    "model": "gpt-5.4-nano",
+    "tokens_in": 431,
+    "tokens_out": 88,
+    "credits": 0.03532,
+    "ms": 1524,
+    "ok": true,
+    "library_id": null,
+    "created_at": "2026-12-11T10:57:44.948Z"
+   }
+  ],
+  "response": {
+   "mode": "recorded",
+   "libraryId": null,
+   "note": null,
+   "notes": [],
+   "secondOpinion": true,
+   "topics": [
+    {
+     "slug": "backend-and-infrastructure",
+     "name": "Backend and infrastructure"
+    },
+    {
+     "slug": "developer-tooling",
+     "name": "Developer tooling"
+    },
+    {
+     "slug": "security-and-auth",
+     "name": "Security and authentication"
+    }
+   ],
+   "items": [
+    {
+     "title": "How You Know",
+     "url": "https://www.paulgraham.com/know.html",
+     "domain": "paulgraham.com",
+     "id": "p01",
+     "topic": "developer-tooling"
+    },
+    {
+     "title": "Colemak Mod-DH",
+     "url": "https://colemakmods.github.io/mod-dh/",
+     "domain": "colemakmods.github.io",
+     "id": "p02",
+     "topic": "developer-tooling"
+    },
+    {
+     "title": "Passkeys Developer Resources",
+     "url": "https://passkeys.dev/",
+     "domain": "passkeys.dev",
+     "id": "p03",
+     "topic": "security-and-auth"
+    },
+    {
+     "title": "How to use fixtures",
+     "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+     "domain": "docs.pytest.org",
+     "id": "p04",
+     "topic": "developer-tooling"
+    },
+    {
+     "title": "Prompt caching",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "domain": "platform.claude.com",
+     "id": "p05",
+     "topic": "backend-and-infrastructure"
+    },
+    {
+     "title": "Deployments",
+     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+     "domain": "kubernetes.io",
+     "id": "p06",
+     "topic": "backend-and-infrastructure"
+    },
+    {
+     "title": "Metric and label naming",
+     "url": "https://prometheus.io/docs/practices/naming/",
+     "domain": "prometheus.io",
+     "id": "p07",
+     "topic": "backend-and-infrastructure"
+    },
+    {
+     "title": "Local-first software: You own your data, in spite of the cloud",
+     "url": "https://www.inkandswitch.com/essay/local-first/",
+     "domain": "inkandswitch.com",
+     "id": "p08",
+     "topic": "backend-and-infrastructure"
+    },
+    {
+     "title": "How to do distributed locking",
+     "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+     "domain": "martin.kleppmann.com",
+     "id": "p09",
+     "topic": "backend-and-infrastructure"
+    },
+    {
+     "title": "Amazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service",
+     "url": "https://www.usenix.org/conference/atc22/presentation/elhemali",
+     "domain": "usenix.org",
+     "id": "p10",
+     "topic": "backend-and-infrastructure"
+    }
+   ],
+   "results": {
+    "hero": {
+     "name": "hero",
+     "sql": "",
+     "rows": [
+      {
+       "saved": 10,
+       "opened": 0,
+       "pct": 0
+      }
+     ],
+     "ms": 0,
+     "ranAt": "2026-12-11T10:57:45.414Z",
+     "stateless": true
+    },
+    "topics": {
+     "name": "topics",
+     "sql": "",
+     "rows": [
+      {
+       "slug": "backend-and-infrastructure",
+       "name": "Backend and infrastructure",
+       "saved": 6,
+       "opened": 0
+      },
+      {
+       "slug": "developer-tooling",
+       "name": "Developer tooling",
+       "saved": 3,
+       "opened": 0
+      },
+      {
+       "slug": "security-and-auth",
+       "name": "Security and authentication",
+       "saved": 1,
+       "opened": 0
+      }
+     ],
+     "ms": 0,
+     "ranAt": "2026-12-11T10:57:45.414Z",
+     "stateless": true
+    },
+    "jury_agreement": {
+     "name": "jury_agreement",
+     "sql": "",
+     "rows": [
+      {
+       "item_id": "p09",
+       "title": "How to do distributed locking",
+       "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+       "domain": "martin.kleppmann.com",
+       "claude_rank": 1,
+       "gpt_rank": 2,
+       "claude_reason": "Distributed locking is a recurring design problem, and this short post gives a clear, durable mental model.",
+       "gpt_reason": "Distributed locking concepts help with concurrency bugs you may have worked on and can test quickly.",
+       "verdict": "both"
+      },
+      {
+       "item_id": "p03",
+       "title": "Passkeys Developer Resources",
+       "url": "https://passkeys.dev/",
+       "domain": "passkeys.dev",
+       "claude_rank": 2,
+       "gpt_rank": 1,
+       "claude_reason": "Passkeys are becoming standard for logins, so this practical resource will stay useful next year.",
+       "gpt_reason": "Likely useful for improving login flows you can apply quickly in current projects next year.",
+       "verdict": "both"
+      },
+      {
+       "item_id": "p05",
+       "title": "Prompt caching",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+       "domain": "platform.claude.com",
+       "claude_rank": 3,
+       "gpt_rank": 3,
+       "claude_reason": "Prompt caching can cut costs on repeated calls, and it is a quick read you can apply right away.",
+       "gpt_reason": "Prompt caching can reduce costs and latency if you\u2019re already building with Claude or similar tools.",
+       "verdict": "both"
+      }
+     ],
+     "ms": 0,
+     "ranAt": "2026-12-11T10:57:45.414Z",
+     "stateless": true
+    },
+    "punch_topic": {
+     "name": "punch_topic",
+     "sql": "",
+     "rows": [
+      {
+       "topic": "Backend and infrastructure",
+       "saved": 6,
+       "opened": 0
+      }
+     ],
+     "ms": 0,
+     "ranAt": "2026-12-11T10:57:45.414Z",
+     "stateless": true
+    },
+    "punch_domain": {
+     "name": "punch_domain",
+     "sql": "",
+     "rows": [
+      {
+       "domain": "colemakmods.github.io",
+       "saved": 1
+      }
+     ],
+     "ms": 0,
+     "ranAt": "2026-12-11T10:57:45.414Z",
+     "stateless": true
+    },
+    "ledger": {
+     "name": "ledger",
+     "sql": "",
+     "rows": [
+      {
+       "task": "paste_sort",
+       "provider": "anthropic",
+       "model": "claude-haiku-5-5",
+       "tokens_in": 716,
+       "tokens_out": 387,
+       "credits": 0.04772,
+       "ms": 1827,
+       "ok": true
+      },
+      {
+       "task": "paste_second_opinion",
+       "provider": "openai",
+       "model": "gpt-5.4-nano",
+       "tokens_in": 431,
+       "tokens_out": 88,
+       "credits": 0.03532,
+       "ms": 1524,
+       "ok": true
+      }
+     ],
+     "ms": 0,
+     "ranAt": "2026-12-11T10:57:45.414Z",
+     "stateless": true
+    }
+   },
+   "recordedAt": "2026-12-11T10:57:45.417Z"
+  }
+ }
+}

@@ -106,7 +106,13 @@ describe("registry SQL on the fixture", () => {
   it("made finds the topic and its peak month", async () => {
     const r = await runQuery<any>("made", "fx", pool);
     expect(r.rows).toEqual([
-      { id: "m1", title: "Migration guide", kind: "guide", made_at: "2026-03-15", topic: "Postgres locks", peak_month: "2026-02", peak_saved: 3, related: 2 },
+      {
+        id: "m1", title: "Migration guide", kind: "guide", made_at: "2026-03-15", topic: "Postgres locks", peak_month: "2026-02", peak_saved: 3,
+        sources: [
+          { id: "p1", title: "Explicit locking", url: "https://www.postgresql.org/a" },
+          { id: "p2", title: "Lock monitoring", url: "https://www.postgresql.org/b" },
+        ],
+      },
     ]);
   });
 
@@ -176,7 +182,7 @@ describe("pasted piles", () => {
       return { deleted: del.rows.length, serial: k.rows[0].serial };
     }, pool as any);
     expect(out.deleted).toBe(3);
-    expect(out.serial).toBe(1);
+    expect(out.serial).toBe(2); // the sample seed is edition No. 0001
     expect((await runQuery("hero", input.libraryId, pool)).rows).toEqual([{ saved: 3, opened: 0, pct: 0 }]);
   });
 
@@ -189,5 +195,17 @@ describe("pasted piles", () => {
       }, pool as any),
     ).rejects.toThrow("boom");
     expect((await runQuery<any>("hero", input.libraryId, pool)).rows[0].saved).toBe(3);
+  });
+});
+
+describe("the shipped sample seed", () => {
+  it("loads 250 items, all with a topic, and the ledger behind them", async () => {
+    const r = await pool.query(`SELECT (SELECT count(*)::int FROM items WHERE library_id = 'sample') items,
+      (SELECT count(*)::int FROM items WHERE library_id = 'sample' AND topic_id IS NULL) untopiced,
+      (SELECT count(*)::int FROM learned_sources WHERE library_id = 'sample') sources,
+      (SELECT count(*)::int FROM ai_calls WHERE library_id = 'sample') calls`);
+    expect(r.rows[0]).toMatchObject({ items: 250, untopiced: 0 });
+    expect(r.rows[0].sources).toBeGreaterThan(0);
+    expect(r.rows[0].calls).toBeGreaterThan(0);
   });
 });

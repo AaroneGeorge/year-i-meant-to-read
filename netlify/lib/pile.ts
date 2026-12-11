@@ -4,9 +4,8 @@
 import type { PastedItem } from "../../src/shared/parse.ts";
 import type { LedgerRow } from "./gate-core.ts";
 import type { Picks, TopicSort } from "./tasks.ts";
-import { writeLedger } from "./db.ts";
+import { writeLedger, type Q } from "./db.ts";
 
-type Q = { query: (text: string, params?: unknown[]) => Promise<{ rows: any[] }> };
 
 export interface PileInput {
   libraryId: string;
