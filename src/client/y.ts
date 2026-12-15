@@ -1,4 +1,5 @@
 import "../styles/app.css";
+import { wirePdf } from "./pdf.ts";
 import { PASTE_QUERIES, type QueryName } from "../queries.ts";
 import { esc, word } from "../render/common.ts";
 import { pickCard } from "../render/sample.ts";
@@ -6,6 +7,8 @@ import { pileTopics, renderYours, type YoursState } from "../render/yours.ts";
 import { openHow, openQuery, wireDrawer } from "./drawer.ts";
 import { closeRitual, runRitual, wireRitual } from "./ritual.ts";
 import { $, copy, postOrGet } from "./util.ts";
+
+wirePdf();
 
 const root = $("#y-root");
 const id = decodeURIComponent(location.pathname.split("/")[2] ?? "");

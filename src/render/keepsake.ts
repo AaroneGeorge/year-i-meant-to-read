@@ -4,6 +4,7 @@
 import type { Voice } from "../shared/sample-types.ts";
 import type { KeepsakeSnapshot } from "../shared/types.ts";
 import { MON, esc, exportButtons, fmtCredits, fmtDay, juryChip, link, monthIndex } from "./common.ts";
+import { pdfButton } from "./pdf.ts";
 
 export const serialText = (n: number) => `No. ${String(n).padStart(4, "0")}`;
 
@@ -127,6 +128,7 @@ export function renderKeepsake(opts: { snapshot: KeepsakeSnapshot; letter: strin
     <h2 id="kept-h">${s.kept.length === 7 ? "Seven" : s.kept.length === 3 ? "Three" : s.kept.length} left, for the last week of the year</h2>
     <ol>${kept}</ol>
     ${exportButtons(s.kept.length === 7 ? "seven.csv" : s.kept.length === 3 ? "three.csv" : "kept.csv")}
+    ${pdfButton(`the year i meant to read keepsake ${opts.isSample ? "sample" : String(opts.serial).padStart(4, "0")}`)}
   </section>
   <section class="ed-colophon" aria-label="Colophon"><span class="fleuron" aria-hidden="true">❦</span><span class="caps">Colophon</span>${colophon(s, opts.voices)}<p class="set">Set in Fraunces, Instrument Sans and JetBrains Mono. ${opts.isSample ? "Rendered from the same seed as the sample page" : "Rendered once from a frozen snapshot"} and kept at Netlify's edge. Also as <a href="${esc(opts.path ?? "/k/sample")}.md">Markdown</a>.</p></section>
   <div class="ed-actions" id="ed-actions">
