@@ -2132,3 +2132,88 @@ pre.sql .cm {
     display: none;
   }
 }
+
+/* ---------------------------------------------------------------- upload your bookmarks (the main call to action) */
+.upload {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 14px 36px;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.upload-h {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-variation-settings: "opsz" 72;
+  font-weight: 560;
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.upload-how {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.drop {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 22px 16px;
+  border: 2px dashed var(--ink-3);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.drop:hover,
+.drop.over,
+.drop:focus-within {
+  border-color: var(--accent);
+  background: var(--paper);
+}
+.drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.drop-main {
+  font-family: var(--serif);
+  font-variation-settings: "opsz" 30;
+  font-size: 1.15rem;
+  font-weight: 540;
+}
+.drop-main u {
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+.drop-sub {
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+.upload-status {
+  grid-column: 2;
+  margin: -4px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.upload-status:empty {
+  display: none;
+}
+.upload-status.bad {
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .upload {
+    grid-template-columns: 1fr;
+  }
+  .upload-status {
+    grid-column: 1;
+  }
+}

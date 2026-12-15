@@ -13,6 +13,9 @@ Built for Netlify Unwrapped 2026, week 2.
   that runs the same query against Netlify Database.
 - **Watch a model sort, live**: "Run it again, live" sends twelve sample titles through Netlify AI Gateway and shows
   which ones landed in a different column this time, with the model, tokens, credits and time.
+- **Upload your bookmarks**: drop the HTML file any browser exports (Chrome, Safari, Firefox, Edge). It is read in
+  the browser (`src/shared/bookmarks.ts`): non-web links and duplicates are dropped, the 40 most recent by
+  `ADD_DATE` are kept, and only those titles and links are sent, through the same paste flow below.
 - **Paste your own pile** (5 to 40 titles or links, one per line): Claude names the topics and picks three, GPT
   gives a second opinion from the same titles, and the recap lives at an unlisted `/y/<id>` for 7 days.
 - **Let it go**: keeps your three, deletes the rest in one transaction, and shows the real `DELETE` result. The

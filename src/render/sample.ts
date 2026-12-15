@@ -38,7 +38,7 @@ export function ledgerTotals(lines: Array<{ model: string; credits: number; ok?:
 
 export function pasteBox(opts: { tenTitles: boolean }): string {
   return `<form class="paste" id="paste-form" novalidate>
-  <label class="paste-cta" for="paste-text">See your own pile in 10 seconds</label>
+  <label class="paste-cta" for="paste-text">Or paste a list</label>
   <textarea id="paste-text" name="text" rows="2" spellcheck="false" autocomplete="off"
     placeholder="Paste 10 things you saved and never read, one per line. Titles or links."></textarea>
   <div class="paste-row">
@@ -52,11 +52,28 @@ export function pasteBox(opts: { tenTitles: boolean }): string {
 </form>`;
 }
 
+/** The main call to action: a browser's bookmarks export, read in the browser and sent through the paste flow. */
+export function uploadBox(): string {
+  return `<div class="upload" id="upload">
+  <div class="upload-copy">
+    <h2 class="upload-h">Upload your bookmarks</h2>
+    <p class="upload-how"><b>Export them first.</b> Chrome: Bookmarks manager, then ⋮, then Export bookmarks. Safari: File, then Export, then Bookmarks. Firefox: Bookmarks, then Manage bookmarks, then Import and Backup, then Export.</p>
+  </div>
+  <label class="drop" id="drop" for="bm-file">
+    <input type="file" id="bm-file" accept=".html,.htm,text/html">
+    <span class="drop-main">Drop your bookmarks file here, or <u>choose it</u></span>
+    <span class="drop-sub">Your file is read in your browser; only the 40 titles/links are sent.</span>
+  </label>
+  <p class="upload-status" id="bm-status" role="status" aria-live="polite"></p>
+</div>`;
+}
+
 function strip(): string {
-  return `<section class="strip" id="strip" aria-label="Sample, and your own pile">
+  return `<section class="strip" id="strip" aria-label="Your bookmarks, the sample, and your own pile">
+  ${uploadBox()}
   <div>
     <p class="strip-note"><span class="tag">Sample</span><strong>A made-up reader, real links.</strong> This is one backend engineer's 2026: everything they saved to read later, and what they actually opened.</p>
-    <button class="btn ghost small try-yours" type="button" id="try-yours">Try yours</button>
+    <button class="btn ghost small try-yours" type="button" id="try-yours">Or paste a list</button>
   </div>
   ${pasteBox({ tenTitles: true })}
 </section>`;

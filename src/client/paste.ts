@@ -1,4 +1,5 @@
-import { parsePaste } from "../shared/parse.ts";
+import { looksLikeBookmarkFile, pickBookmarks, pickSummary } from "../shared/bookmarks.ts";
+import { PASTE_MIN, parsePaste } from "../shared/parse.ts";
 import type { PasteResponse } from "../shared/sample-types.ts";
 import { $, postOrGet } from "./util.ts";
 
@@ -27,6 +28,51 @@ export function wirePaste(opts: { tenTitles?: string; recorded?: PasteResponse }
     update();
     form.requestSubmit();
   });
+
+  // Upload your bookmarks: read the export here, keep the 40 most recent links, and send them as a paste.
+  const drop = document.getElementById("drop");
+  const file = document.getElementById("bm-file") as HTMLInputElement | null;
+  const status = document.getElementById("bm-status");
+  const say = (text: string, bad = false) => {
+    if (!status) return;
+    status.textContent = text;
+    status.classList.toggle("bad", bad);
+  };
+  const useFile = async (f: File | undefined) => {
+    if (!f) return;
+    if (f.size > 30 * 1024 * 1024) return say("That file is too big for a bookmarks export. Export bookmarks as HTML and try again.", true);
+    let text = "";
+    try {
+      text = await f.text();
+    } catch {
+      return say("Could not read that file. Try exporting it again.", true);
+    }
+    if (!looksLikeBookmarkFile(text)) return say("That does not look like a bookmarks export. Export bookmarks as HTML (see above) and drop that file.", true);
+    const pick = pickBookmarks(text);
+    if (pick.lines.length < PASTE_MIN) return say(`That file has ${pick.lines.length} web link${pick.lines.length === 1 ? "" : "s"}; at least ${PASTE_MIN} are needed.`, true);
+    say(`${pickSummary(pick)} Two models are reading them now.`);
+    ta.value = pick.lines.join("\n");
+    update();
+    err.hidden = true;
+    document.getElementById("strip")?.classList.add("open");
+    form.requestSubmit();
+  };
+  file?.addEventListener("change", () => {
+    void useFile(file.files?.[0]);
+    file.value = "";
+  });
+  if (drop) {
+    drop.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      drop.classList.add("over");
+    });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.classList.remove("over");
+      void useFile(e.dataTransfer?.files?.[0]);
+    });
+  }
 
   document.getElementById("try-yours")?.addEventListener("click", () => {
     $("#strip").classList.add("open");
