@@ -2217,3 +2217,25 @@ pre.sql .cm {
     grid-column: 1;
   }
 }
+
+/* ---- /y/<id>: "Your keepsake" preview and "How this was made" (wt-b) ---- */
+.yours-keepsake .plain,
+.yours-how .plain {
+  max-width: 62ch;
+  color: var(--ink-2);
+}
+.yours-preview .cover {
+  width: 100%;
+  height: auto;
+}
+.yours-keepsake .ed-kept h3.caps {
+  margin: 0 0 8px;
+}
+.how-steps {
+  max-width: 70ch;
+  padding-left: 1.4em;
+}
+.how-steps li {
+  margin: 0 0 10px;
+}
+/* ---- end wt-b block ---- */
