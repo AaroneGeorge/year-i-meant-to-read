@@ -1,7 +1,10 @@
 import "../styles/app.css";
+import { wirePdf } from "./pdf.ts";
 import { openHow, wireDrawer } from "./drawer.ts";
 import { $, copy, postOrGet } from "./util.ts";
 import { wireExport } from "./reading-list.ts";
+
+wirePdf();
 
 if (document.getElementById("drawer")) wireDrawer();
 

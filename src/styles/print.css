@@ -1,0 +1,138 @@
+/* ---------------------------------------------------------------- print and "Download PDF" (A4, black on white) */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 16mm 20mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+  body::before,
+  body::after {
+    display: none !important;
+  }
+  /* Black text, no tinted panels or shadows; the cover art and topic swatches keep their colour. */
+  *:not(svg):not(svg *):not(.swatch) {
+    color: #000 !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .swatch,
+  .ed-cover,
+  .ed-cover svg {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Chrome, controls and anything interactive. */
+  header.wrap,
+  .masthead,
+  nav,
+  footer,
+  .foot,
+  .drawer,
+  .scrim,
+  .ritual,
+  .tooltip,
+  .dash,
+  .strip,
+  .upload,
+  .letgo-bar,
+  .savelink,
+  .voices,
+  .export,
+  .pdf-dl,
+  .ed-actions,
+  .ritual-actions,
+  .btn,
+  button,
+  .linkish {
+    display: none !important;
+  }
+  /* Numbers that open a query in the drawer are buttons on screen; print their text. */
+  button.num {
+    display: inline !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font: inherit !important;
+  }
+
+  .wrap,
+  .edition,
+  main {
+    max-width: none !important;
+    width: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* The cover sits above the letter, small enough to share page one with the masthead. */
+  .ed-grid {
+    display: block !important;
+  }
+  .ed-cover {
+    max-width: 105mm;
+    margin: 6mm auto !important;
+  }
+  .ed-letter {
+    margin-top: 6mm;
+  }
+
+  /* One idea per page: the kept list, the picks and the receipt start fresh. */
+  .ed-kept,
+  .section:has(#y-picks),
+  .section:has(#y-ledger) {
+    break-before: page;
+  }
+  .ed-cover,
+  .ed-kept li,
+  .seven > li,
+  .punch > li,
+  .topic-list > li,
+  .ed-colophon,
+  tr {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3,
+  .section-head {
+    break-after: avoid;
+  }
+  .table-scroll {
+    overflow: visible !important;
+  }
+  table {
+    width: 100% !important;
+    font-size: 9pt;
+  }
+
+  /* Links: print where they go, after the text. */
+  a {
+    text-decoration: underline;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--mono, monospace);
+    font-size: 8pt;
+    font-weight: 400;
+    word-break: break-all;
+  }
+}
+
+/* On screen: the hint sits next to the button. */
+.pdf-dl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 12px;
+}

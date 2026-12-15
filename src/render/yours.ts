@@ -1,6 +1,7 @@
 // A pasted pile's short recap: count, topics, three picks with jury chips, two SQL punchlines, the ledger.
 import type { PasteResponse, TopicColor } from "../shared/sample-types.ts";
 import { assignColors, esc, fmtCredits, fmtMs, link } from "./common.ts";
+import { pdfButton } from "./pdf.ts";
 import { pickCard } from "./sample.ts";
 import { renderHowMadeYours, renderKeepsakePreview } from "./yours-extras.ts";
 
@@ -69,6 +70,7 @@ export function renderYours(r: YoursState): string {
     ${notice}
     <h1 id="y-title"><span class="line">Saved ${q("hero", String(hero.saved))}.</span><span class="line">Opened ${q("hero", String(hero.opened))}.</span></h1>
     <p class="hero-sub">A paste has no dates, so this is the short recap: <b>${topics.length} ${topics.length === 1 ? "topic" : "topics"}</b>, three picks, and what it cost.</p>
+    ${pdfButton("the year i meant to read recap")}
   </section>
   <section class="section" aria-labelledby="y-punch"><div class="section-head"><span class="kicker">Two punchlines</span><h2 id="y-punch">What the SQL says</h2></div><ul class="punch">${punch}</ul></section>
   <section class="section" aria-labelledby="y-picks"><div class="section-head"><span class="kicker">The last week</span><h2 id="y-picks">Three worth the last week of the year</h2>
