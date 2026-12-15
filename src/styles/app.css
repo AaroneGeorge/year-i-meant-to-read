@@ -2282,7 +2282,7 @@ pre.sql .cm {
   max-width: 760px;
   padding-bottom: 56px;
 }
-.how-steps {
+.howto-steps {
   margin: 0 0 26px;
   padding: 0;
   list-style: none;
@@ -2290,7 +2290,7 @@ pre.sql .cm {
   display: grid;
   gap: 18px;
 }
-.how-steps li {
+.howto-steps li {
   counter-increment: step;
   display: grid;
   grid-template-columns: 2.4rem 1fr;
@@ -2298,7 +2298,7 @@ pre.sql .cm {
   padding-bottom: 16px;
   border-bottom: 1px solid var(--rule);
 }
-.how-steps li::before {
+.howto-steps li::before {
   content: counter(step);
   grid-row: span 2;
   font-family: var(--serif);
@@ -2307,13 +2307,13 @@ pre.sql .cm {
   line-height: 1;
   color: var(--accent);
 }
-.how-steps h2 {
+.howto-steps h2 {
   margin: 0 0 4px;
   font-family: var(--serif);
   font-size: 1.2rem;
   font-weight: 560;
 }
-.how-steps p {
+.howto-steps p {
   margin: 0;
   color: var(--ink-2);
 }

@@ -422,7 +422,7 @@ export function renderHow(): string {
   return `${masthead("how")}
 <main class="wrap how-page" id="top">
   <h1 class="page-title">How it works</h1>
-  <ol class="how-steps">${steps.map(([h, p]) => `<li><h2>${h}</h2><p>${p}</p></li>`).join("")}</ol>
+  <ol class="howto-steps">${steps.map(([h, p]) => `<li><h2>${h}</h2><p>${p}</p></li>`).join("")}</ol>
   <p class="how-line"><b>Privacy.</b> Your file is read in your browser; only the 40 titles and links are sent. No account. Unpublished piles are deleted after 7 days, and letting go deletes the rows. We never fetch the articles.</p>
   <p class="how-line"><b>Built on two Netlify primitives.</b> Netlify Database holds the pile and answers every figure with SQL; Netlify AI Gateway runs the models with no API keys in the code.</p>
   <p class="how-line"><a class="btn accent" href="/">Upload your bookmarks</a> <a class="btn ghost" href="/sample">Test it out on a sample</a></p>
