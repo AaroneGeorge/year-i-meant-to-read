@@ -7,7 +7,7 @@ import { MON, esc, exportButtons, fmtCredits, fmtDay, juryChip, link, monthIndex
 
 export const serialText = (n: number) => `No. ${String(n).padStart(4, "0")}`;
 
-function coverSvg(s: KeepsakeSnapshot, serial: number): string {
+export function coverSvg(s: KeepsakeSnapshot, serial: number): string {
   const W = 600;
   const H = 800;
   const unread = s.saved - s.opened;
@@ -61,7 +61,7 @@ function coverSvg(s: KeepsakeSnapshot, serial: number): string {
 </svg>`;
 }
 
-function letterHtml(letter: string): string {
+export function letterHtml(letter: string): string {
   const paras = letter
     .split(/\n{2,}/)
     .map((p) => p.trim())

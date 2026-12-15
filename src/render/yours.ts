@@ -2,6 +2,7 @@
 import type { PasteResponse, TopicColor } from "../shared/sample-types.ts";
 import { assignColors, esc, fmtCredits, fmtMs, link } from "./common.ts";
 import { pickCard } from "./sample.ts";
+import { renderHowMadeYours, renderKeepsakePreview } from "./yours-extras.ts";
 
 export interface YoursState extends PasteResponse {
   letGoAt?: string | null;
@@ -75,6 +76,8 @@ export function renderYours(r: YoursState): string {
   <ol class="seven" id="seven-list">${picks || `<li class="empty">No picks came back.</li>`}</ol></section>
   <section class="section" aria-labelledby="y-topics"><div class="section-head"><span class="kicker">Topics</span><h2 id="y-topics">What you were circling</h2></div><ul class="topic-list">${byTopic}</ul></section>
   <section class="section" aria-labelledby="y-ledger"><div class="section-head"><span class="kicker">The receipt</span><h2 id="y-ledger">Every model call, with its cost</h2></div>${ledgerTable(res.ledger?.rows ?? [])}</section>
+  ${renderHowMadeYours(r)}
+  ${renderKeepsakePreview(r)}
   <section class="section" aria-labelledby="y-letgo-h"><div class="section-head"><span class="kicker">Close the year</span><h2 id="y-letgo-h">Let the rest go</h2></div>${letGo}</section>
 </main>`;
 }
