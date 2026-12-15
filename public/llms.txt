@@ -9,7 +9,8 @@ Every keepsake edition is also plain Markdown, with the same numbers, the kept r
 
 ## Pages
 
-- [The sample year](https://year-i-meant-to-read.netlify.app/): the full recap as static HTML. Numbers with a dotted underline open the SQL query behind them.
+- [The sample year](https://year-i-meant-to-read.netlify.app/sample): the full recap as static HTML. Numbers with a dotted underline open the SQL query behind them.
+- [How it works](https://year-i-meant-to-read.netlify.app/how): five steps, in plain words.
 - [The sample edition](https://year-i-meant-to-read.netlify.app/k/sample): the keepsake front page.
 
 ## Notes

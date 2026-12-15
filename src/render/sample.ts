@@ -47,7 +47,7 @@ export function pasteBox(opts: { tenTitles: boolean }): string {
     <span class="paste-count" id="paste-count" aria-live="polite"></span>
   </div>
   <p class="paste-error" id="paste-error" role="alert" hidden></p>
-  <p class="paste-fine">A paste has no dates, so you get the short recap: count, topics, three picks. The month map below needs dated saves.
+  <p class="paste-fine">A paste has no dates, so you get the short recap: count, topics, three picks.
   We store the titles and links you paste under a random address only you have. No account. Unpublished piles are deleted after 7 days; letting go deletes the rows. We never fetch the articles.</p>
 </form>`;
 }
@@ -66,17 +66,6 @@ export function uploadBox(): string {
   </label>
   <p class="upload-status" id="bm-status" role="status" aria-live="polite"></p>
 </div>`;
-}
-
-function strip(): string {
-  return `<section class="strip" id="strip" aria-label="Your bookmarks, the sample, and your own pile">
-  ${uploadBox()}
-  <div>
-    <p class="strip-note"><span class="tag">Sample</span><strong>A made-up reader, real links.</strong> This is one backend engineer's 2026: everything they saved to read later, and what they actually opened.</p>
-    <button class="btn ghost small try-yours" type="button" id="try-yours">Or paste a list</button>
-  </div>
-  ${pasteBox({ tenTitles: true })}
-</section>`;
 }
 
 /* ---------------------------------------------------------------- hero + run */
@@ -398,9 +387,46 @@ export function shellParts() {
 </div>`;
 }
 
-export function masthead(right = ""): string {
+export type NavPage = "home" | "how" | "sample" | "";
+
+/** The one nav every page shares: Home · How it works · Test it out. */
+export function masthead(current: NavPage = ""): string {
+  const link = (page: NavPage, href: string, label: string) =>
+    `<a class="navlink" href="${href}"${page === current ? ' aria-current="page"' : ""}>${label}</a>`;
   return `<header class="wrap"><div class="masthead"><a class="title" href="/">The Year I Meant to Read <span>· 2026</span></a>
-  <nav>${right}<button class="linkish" type="button" data-open="how">How this was made</button></nav></div></header>`;
+  <nav class="sitenav" aria-label="Site">${link("home", "/", "Home")}${link("how", "/how", "How it works")}${link("sample", "/sample", "Test it out")}</nav></div></header>`;
+}
+
+/** Home: what this is, and the two ways in. Nothing else. */
+export function renderHome(): string {
+  return `${masthead("home")}
+<main class="wrap home" id="top">
+  <p class="home-what">See the year you meant to read. Upload your browser bookmarks; two models sort them, pick seven worth your last week of 2026, and help you let the rest go.</p>
+  <section class="home-ways" id="strip" aria-label="Your own pile">
+    ${uploadBox()}
+    ${pasteBox({ tenTitles: true })}
+  </section>
+  <p class="home-more">New here? <a href="/sample">Test it out</a> on a made-up reader's year, or read <a href="/how">how it works</a>.</p>
+</main>`;
+}
+
+/** How it works: five steps, privacy, the two Netlify primitives. */
+export function renderHow(): string {
+  const steps: Array<[string, string]> = [
+    ["Export your bookmarks", "Any browser can save them as one HTML file: Chrome, Safari, Firefox, Edge."],
+    ["Your browser reads the file", "Links that are not web pages and duplicates are dropped. Only your 40 most recent titles and links are sent."],
+    ["Netlify Database keeps them", "The pile is stored in Postgres under an unlisted address. Every number you see comes from a named SQL query you can open and read."],
+    ["Two models sort and pick", "Through Netlify AI Gateway, Claude sorts the pile into topics and GPT checks it; seven picks for the last week of 2026, each with a reason."],
+    ["Let the rest go, keep a keepsake", "One button runs a real DELETE on everything you will not read. What stays becomes a keepsake page you can share, download as a reading list or save as a PDF."],
+  ];
+  return `${masthead("how")}
+<main class="wrap how-page" id="top">
+  <h1 class="page-title">How it works</h1>
+  <ol class="how-steps">${steps.map(([h, p]) => `<li><h2>${h}</h2><p>${p}</p></li>`).join("")}</ol>
+  <p class="how-line"><b>Privacy.</b> Your file is read in your browser; only the 40 titles and links are sent. No account. Unpublished piles are deleted after 7 days, and letting go deletes the rows. We never fetch the articles.</p>
+  <p class="how-line"><b>Built on two Netlify primitives.</b> Netlify Database holds the pile and answers every figure with SQL; Netlify AI Gateway runs the models with no API keys in the code.</p>
+  <p class="how-line"><a class="btn accent" href="/">Upload your bookmarks</a> <a class="btn ghost" href="/sample">Test it out on a sample</a></p>
+</main>`;
 }
 
 export function footer(): string {
@@ -414,14 +440,30 @@ export function footer(): string {
 
 export function renderSample(d: SampleData): string {
   const h = heroNumbers(d);
-  return `${masthead(`<a class="linkish hide-sm" href="/k/sample">The keepsake</a>`)}
+  return `${masthead("sample")}
 <main class="wrap" id="top">
-  ${strip()}
+  <section class="tldr" aria-label="What you are looking at">
+    <p class="tldr-kicker"><span class="tag">Sample</span> Test it out</p>
+    <p><b>The Year I Meant to Read</b> looks back at everything you saved to read later and never opened, and helps you let it go.</p>
+    <p>This page is a made-up backend engineer's 2026, with real links: their numbers, what they learned, seven picks and the pile. Try the buttons; nothing here is yours. <a href="/">Upload your own bookmarks</a>.</p>
+  </section>
   ${hero(d)}
   ${mapSection(d)}
   ${learnedSection(d)}
   ${sevenSection(d)}
   ${pileSection(d)}
+  <section class="sample-end" aria-label="The keepsake and how this was made">
+    <div>
+      <h2>The sample keepsake</h2>
+      <p>Letting go ends in a keepsake: the seven you kept, a short letter about the year, and the numbers, on one page you can share, download or print.</p>
+      <p><a class="btn" href="/k/sample">Open the sample keepsake</a></p>
+    </div>
+    <div>
+      <h2>How this was made</h2>
+      <p>Netlify Database holds the pile and every figure is a named SQL query; Netlify AI Gateway runs Claude, GPT and Gemini with no API keys, and every model call is in a ledger.</p>
+      <p><button class="btn ghost" type="button" data-open="how">Every query and model call</button> <a class="linkish" href="/how">How it works</a></p>
+    </div>
+  </section>
 </main>
 ${footer()}
 ${letGoBar(`To close the year: keep seven, let <b>${h.unread - 7}</b> go.`, "Let the rest go")}

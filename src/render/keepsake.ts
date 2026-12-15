@@ -131,7 +131,7 @@ export function renderKeepsake(opts: { snapshot: KeepsakeSnapshot; letter: strin
   <section class="ed-colophon" aria-label="Colophon"><span class="fleuron" aria-hidden="true">❦</span><span class="caps">Colophon</span>${colophon(s, opts.voices)}<p class="set">Set in Fraunces, Instrument Sans and JetBrains Mono. ${opts.isSample ? "Rendered from the same seed as the sample page" : "Rendered once from a frozen snapshot"} and kept at Netlify's edge. Also as <a href="${esc(opts.path ?? "/k/sample")}.md">Markdown</a>.</p></section>
   <div class="ed-actions" id="ed-actions">
     <button class="btn" type="button" id="share">Share this page</button>
-    ${opts.isSample ? `<a class="btn ghost" href="/#strip">Make one from your own pile</a>` : `<a class="btn ghost" href="/">Make another</a>`}
+    ${opts.isSample ? `<a class="btn ghost" href="/">Make one from your own pile</a>` : `<a class="btn ghost" href="/">Make another</a>`}
     <span class="muted small" id="share-out" aria-live="polite"></span>
   </div>
 </main>`;

@@ -213,9 +213,7 @@ $("#letgo-open").addEventListener("click", () => {
       stage.querySelector("#ritual-close")?.addEventListener("click", closeRitual);
       stage.querySelector("#ritual-paste")?.addEventListener("click", () => {
         closeRitual();
-        $("#strip").classList.add("open");
-        window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
-        setTimeout(() => ($("#paste-text") as HTMLElement).focus(), 400);
+        location.href = "/#strip";
       });
     },
   });

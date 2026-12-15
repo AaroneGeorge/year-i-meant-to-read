@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { doc } from "../src/render/doc.ts";
 import { renderKeepsakeGone } from "../src/render/keepsake.ts";
-import { footer, masthead, renderSample, shellParts } from "../src/render/sample.ts";
+import { footer, masthead, renderHome, renderHow, renderSample, shellParts } from "../src/render/sample.ts";
 import type { SampleData } from "../src/shared/sample-types.ts";
 
 const write = (path: string, html: string) => {
@@ -25,7 +25,17 @@ const d: SampleData = JSON.parse(readFileSync("seed/sample.json", "utf8"));
 
 write(
   "dist/index.html",
-  doc({ title: "The Year I Meant to Read", path: "/", body: renderSample(d), data: d, scripts: ["/assets/main.js"] }),
+  doc({ title: "The Year I Meant to Read", path: "/", body: renderHome(), data: { tenTitles: d.tenTitles, recordedPaste: d.recordedPaste }, scripts: ["/assets/home.js"] }),
+);
+
+write(
+  "dist/sample/index.html",
+  doc({ title: "Test it out: a sample year · The Year I Meant to Read", path: "/sample", body: renderSample(d), data: d, scripts: ["/assets/main.js"] }),
+);
+
+write(
+  "dist/how/index.html",
+  doc({ title: "How it works · The Year I Meant to Read", path: "/how", body: `${renderHow()}`, scripts: ["/assets/home.js"] }),
 );
 
 write(

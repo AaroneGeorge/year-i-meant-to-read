@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 
-// Three small client entries; HTML is written by scripts/prerender.ts after the build.
+// Small client entries; HTML is written by scripts/prerender.ts after the build.
 export default defineConfig({
   publicDir: "public",
   build: {
@@ -10,7 +10,7 @@ export default defineConfig({
     cssCodeSplit: false,
     modulePreload: { polyfill: false },
     rollupOptions: {
-      input: { main: "src/client/main.ts", y: "src/client/y.ts", keepsake: "src/client/keepsake.ts" },
+      input: { home: "src/client/home.ts", main: "src/client/main.ts", y: "src/client/y.ts", keepsake: "src/client/keepsake.ts" },
       output: {
         entryFileNames: "assets/[name].js",
         chunkFileNames: "assets/[name]-[hash].js",
